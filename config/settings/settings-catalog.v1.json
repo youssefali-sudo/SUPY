@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "proposed",
+  "product": "SUPY OS",
+  "note": "Navigation and presentation catalog only. Entries do not implement or grant platform capabilities.",
+  "categories": [
+    {
+      "id": "network",
+      "title": "الشبكة والاتصال",
+      "titleEn": "Network & connectivity",
+      "icon": "wifi",
+      "offline": "show_cached_state",
+      "items": [
+        {
+          "id": "wifi",
+          "title": "Wi‑Fi",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "wifi",
+          "offline": "show_unavailable_state"
+        },
+        {
+          "id": "bluetooth",
+          "title": "Bluetooth",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "bluetooth",
+          "offline": "show_local_state"
+        },
+        {
+          "id": "mobile_network",
+          "title": "شبكة الهاتف",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "telephony",
+          "offline": "show_unavailable_state"
+        },
+        {
+          "id": "hotspot",
+          "title": "نقطة الاتصال",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "tethering",
+          "offline": "show_local_state"
+        }
+      ]
+    },
+    {
+      "id": "display",
+      "title": "الشاشة",
+      "titleEn": "Display",
+      "icon": "sun",
+      "offline": "fully_available",
+      "items": [
+        {
+          "id": "brightness",
+          "title": "السطوع",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "display_brightness",
+          "offline": "show_local_state"
+        },
+        {
+          "id": "dark_theme",
+          "title": "المظهر الداكن",
+          "owner": "supy_settings",
+          "operation": "platform_supported_preference",
+          "sensitivity": "normal",
+          "capability": "system_theme",
+          "offline": "fully_available"
+        },
+        {
+          "id": "font_scale",
+          "title": "حجم النص",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "font_scale",
+          "offline": "show_local_state"
+        },
+        {
+          "id": "screen_timeout",
+          "title": "مهلة إيقاف الشاشة",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "screen_timeout",
+          "offline": "show_local_state"
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "title": "الصوت والاهتزاز",
+      "titleEn": "Sound & vibration",
+      "icon": "volume-2",
+      "offline": "fully_available",
+      "items": [
+        {
+          "id": "volume",
+          "title": "مستوى الصوت",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "audio_volume",
+          "offline": "show_local_state"
+        },
+        {
+          "id": "ringer",
+          "title": "وضع الرنين",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "ringer_mode",
+          "offline": "show_local_state"
+        },
+        {
+          "id": "vibration",
+          "title": "الاهتزاز",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "vibrator",
+          "offline": "show_unavailable_state"
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "الخصوصية",
+      "titleEn": "Privacy",
+      "icon": "shield-check",
+      "offline": "show_cached_state",
+      "items": [
+        {
+          "id": "permissions",
+          "title": "أذونات التطبيقات",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "critical",
+          "capability": "runtime_permissions",
+          "offline": "show_local_state"
+        },
+        {
+          "id": "privacy_dashboard",
+          "title": "لوحة الخصوصية",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "critical",
+          "capability": "privacy_dashboard",
+          "offline": "show_unavailable_state"
+        },
+        {
+          "id": "camera_mic",
+          "title": "الكاميرا والميكروفون",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "critical",
+          "capability": "sensor_privacy",
+          "offline": "show_local_state"
+        },
+        {
+          "id": "location",
+          "title": "إعدادات الموقع",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "critical",
+          "capability": "location",
+          "offline": "show_local_state"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "الأمان",
+      "titleEn": "Security",
+      "icon": "lock",
+      "offline": "show_cached_state",
+      "items": [
+        {
+          "id": "screen_lock",
+          "title": "قفل الشاشة",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "critical",
+          "capability": "keyguard",
+          "offline": "show_local_state"
+        },
+        {
+          "id": "biometrics",
+          "title": "القياسات الحيوية",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "critical",
+          "capability": "biometrics",
+          "offline": "show_unavailable_state"
+        },
+        {
+          "id": "device_integrity",
+          "title": "سلامة الجهاز",
+          "owner": "android_platform",
+          "operation": "read_only_platform_status",
+          "sensitivity": "critical",
+          "capability": "verified_boot_status",
+          "offline": "show_last_verified_state"
+        },
+        {
+          "id": "encryption",
+          "title": "تشفير الجهاز",
+          "owner": "android_platform",
+          "operation": "read_only_platform_status",
+          "sensitivity": "critical",
+          "capability": "file_based_encryption",
+          "offline": "show_last_verified_state"
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "التطبيقات",
+      "titleEn": "Apps",
+      "icon": "grid-2x2",
+      "offline": "fully_available",
+      "items": [
+        {
+          "id": "installed_apps",
+          "title": "التطبيقات المثبتة",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "package_manager",
+          "offline": "show_local_state"
+        },
+        {
+          "id": "default_apps",
+          "title": "التطبيقات الافتراضية",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "role_manager",
+          "offline": "show_local_state"
+        },
+        {
+          "id": "notifications",
+          "title": "إشعارات التطبيقات",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "protected",
+          "capability": "notification_manager",
+          "offline": "show_local_state"
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "title": "النظام والتحديثات",
+      "titleEn": "System & updates",
+      "icon": "settings",
+      "offline": "show_cached_state",
+      "items": [
+        {
+          "id": "system_update",
+          "title": "تحديث النظام",
+          "owner": "supy_platform",
+          "operation": "planned_signed_ota_flow",
+          "sensitivity": "critical",
+          "capability": "ota_client",
+          "offline": "show_offline_message"
+        },
+        {
+          "id": "about_device",
+          "title": "حول الجهاز",
+          "owner": "android_platform",
+          "operation": "read_only_platform_status",
+          "sensitivity": "normal",
+          "capability": "build_information",
+          "offline": "show_local_state"
+        },
+        {
+          "id": "reset_options",
+          "title": "خيارات إعادة الضبط",
+          "owner": "android_platform",
+          "operation": "delegate_platform_settings",
+          "sensitivity": "critical",
+          "capability": "device_reset",
+          "offline": "show_local_state"
+        }
+      ]
+    }
+  ]
+}
