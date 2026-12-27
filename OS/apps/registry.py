@@ -24,7 +24,9 @@ _ALLOWED_PERMISSIONS = {
     "camera.capture",
     "microphone.record",
     "location.coarse",
-    "notifications.display",\n    "telephony.call",\n    "telephony.sms",
+    "notifications.display",
+    "telephony.call",
+    "telephony.sms",
 }
 
 
