@@ -65,7 +65,8 @@ class AppManagerServiceTests(unittest.TestCase):
         self.assertEqual(result["installed_apps"][0]["app_id"], "org.supy.notes")
         self.assertEqual(result["installed_apps"][0]["display_name"], "SUPY Notes")
         self.assertFalse(result["capabilities"]["launch"])
-        self.assertEqual(result["reconciliation"]["summary"]["source_and_installed_match"], 1)
+        self.assertEqual(result["reconciliation"]["summary"]["version_mismatch"], 1)
+        self.assertEqual(result["reconciliation"]["entries"][0]["status"], "version_mismatch")
 
     def test_invalid_authenticated_snapshot_fails_closed(self):
         with tempfile.TemporaryDirectory() as temp:
