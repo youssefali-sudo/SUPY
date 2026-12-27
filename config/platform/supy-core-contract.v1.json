@@ -45,5 +45,30 @@
     "halium",
     "unresolved"
   ],
-  "completion_rule": "A board is supported only after its board profile, source provenance, reproducible build, boot evidence, hardware tests, recovery path, and security review are recorded."
+  "completion_rule": "A board is supported only after its board profile, source provenance, reproducible build, boot evidence, hardware tests, recovery path, and security review are recorded.",
+  "runtime_service": {
+    "name": "SUPY Capability Service",
+    "version": "0.1.0",
+    "dbus": {
+      "bus": "system",
+      "service_name": "org.supy.Core1",
+      "object_path": "/org/supy/Core1",
+      "interface": "org.supy.Core1",
+      "methods": [
+        "GetVersion",
+        "GetSnapshotJson",
+        "GetCapabilityState"
+      ]
+    },
+    "access": "read_only",
+    "default_capability_state": "unknown",
+    "provider_loading": "not_implemented",
+    "privilege_model": "dedicated_unprivileged_supy-core_account; no_linux_capabilities",
+    "implementation": "core/src/capability_service",
+    "build_system": "CMake",
+    "dependencies": [
+      "Qt5Core",
+      "Qt5DBus"
+    ]
+  }
 }
