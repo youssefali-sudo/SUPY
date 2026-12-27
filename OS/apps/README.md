@@ -33,3 +33,18 @@ python TOOLS/supyctl.py validate-apps
 
 A `source_available` entry means only that its source manifest and entrypoint
 passed validation. It does not mean the app is installed or launchable.
+
+
+## Ubuntu Touch Click package adapter
+
+- `click_adapter.py` validates staged Click metadata against an explicit,
+  pinned target profile: framework, supported AppArmor policy versions and
+  policy groups must be supplied by the caller.
+- It checks package identity/version/hooks, desktop launcher fields, QML
+  runtime and entrypoint, AppArmor metadata, and package-relative resources.
+- It rejects unknown policy groups, path traversal, symlink traversal and
+  shell control characters in launcher commands.
+- The adapter does not build `.click` archives, install or launch apps, create
+  AppArmor profiles, or change device policy. All three capability flags
+  (build/install/launch) remain false.
+- See [CLICK_ADAPTER.md](CLICK_ADAPTER.md) for the detailed contract.
