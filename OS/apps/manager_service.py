@@ -62,6 +62,7 @@ def build_manager_snapshot(
             raise AppManagerServiceError(str(exc)) from exc
         installed_apps = [{
             "name": item["name"],
+            "app_id": item["name"],
             "title": item["title"],
             "version": item["version"],
             "inventory_type": "installed",
