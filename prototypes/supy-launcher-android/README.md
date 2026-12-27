@@ -8,6 +8,8 @@ The SUPY OS product is being developed as an AOSP-derived Android operating syst
 - Kotlin + Jetpack Compose launcher activity.
 - Declares the Android HOME role so the user can select it as their home app.
 - Queries activities advertising MAIN/LAUNCHER.
+- Displays each installed app's actual icon through Android `PackageManager.getApplicationIcon()`; SUPY's shield/S brand is reserved for SUPY identity and is not reused as every app icon.
+- Uses a per-app initial only as a fallback if Android cannot load an app icon.
 - Adaptive app grid, local app-name filtering, and app launching.
 - Arabic-first labels and RTL support.
 
