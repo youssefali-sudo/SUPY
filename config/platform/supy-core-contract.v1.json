@@ -57,7 +57,8 @@
       "methods": [
         "GetVersion",
         "GetSnapshotJson",
-        "GetCapabilityState"
+        "GetCapabilityState",
+        "GetTelephonySnapshotJson"
       ]
     },
     "access": "read_only",
@@ -70,5 +71,24 @@
       "Qt5Core",
       "Qt5DBus"
     ]
+  },
+  "telephony": {
+    "architecture": "platform-owned cellular stack; SUPY consumes read-only capability status and delegates user actions",
+    "high_level_api": "lomiri-telephony-service",
+    "modem_backend": "oFono",
+    "backend_selection": {
+      "halium": "device-specific RIL bridge and supported vendor components",
+      "mainline": "oFono mainline modem driver and kernel support"
+    },
+    "capabilities": [
+      "voice_calls",
+      "sms",
+      "sim_management",
+      "network_registration",
+      "signal_strength"
+    ],
+    "user_action_policy": "calls and SMS are handed to trusted platform applications; user confirmation is required",
+    "privacy": "do_not_collect_phone_numbers_message_contents_imsi_imei_or_sim_serials",
+    "status": "integration_in_progress"
   }
 }
