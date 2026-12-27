@@ -21,10 +21,17 @@
 - Added per-device support manifest and device qualification process templates.
 - Added a Python OEM configuration validator, schema-boundary unit tests, pinned development dependency, and a GitHub Actions validation workflow.
 
+## Verified automation
+
+- GitHub Actions workflow: SUPY OEM configuration validation.
+- Latest inspected run: successful.
+- OEM example JSON Schema validation: passed.
+- OEM schema unit tests: passed.
+- Run record: https://github.com/youssefali-sudo/SUPY/actions/runs/52158898823
+
 ## Implementation and verification status
 
 - The OEM configuration contract and validator are committed; this is tooling for configuration data, not an Android OS implementation.
-- GitHub Actions is configured to validate OEM configuration examples and run schema tests on relevant changes. The latest workflow result must be checked before claiming CI is passing.
 - No AOSP source or device image has been built.
 - No device has been selected for purchase or flashed.
 - No device has been qualified.
