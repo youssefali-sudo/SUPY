@@ -45,9 +45,38 @@ A board profile is declarative metadata, not a driver and not proof that the boa
 - [x] Shared-core / board-support boundary documented.
 - [x] Versioned C provider interface drafted.
 - [x] Board-profile template and structural validator added.
-- [ ] Native runtime service implementation.
+- [x] Initial read-only capability registry service source and D-Bus API.
+- [x] systemd/D-Bus activation and least-privilege service templates.
+- [x] CMake build and automated registry contract test.
+- [ ] Reviewed board-provider loading and real hardware capability reporting.
 - [ ] Ubuntu Touch package integration.
 - [ ] Build against pinned upstream source.
 - [ ] Boot and hardware qualification on a declared board.
 
 The checked items are repository artifacts only; they do not claim a bootable SUPY image.
+
+
+## Initial capability service (v0.1.0)
+
+Source: `core/src/capability_service/`.
+
+The service exports the read-only system-bus name `org.supy.Core1` at
+`/org/supy/Core1`, interface `org.supy.Core1`:
+
+- `GetVersion()`: returns the service contract version.
+- `GetSnapshotJson()`: returns board metadata and the capability registry.
+- `GetCapabilityState(id)`: returns one normalized capability state.
+
+The initial implementation reads only bounded device-tree model metadata (when
+available) and kernel/architecture information. It does not load external
+provider libraries yet. Every hardware capability remains `unknown` until a
+reviewed board provider exists. The process is designed to run as the dedicated
+unprivileged `supy-core` account with no Linux capabilities and a hardened
+systemd unit.
+
+Build and test instructions are in [packaging/README.md](../packaging/README.md).
+The CI workflow is
+[SUPY capability service](../.github/workflows/supy-capability-service.yml).
+
+This is source code and a build/test target, not a deployed Ubuntu Touch
+package and not proof of runtime operation on a device.
