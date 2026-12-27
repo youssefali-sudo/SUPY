@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from OS.apps.catalog import build_app_catalog
+from OS.apps.reconciliation import reconcile_app_inventories
 from OS.apps.installed_inventory import (
     InstalledInventoryError,
     validate_installed_snapshot,
@@ -69,9 +70,15 @@ def build_manager_snapshot(
         } for item in installed["entries"]]
         bridge_available = True
 
+    reconciliation = (
+        reconcile_app_inventories(source_apps, installed_apps)
+        if bridge_available else None
+    )
+
     return {
         "schema_version": 1,
         "source_apps": source_apps,
+        "reconciliation": reconciliation,
         "installed_apps": installed_apps,
         "inventory_bridge_available": bridge_available,
         "summary": {
