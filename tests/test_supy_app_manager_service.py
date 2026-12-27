@@ -44,15 +44,19 @@ class AppManagerServiceTests(unittest.TestCase):
 
     def test_raw_snapshot_is_not_exposed(self):
         with tempfile.TemporaryDirectory() as temp:
-            result = build_manager_snapshot(self.make_root(Path(temp)), installed_snapshot=INSTALLED)
+            result = build_manager_snapshot(self.make_root(Path(temp)))
         self.assertEqual(result["installed_apps"], [])
         self.assertFalse(result["inventory_bridge_available"])
 
     def test_boolean_cannot_attest_snapshot(self):
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaises(TypeError):
-                build_manager_snapshot(self.make_root(Path(temp)), installed_snapshot=INSTALLED,
-                                        bridge_authenticated=True)
+                build_manager_snapshot(self.make_root(Path(temp)), bridge_authenticated=True)
+
+    def test_authenticated_wrapper_cannot_be_forged(self):
+        with self.assertRaises(PermissionError):
+            from OS.apps.installed_inventory import AuthenticatedInstalledSnapshot
+            AuthenticatedInstalledSnapshot(object(), {"entries": []})
 
     def test_authenticated_bridge_snapshot_is_normalized(self):
         trusted = authenticate_installed_snapshot(INSTALLED, verifier=lambda snapshot: True)
