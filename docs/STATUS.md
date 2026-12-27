@@ -34,7 +34,7 @@
 - Added a read-only AOSP host preflight script; it checks host prerequisites without installing software, downloading source, or provisioning resources.
 - Added a guarded build script and runbook for a generic upstream AOSP Cuttlefish baseline. This is preparation only: no AOSP source checkout, host validation, image build, or Cuttlefish boot has occurred.
 - Added the initial SUPY brand asset package: vector symbol/wordmark, monochrome mark, app-icon and boot-logo artwork, brand guide, and versioned identity tokens.
-- Prepared Android adaptive-icon XML, vector foreground, color/string resources, and a platform branding integration contract. These are source resources only; they are not yet compiled or integrated into an AOSP product.
+- Prepared Android adaptive-icon XML, vector foreground, color/string resources, and a platform branding integration contract. Added an AOSP RRO integration contract and a validator/test suite that checks Android color/string resources against the versioned brand tokens. These are source resources only; they are not yet compiled or integrated into an AOSP product.
 - Added a security program index, proposed platform security baseline, initial threat model, release security gates, and incident-response procedure.
 - Added a least-privilege GitHub Actions security workflow for repository secret scanning (Gitleaks) and Python development-dependency auditing (pip-audit). The workflow has been committed but its first run and findings have not yet been verified.
 - Added the first SUPY-owned Android product-property fragment under device/supy/common, restricted to the ro.supy.* namespace.
@@ -44,7 +44,7 @@
 - Added a catalog validator and unit tests that reject duplicate IDs, unknown operations, and unsafe ownership of critical settings.
 - Extended the free platform CI workflow to validate the Settings catalog and run its tests alongside product-property checks.
 - Added a Python validator and unit tests for duplicate, unreviewed, malformed, missing, and non-SUPY properties.
-- Added a free GitHub Actions workflow to validate the SUPY product-property fragment; no successful workflow run has yet been observed.
+- Added a free GitHub Actions workflow to validate SUPY product-property and shared product identity fragments; the run for the latest workflow-trigger commit passed. Added brand-resource consistency validation and wired it into the same workflow; its first run is pending.
 - Documented the property fragment's integration gate; it is not yet included by an AOSP product makefile.
 
 - Added SUPY SystemUI + Launcher3 native platform integration contract covering component ownership, app-icon fidelity, RRO constraints, phone/tablet behavior, security invariants, implementation gates, and regression matrix; this is a specification only and does not claim AOSP source integration.
@@ -58,7 +58,7 @@
 - OEM example JSON Schema validation: passed.
 - OEM schema unit tests: passed.
 - Run record: https://github.com/youssefali-sudo/SUPY/actions/runs/52158898823
-- The UI token JSON has not yet been wired into an Android platform build or CI validator.
+- The general UI design-token JSON has not yet been wired into an Android platform build. Brand identity tokens are now checked against the Android color/string source resources in CI.
 - SUPY platform-property and Settings catalog validation workflows are configured in one free CI job; execution result is pending/unverified.
 - The launcher workflow run failed during Android SDK setup because the action attempted to install the obsolete SDK package named `tools`. The Gradle assemble step was skipped; no launcher APK was produced by that run.
 - Launcher workflow run: https://github.com/youssefali-sudo/SUPY/actions/runs/52160319948
