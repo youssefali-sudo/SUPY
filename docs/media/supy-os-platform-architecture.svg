@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">SUPY OS platform architecture</title>
+<desc id="desc">Layered architecture diagram showing SUPY experience, Android platform services, AOSP base, and device adaptation, with security and release engineering spanning all layers.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07172D"/><stop offset="1" stop-color="#102E50"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#1B6FB5"/><stop offset="1" stop-color="#45B8E8"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#9DB5CB"/><stop offset="1" stop-color="#E4F0F8"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+  <style>
+    .h{font:700 34px Arial,sans-serif;fill:#F4F9FF}.sub{font:400 17px Arial,sans-serif;fill:#B7CBE0}
+    .label{font:700 21px Arial,sans-serif;fill:#F7FBFF}.small{font:400 16px Arial,sans-serif;fill:#D3E3F1}
+    .note{font:600 15px Arial,sans-serif;fill:#B8D7F0;letter-spacing:1px}
+  </style>
+</defs>
+<rect width="1200" height="720" rx="28" fill="url(#bg)"/>
+<circle cx="1040" cy="95" r="170" fill="#1C72B8" opacity=".13" filter="url(#shadow)"/>
+<circle cx="160" cy="620" r="180" fill="#5AA9D9" opacity=".10" filter="url(#shadow)"/>
+<text x="64" y="72" class="h">SUPY OS — Platform Architecture</text>
+<text x="66" y="105" class="sub">AOSP-derived operating system • Phone + Tablet • Platform-integrated experience</text>
+<rect x="64" y="140" width="1072" height="105" rx="18" fill="#102A49" stroke="#4CA7DE" stroke-width="2"/>
+<text x="92" y="178" class="note">SUPY EXPERIENCE</text>
+<rect x="92" y="193" width="290" height="34" rx="9" fill="url(#blue)"/><text x="237" y="216" text-anchor="middle" class="small">Launcher3 • Home • App drawer</text>
+<rect x="402" y="193" width="290" height="34" rx="9" fill="#24517A"/><text x="547" y="216" text-anchor="middle" class="small">Settings • SUPY identity</text>
+<rect x="712" y="193" width="392" height="34" rx="9" fill="#24517A"/><text x="908" y="216" text-anchor="middle" class="small">SystemUI • Notifications • Quick Settings</text>
+<path d="M600 245V273" stroke="#73C8F0" stroke-width="3" stroke-linecap="round"/>
+<path d="m590 265 10 12 10-12" fill="none" stroke="#73C8F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="64" y="280" width="1072" height="105" rx="18" fill="#132F4F" stroke="#7399B8" stroke-width="2"/>
+<text x="92" y="319" class="note">ANDROID PLATFORM SERVICES</text>
+<rect x="92" y="335" width="310" height="34" rx="9" fill="#345B7E"/><text x="247" y="358" text-anchor="middle" class="small">Framework • PackageManager</text>
+<rect x="416" y="335" width="310" height="34" rx="9" fill="#345B7E"/><text x="571" y="358" text-anchor="middle" class="small">WindowManager • ActivityTaskManager</text>
+<rect x="740" y="335" width="364" height="34" rx="9" fill="#345B7E"/><text x="922" y="358" text-anchor="middle" class="small">Keyguard • Permissions • Privacy</text>
+<path d="M600 385V413" stroke="#B8CDE0" stroke-width="3" stroke-linecap="round"/>
+<path d="m590 405 10 12 10-12" fill="none" stroke="#B8CDE0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="64" y="420" width="1072" height="92" rx="18" fill="#172E45" stroke="#A9C0D2" stroke-width="2"/>
+<text x="92" y="458" class="note">OPEN SOURCE FOUNDATION</text>
+<rect x="92" y="474" width="1012" height="24" rx="8" fill="url(#silver)"/>
+<text x="598" y="492" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#0B2540">Android Open Source Project (AOSP) • Pinned release + manifest</text>
+<rect x="64" y="544" width="516" height="110" rx="16" fill="#102B47" stroke="#3D8BC2" stroke-width="2"/>
+<text x="88" y="580" class="note">DEVICE ADAPTATION</text>
+<text x="88" y="612" class="small">Kernel • Device tree • HAL • Vendor interface</text>
+<text x="88" y="636" class="small">Firmware and hardware qualification per model</text>
+<rect x="600" y="544" width="536" height="110" rx="16" fill="#102B47" stroke="#8BA8C0" stroke-width="2"/>
+<text x="624" y="580" class="note">CROSS-CUTTING CONTROLS</text>
+<text x="624" y="612" class="small">Verified Boot • SELinux • OTA • Signing • Testing</text>
+<text x="624" y="636" class="small">Security review • Reproducible build evidence</text>
+<text x="64" y="690" font-family="Arial,sans-serif" font-size="13" fill="#90AFC9">Conceptual architecture — not a booted or implemented system image.</text>
+</svg>
