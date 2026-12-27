@@ -190,3 +190,14 @@ Do not mark a capability as implemented, compatible, secure, certified, or produ
 - These are source contracts and validation scaffolding only. No runtime daemon, Ubuntu Touch package, upstream source build, system image or boot test has been completed.
 - No physical components are required for this phase. A future board-support package and real hardware/build partner will still be required to qualify any board.
 - All previous AOSP work, device research and project documentation remain preserved.
+
+
+## SUPY Capability Service — initial source milestone (2026-12-27)
+
+- Added `core/src/capability_service/` with a C++17 capability registry and a Qt D-Bus service implementation.
+- Added the read-only system-bus API `org.supy.Core1`, object path `/org/supy/Core1`, and methods `GetVersion`, `GetSnapshotJson`, and `GetCapabilityState`.
+- Added CMake build configuration, a registry contract test, D-Bus activation/policy templates, and a hardened systemd service template.
+- The service reads only bounded device-tree model metadata where available plus kernel/architecture metadata. It does not load board-provider plugins; all hardware capabilities remain `unknown`.
+- Added a GitHub Actions workflow to compile the service and run its automated tests.
+- This milestone is source implementation plus CI validation scaffolding. It is not yet an installed Ubuntu Touch package, a confirmed D-Bus activation on a target, a board provider, or a bootable SUPY image.
+- No physical hardware, purchase, flashing, or device modification was required.
