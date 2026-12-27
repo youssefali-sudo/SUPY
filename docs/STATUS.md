@@ -36,7 +36,10 @@
 - No device has been selected for purchase or flashed.
 - No device has been qualified.
 - No kernel, BSP, vendor driver, or firmware compatibility is confirmed for a SUPY build.
-- SUPY System UI work is currently specification and token definition only; no launcher, SystemUI, keyguard, quick settings, notification shade, or settings implementation has been built.
+- Added the first native Kotlin/Jetpack Compose SUPY Launcher application source, including HOME intent registration, launcher-app discovery, local filtering, and app launch actions.
+- Added a GitHub Actions workflow intended to compile the launcher debug APK and publish it as a workflow artifact. Build success remains unverified until the workflow completes.
+- The launcher is an ordinary selectable Home application; it does not implement privileged SystemUI, keyguard, quick settings, notification shade, or protected settings surfaces.
+- No APK build result or physical-device test is confirmed yet.
 - No cloud service is deployed.
 - No AI model is integrated.
 - No security certification or independent audit has been performed.
