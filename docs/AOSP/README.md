@@ -17,11 +17,17 @@ This is the primary engineering workstream for the SUPY OS product. SUPY OS is a
 
 1. Freeze the product architecture and AOSP decision in ADR-0004.
 2. Select an AOSP baseline only after release and target compatibility review.
-3. Prepare and verify a Linux build host with adequate resources.
+3. Run the read-only host preflight and identify a suitable Linux build host.
 4. Build and boot an unmodified supported AOSP virtual target.
 5. Add the first SUPY product configuration and verify it in a new image.
 6. Integrate one small, reviewable SUPY platform change.
 7. Qualify a physical reference device only after its complete BSP/vendor and recovery path is confirmed.
+
+## Host preflight
+
+Run `bash scripts/aosp/preflight.sh` from the SUPY repository. It checks basic host prerequisites without installing packages, downloading AOSP source, changing system settings, or provisioning paid resources.
+
+See [AOSP host tools](../../scripts/aosp/README.md) and [host requirements](../BUILD/AOSP_BUILD_HOST_REQUIREMENTS.md).
 
 ## Important boundaries
 
