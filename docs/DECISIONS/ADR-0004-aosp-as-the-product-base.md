@@ -1,10 +1,10 @@
-# ADR-0004: Android AOSP as the SUPY OS product foundation
+# ADR-0004: Android AOSP as the SUPY OS product foundation (historical)
 
-- Status: Accepted
+- Status: Superseded by ADR-0006 on 2026-12-27; retained as historical decision
 - Date: 2026-12-27
 - Decision owners: SUPY project
 
-## Context
+## Historical status\n\nThis decision records the original AOSP product direction. It was superseded by [ADR-0006](ADR-0006-ubuntu-touch-lomiri-platform.md), which adopts Ubuntu Touch + Lomiri as the active platform direction. This record is preserved to retain the decision history; its technical contents are not current implementation instructions.\n\n## Context
 
 SUPY OS is intended to be a complete Android-based operating system for phones and tablets, not an Android application, launcher-only product, or visual mockup. Reimplementing a modern mobile operating system and hardware enablement stack from zero is not a practical first-product path.
 
