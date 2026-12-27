@@ -21,6 +21,8 @@ python3 scripts/aosp/inspect_systemui_source.py --aosp-root /path/to/aosp
 
 The JSON report records the manifest project, exact revision, module package, build definition, manifest, and top-level source directories.
 
+It also performs a bounded, read-only filename/path discovery pass for status-bar, notifications, Quick Settings, keyguard/lockscreen, and privacy-related source areas. Each category reports a match count and up to 30 example paths. These are discovery hints only: a match does not prove runtime ownership or behavior, and an empty category does not prove the feature is absent.
+
 ## Fail-closed behavior
 
 The command exits non-zero when the checkout, manifest lock, frameworks/base project, SystemUI module, Android.bp, or AndroidManifest.xml is missing or ambiguous. It never substitutes a branch label for a resolved commit.
