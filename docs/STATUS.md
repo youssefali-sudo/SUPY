@@ -4,7 +4,7 @@
 - Product direction: SUPY OS is a SUPY-branded Ubuntu Touch + Lomiri-based mobile operating system for phones and tablets.
 - Current phase: Phase 0 — Ubuntu Touch platform transition and device feasibility
 - Active engineering workstream: Ubuntu Touch + Lomiri architecture, exact-device feasibility, and upstream baseline planning
-- Repository visibility: Private (license files added; public release still requires an owner-controlled visibility change)
+- Repository visibility: Private (license files are present; public release still requires owner-controlled visibility change)
 - Primary branch: main
 - Integration branch: develop
 
@@ -140,12 +140,22 @@ Do not mark a capability as implemented, compatible, secure, certified, or produ
 - Updated `SECURITY.md` with private vulnerability-reporting guidance and explicit limits on response guarantees.
 - Added the adoption/partnership documentation index under `docs/ADOPTION/`.
 - Corrected the root README so it no longer describes AOSP as the active product base.
-- Repository visibility remains private. No license has been selected or added. Public release is blocked on an explicit license decision and review of upstream notices, third-party assets and repository contents.
+- Repository visibility remains private. Project-authored software/configuration and original documentation now have separate license files; the scope and publication checks are documented in `docs/LICENSING_REVIEW.md`. Public release is still blocked on provenance, dependency, third-party asset and secret review, plus an explicit owner-controlled visibility change.
 - These are documentation and project-governance improvements only. They do not constitute an Ubuntu Touch source sync, system build, boot test, or device qualification.
 
 ## Licensing and publication gate
 
 - Preliminary licensing review: [docs/LICENSING_REVIEW.md](LICENSING_REVIEW.md).
-- No project-wide license has been added.
-- The proposed software/documentation/brand separation remains a proposal pending provenance, dependency, and rights review.
+- Added `LICENSE` for eligible SUPY-authored software/configuration under GPL-3.0-or-later.
+- Added `LICENSE-DOCS.md` for eligible original project documentation under CC BY 4.0.
+- SUPY name, logo and brand identity are excluded from those grants; third-party/upstream components retain their own licenses.
+- The scope and pre-publication checks are recorded in `docs/LICENSING_REVIEW.md`; provenance and rights review remains incomplete.
 - The repository remains private; no visibility change has been authorized.
+
+
+## Arabic project guides — 2026-12-27
+
+- Added `docs/AR/PROJECT_OVERVIEW.md`, an Arabic explanation of the project, actual engineering status, contribution path and licensing boundaries.
+- Added `docs/AR/ROADMAP.md`, an Arabic phase-by-phase roadmap with explicit exit criteria and current evidence-based status.
+- Linked both guides from the root README.
+- These changes are documentation only; no source build, image, boot test or device qualification was performed.
