@@ -1,12 +1,9 @@
 package com.supy.launcher
 
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -18,17 +15,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 private data class LaunchableApp(val label: String, val packageName: String)
 
@@ -107,11 +99,8 @@ private fun SupyLauncherScreen() {
                         )
                     )
                     Spacer(Modifier.height(18.dp))
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically) {
                         Text("تطبيقاتك", fontWeight = FontWeight.Bold, fontSize = 18.sp)
                         Text("${visibleApps.size} تطبيق", color = Color(0xFF687184), fontSize = 12.sp)
                     }
@@ -145,59 +134,23 @@ private fun SupyLauncherScreen() {
 
 @Composable
 private fun AppTile(app: LaunchableApp, onClick: () -> Unit) {
-    val context = LocalContext.current
-    val iconBitmap by produceState<Bitmap?>(initialValue = null, key1 = app.packageName) {
-        value = withContext(Dispatchers.IO) {
-            runCatching {
-                val drawable = context.packageManager.getApplicationIcon(app.packageName)
-                Bitmap.createBitmap(128, 128, Bitmap.Config.ARGB_8888).also { bitmap ->
-                    val canvas = Canvas(bitmap)
-                    drawable.setBounds(0, 0, canvas.width, canvas.height)
-                    drawable.draw(canvas)
-                }
-            }.getOrNull()
-        }
-    }
-
     Card(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White)
     ) {
-        Column(
-            Modifier.fillMaxWidth().padding(vertical = 14.dp, horizontal = 6.dp),
+        Column(Modifier.fillMaxWidth().padding(vertical = 14.dp, horizontal = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            if (iconBitmap != null) {
-                Image(
-                    bitmap = iconBitmap!!.asImageBitmap(),
-                    contentDescription = "أيقونة ${app.label}",
-                    modifier = Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)),
-                    contentScale = ContentScale.Fit
-                )
-            } else {
-                Box(
-                    Modifier.size(52.dp).background(Color(0xFFE8EDFA), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        app.label.take(1).uppercase(),
-                        color = Color(0xFF2457D6),
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+            verticalArrangement = Arrangement.Center) {
+            Box(Modifier.size(48.dp).background(Color(0xFFE8EDFA), CircleShape),
+                contentAlignment = Alignment.Center) {
+                Text(app.label.take(1).uppercase(), color = Color(0xFF2457D6),
+                    fontSize = 20.sp, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.height(8.dp))
-            Text(
-                app.label,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            Text(app.label, fontSize = 12.sp, fontWeight = FontWeight.Medium,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
