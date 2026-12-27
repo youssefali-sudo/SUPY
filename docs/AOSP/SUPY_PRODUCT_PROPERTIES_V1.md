@@ -38,3 +38,14 @@ The validator rejects duplicate keys, keys outside the SUPY namespace, unreviewe
 5. Add a boot-time verification test for the expected properties.
 
 No upstream AOSP checkout, SUPY product makefile, system image, or boot test is claimed by this change.
+
+
+## Shared product identity fragment
+
+A second source fragment is now available at
+`device/supy/products/supy_product_common.mk`. It sets the SUPY brand,
+manufacturer, and user-visible model, then inherits the property fragment.
+
+It deliberately does not define a product name, device codename, board
+configuration, kernel, vendor files, or lunch target. Those must come from a
+verified target-specific AOSP integration after the upstream branch is pinned.
