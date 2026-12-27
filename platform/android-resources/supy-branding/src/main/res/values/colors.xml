@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="supy_icon_background">#041126</color>
+    <color name="supy_navy">#071A36</color>
+    <color name="supy_navy_deep">#041126</color>
+    <color name="supy_blue">#1676D2</color>
+    <color name="supy_blue_bright">#299FEA</color>
+    <color name="supy_blue_soft">#8EDFFF</color>
+    <color name="supy_silver">#DCEBFA</color>
+    <color name="supy_white">#F7FCFF</color>
+</resources>
