@@ -125,7 +125,7 @@ product areas:
   transport is implemented yet.
 - [SUPY SECURITY audit chain](SECURITY/audit/hash_chain.py): SHA-256-linked
   local audit records with tamper detection; not a digital signature.
-- [SUPY capability service](core/README.md): read-only Qt/D-Bus service source.\n- [SUPY App Manager foundation](OS/apps/README.md): read-only manifest inventory, duplicate-ID blocking and permission-policy metadata.
+- [SUPY capability service](core/README.md): read-only Qt/D-Bus service source.\n- [SUPY App Manager foundation](OS/apps/README.md): read-only manifest inventory, duplicate-ID blocking and permission-policy metadata.\n- [SUPY App Manager interface](UI/apps/AppManagerPage.qml): Arabic RTL searchable source/installed views; installed-app data remains unavailable until a trusted platform bridge exists.
 - [SUPY Click package adapter](OS/apps/CLICK_ADAPTER.md): validates Click metadata against an explicitly pinned Ubuntu Touch target profile.\n- [App Manager + Lomiri integration plan](docs/UBUNTU_TOUCH/SUPY_APP_MANAGER_AND_SHELL_INTEGRATION_V1.md): Click/AppArmor adapter and trusted shell integration boundaries.
 
 [SUPY product component CI](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-product-components.yml)
