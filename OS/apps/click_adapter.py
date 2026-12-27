@@ -29,15 +29,18 @@ def _inside_file(root: Path, relative: Any, field: str) -> Path:
     candidate = Path(relative)
     if candidate.is_absolute() or ".." in candidate.parts or "\\" in relative:
         raise ClickPackageError(f"{field} must stay inside the package directory")
-    resolved = (root / candidate).resolve(strict=True)
+    current = root
+    for part in candidate.parts:
+        current = current / part
+        if current.is_symlink():
+            raise ClickPackageError(f"{field} must not traverse symlinks")
+    resolved = current.resolve(strict=True)
     try:
         resolved.relative_to(root)
     except ValueError as exc:
         raise ClickPackageError(f"{field} resolves outside the package directory") from exc
     if not resolved.is_file():
         raise ClickPackageError(f"{field} must point to a regular file")
-    if (root / candidate).is_symlink():
-        raise ClickPackageError(f"{field} must not be a symlink")
     return resolved
 
 
@@ -79,20 +82,11 @@ def _validate_desktop(path: Path, root: Path) -> dict[str, str]:
         tokens = shlex.split(exec_value, posix=True)
     except ValueError as exc:
         raise ClickPackageError("desktop Exec has invalid quoting") from exc
-    if not tokens or tokens[0] not in _ALLOWED_EXECUTABLES:
-        raise ClickPackageError("desktop Exec must use an approved QML runtime command")
-    if any(token.startswith("%") for token in tokens[1:]):
-        raise ClickPackageError("desktop Exec field codes are not supported by this adapter")
+    if len(tokens) != 2 or tokens[0] not in _ALLOWED_EXECUTABLES:
+        raise ClickPackageError("desktop Exec must use an approved QML runtime and one entrypoint")
+    _inside_file(root, tokens[1], "desktop Exec entrypoint")
     icon = section["Icon"].strip()
-    if Path(icon).is_absolute() or ".." in Path(icon).parts or "\\" in icon:
-        raise ClickPackageError("desktop Icon must be a package-relative path")
-    icon_path = (root / icon).resolve(strict=True)
-    try:
-        icon_path.relative_to(root)
-    except ValueError as exc:
-        raise ClickPackageError("desktop Icon resolves outside the package directory") from exc
-    if not icon_path.is_file() or (root / icon).is_symlink():
-        raise ClickPackageError("desktop Icon must reference a regular package file")
+    _inside_file(root, icon, "desktop Icon")
     return {key: section[key].strip() for key in required}
 
 
