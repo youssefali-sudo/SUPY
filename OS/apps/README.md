@@ -126,3 +126,12 @@ passed validation. It does not mean the app is installed or launchable.
 - Tests: `python -m unittest discover -s tests -p 'test_supy_resource_dispatcher.py' -v`.
 
 **Boundary:** this dispatcher is an in-process integration seam only. It is not an IPC service, kernel security boundary, AppArmor policy, or proof of process identity. No privileged handlers are registered by default, and no telephony, camera, microphone, network, or filesystem device operation is implemented by this module. Production use still requires a platform-owned authenticated resolver, trusted key store/verifier, service-side enforcement and AppArmor confinement.
+
+
+## Authenticated installed inventory boundary v1
+
+- The App Manager no longer accepts a caller-supplied `bridge_authenticated=True` boolean.
+- `authenticate_installed_snapshot()` first validates the Click inventory schema, then requires an injected verifier to return literal `True`; false, missing, malformed and throwing verifiers fail closed.
+- The result is an in-process `AuthenticatedInstalledSnapshot` wrapper whose constructor requires a module-private issuer token. The manager accepts only that wrapper.
+- This is a safer in-process contract, not cryptographic attestation by itself. Production must supply a platform-owned verifier that authenticates the D-Bus peer, binds the response to a fresh request/nonce and derives package ownership from the OS. The repository does not yet contain that production bridge.
+- Tests cover raw snapshot rejection, boolean rejection, forged wrapper rejection, verifier failure and successful normalization with a test verifier.
