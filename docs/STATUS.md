@@ -28,6 +28,7 @@
 - Added a versioned declarative OEM configuration JSON Schema and SUPY Original example.
 - Added a Python OEM configuration validator, schema-boundary unit tests, pinned development dependency, and GitHub Actions validation workflow.
 - Added AOSP build-foundation documents covering host requirements, baseline selection gates, and reproducible build lifecycle.
+- Added a guarded AOSP source-sync script and runbook for the Android 17 QPR2 candidate branch. The script defaults to dry-run, checks Linux/x86_64, 64 GiB RAM, 400 GiB free disk and the official repo launcher, refuses non-empty checkout paths, and records a resolved manifest lock after a successful sync. It has not been executed.
 - Added SUPY System UI foundation specification, core surface requirements, and machine-readable v1 design tokens.
 - Accepted ADR-0004 to make AOSP the actual SUPY OS product foundation.
 - Added the AOSP platform engineering index and staged platform integration plan.
@@ -69,7 +70,7 @@
 - AOSP build planning and read-only host preflight tooling are committed, but no build host has been provisioned or validated.
 - Initial SUPY Android product-property source, shared product identity fragment, a dedicated product-fragment validator, and unit tests are committed; the fragments have not been included in a real AOSP target product or built into an image.
 - SUPY Settings currently consists of a proposed information architecture and validated catalog data only; no Settings application or privileged platform operation has been implemented.
-- No AOSP source checkout or system image has been built.
+- No AOSP source checkout or system image has been built. The new source-sync script is preparation only and has not been executed.
 - ADR-0005 is a source-selection decision only; the `android-latest-release` manifest has not been synced and no resolved manifest revision has been recorded.
 - The updated Cuttlefish build script has not been executed against an AOSP checkout; its target availability and output layout still require confirmation in the pinned source tree.
 - No AOSP emulator image has been booted.
