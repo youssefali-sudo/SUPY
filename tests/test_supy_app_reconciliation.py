@@ -12,9 +12,9 @@ class InventoryReconciliationTests(unittest.TestCase):
             {"app_id": "org.supy.bad", "version": None, "manifest_valid": False},
         ]
         installed = [
-            {"name": "org.supy.match", "version": "1.0"},
-            {"name": "org.supy.drift", "version": "1.5"},
-            {"name": "org.supy.orphan", "version": "3.0"},
+            {"app_id": "org.supy.match", "name": "SUPY Match", "version": "1.0"},
+            {"app_id": "org.supy.drift", "name": "SUPY Drift", "version": "1.5"},
+            {"app_id": "org.supy.orphan", "name": "SUPY Orphan", "version": "3.0"},
         ]
         result = reconcile_app_inventories(source, installed)
         states = {item["app_id"]: item["status"] for item in result["entries"]}
@@ -33,6 +33,15 @@ class InventoryReconciliationTests(unittest.TestCase):
         states = [item["status"] for item in result["entries"]]
         self.assertEqual(states.count("source_blocked"), 1)
         self.assertEqual(states.count("installed_without_source"), 1)
+
+
+    def test_installed_identity_prefers_app_id_over_display_name(self):
+        result = reconcile_app_inventories(
+            [{"app_id": "org.supy.notes", "version": "1.0", "manifest_valid": True}],
+            [{"app_id": "org.supy.notes", "name": "ملاحظات SUPY", "version": "1.0"}],
+        )
+        self.assertEqual(result["summary"]["source_and_installed_match"], 1)
+        self.assertEqual(result["entries"][0]["app_id"], "org.supy.notes")
 
     def test_rejects_duplicate_ids_and_malformed_inputs(self):
         valid = {"app_id": "org.supy.app", "version": "1.0", "manifest_valid": True}
