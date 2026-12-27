@@ -1,21 +1,29 @@
-# SUPY Android Branding Resources
+# SUPY Android Platform Branding Resources
 
-This directory contains Android resource source files prepared for later integration.
+This directory contains source Android resources intended for later AOSP product integration.
 
-## Included
-- Adaptive launcher icon XML for API 26+.
-- Scalable vector foreground drawable.
-- Brand color resources.
-- Product display strings.
+## Source files
 
-## Integration boundary
-This resource package is not yet wired into an AOSP product, Settings, Launcher, or SystemUI target. Resource names and overlay priority must be reconciled with the exact AOSP branch and selected device/product before integration.
+- `src/main/res/values/colors.xml`: SUPY brand colors.
+- `src/main/res/values/strings.xml`: SUPY product identity strings.
+- `src/main/res/drawable/`: vector brand artwork.
+- `src/main/res/mipmap-anydpi-v26/`: adaptive icon XML.
 
-For an Android application prototype, copy the `src/main/res` contents into that application's resources and set the application icon to `@mipmap/ic_launcher`. This does not turn an app into an operating system.
+## Integration status
 
-## Validation still required
-- Compile resources against the selected Android SDK/AOSP branch.
-- Verify adaptive icon safe-zone rendering on round and squircle masks.
-- Test light/dark surfaces, RTL, and accessibility labels.
-- Compare the vector with the approved master artwork.
-- Add density exports only if a target component requires raster assets.
+These files are not an Android app, not a standalone launcher, and not an installed Runtime Resource Overlay. They are not currently included in an AOSP product or compiled into a system image.
+
+The eventual platform integration must use a product-owned overlay or the exact supported product resource mechanism after the pinned AOSP source is available. Resource names, overlayable groups, target packages, partition paths, and activation policy must be read from that exact source tree—not guessed.
+
+See [SUPY Android Platform Resource Overlay Contract v1](../../../docs/UI/SUPY_ANDROID_PLATFORM_RESOURCE_OVERLAY_CONTRACT_V1.md).
+
+## Validation
+
+From the repository root:
+
+```sh
+python scripts/aosp/validate_brand_resources.py
+python -m unittest discover -s tests -p 'test_brand_resources.py' -v
+```
+
+These checks verify source XML consistency with the versioned brand tokens only. They do not compile Android resources or prove AOSP integration.
