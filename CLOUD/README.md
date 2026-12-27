@@ -1,7 +1,13 @@
 # SUPY CLOUD
 
-This directory is reserved for SUPY CLOUD service specifications and implementation.
+The first executable component is [the offline outbox](sync/offline_queue.py),
+a SQLite-backed local queue with bounded payloads, idempotent event identifiers,
+and explicit acknowledgement.
 
-Start with a modular architecture and explicit tenant boundaries. Document data classification, identity, authorization, encryption, key management, retention, backup/restore, audit, and incident response before production data is handled.
+It performs no network requests and is not a cloud backend, backup system,
+remote storage service, or encryption layer. Authenticated transport, tenant
+authorization, TLS, encryption, key management, retention, deletion and audit
+controls remain separate implementation work.
 
-Essential device functions must remain available when cloud services are unreachable.
+Essential device functions must remain available while cloud services are
+unreachable.
