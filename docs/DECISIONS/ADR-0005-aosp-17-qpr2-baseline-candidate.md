@@ -1,11 +1,11 @@
-# ADR-0005: AOSP 17 QPR2 as the initial baseline candidate
+# ADR-0005: AOSP 17 QPR2 as the initial baseline candidate (historical)
 
-- Status: Accepted as the initial baseline candidate; source sync and build remain pending
+- Status: Superseded by ADR-0006 on 2026-12-27; retained as historical AOSP baseline research
 - Date: 2026-12-27
 - Decision owners: SUPY project
 - Related: ADR-0004, `docs/BUILD/REPRODUCIBLE_BUILD_PLAN.md`
 
-## Context
+## Historical status\n\nThis AOSP baseline candidate is no longer the active SUPY platform direction. [ADR-0006](ADR-0006-ubuntu-touch-lomiri-platform.md) adopts Ubuntu Touch + Lomiri. This document remains unchanged in substance to preserve the earlier engineering research; do not use it as an active SUPY build instruction.\n\n## Context
 
 SUPY needs a maintained upstream AOSP release as the foundation for its first reproducible virtual baseline. The project must avoid selecting a moving development branch or relying on stale build target names.
 
