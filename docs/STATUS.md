@@ -177,3 +177,16 @@ Do not mark a capability as implemented, compatible, secure, certified, or produ
 - The document records device-specific release channels, hardware-path information where shown, model/stock-firmware constraints, and known feature limitations. It does not claim SUPY compatibility.
 - No candidate has passed the full qualification gates; no final scores, purchase decision, build, boot, or device modification are claimed.
 - Prior AOSP artifacts and all earlier SUPY documentation remain preserved.
+
+
+## Board-independent SUPY Core foundation — 2026-12-27
+
+- Accepted ADR-0007: the shared SUPY Core is separated from board-specific support packages; no universal boot image is promised.
+- Added docs/UBUNTU_TOUCH/SUPY_CORE_ARCHITECTURE_V1.md and core/README.md to define the shared userland/product layer and the board-specific boundary.
+- Added core/include/supy/platform/provider_v1.h: a versioned, read-only C interface for reporting board identity and capability state. It does not expose privileged hardware actions.
+- Added config/platform/supy-core-contract.v1.json and config/platform/board-profile.template.json.
+- Added scripts/platform/validate_board_profile.py and tests/test_board_profile.py to validate board-profile metadata and reject unsupported or unqualified claims.
+- Added tests/platform/provider_header_smoke.c and .github/workflows/supy-core-contract.yml for automated structural, unit and C-header checks.
+- These are source contracts and validation scaffolding only. No runtime daemon, Ubuntu Touch package, upstream source build, system image or boot test has been completed.
+- No physical components are required for this phase. A future board-support package and real hardware/build partner will still be required to qualify any board.
+- All previous AOSP work, device research and project documentation remain preserved.
