@@ -168,3 +168,12 @@ Do not mark a capability as implemented, compatible, secure, certified, or produ
 - Added rejection gates for unknown device identity, untrusted hardware sources, missing recovery plans, and unrealistic build/maintenance paths.
 - No device has been selected or qualified; no Ubuntu Touch source sync, SUPY build, boot test, purchase, flashing, or device modification has occurred.
 - Existing AOSP work and all prior documentation remain preserved. This change adds documentation only.
+
+
+## Preliminary UBports device research — 2026-12-27
+
+- Added `docs/AR/DEVICE_CANDIDATES_RESEARCH_2026-12.md` based on official UBports reference-device and per-device records reviewed on 2026-12-27.
+- Preliminary tablet research candidates: Volla Tablet and the exact Lenovo Tab M10 HD 2nd Gen LTE variant (X306X); preliminary phone candidate: Fairphone 5.
+- The document records device-specific release channels, hardware-path information where shown, model/stock-firmware constraints, and known feature limitations. It does not claim SUPY compatibility.
+- No candidate has passed the full qualification gates; no final scores, purchase decision, build, boot, or device modification are claimed.
+- Prior AOSP artifacts and all earlier SUPY documentation remain preserved.
