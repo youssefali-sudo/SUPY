@@ -19,12 +19,12 @@ class AuditChainTests(unittest.TestCase):
             append_event(p, {"type": "login", "result": "success"})
             row = json.loads(p.read_text())
             row["event"]["result"] = "failure"
-            p.write_text(json.dumps(row) + "\\n")
+            p.write_text(json.dumps(row) + "\n")
             self.assertFalse(verify_log(p)["valid"])
     def test_refuses_invalid_chain(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "audit.jsonl"
-            p.write_text("{broken\\n")
+            p.write_text("{broken\n")
             with self.assertRaises(ValueError):
                 append_event(p, {"type": "new"})
     def test_rejects_reserved_fields(self):
