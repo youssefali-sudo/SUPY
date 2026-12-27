@@ -116,3 +116,13 @@ passed validation. It does not mean the app is installed or launchable.
 - The module returns an authorization decision only. It does not execute resource operations or prove that a production resolver is correctly backed by AppArmor, package ownership, process credentials, or a login manager.
 - Tests: `python -m unittest discover -s tests -p 'test_supy_resource_guard.py' -v`.
 
+
+
+## SUPY Resource Dispatcher v1
+
+- `resource_dispatcher.py` routes only explicitly registered resource/operation pairs to trusted in-process handlers; unregistered operations fail closed.
+- Dispatch requires a non-serializable `AuthorizationTicket` issued by `authorize_resource_ticket()` after the existing peer-identity, publisher-trust, permission-grant, and replay checks succeed. A caller-supplied dictionary such as `{"allowed": true}` is not accepted.
+- The ticket binds the resolved app/user identity, peer UID, request ID, resource and operation. The identity resolver is called once per authorization attempt; the ticket uses the identity resolved during that check.
+- Tests: `python -m unittest discover -s tests -p 'test_supy_resource_dispatcher.py' -v`.
+
+**Boundary:** this dispatcher is an in-process integration seam only. It is not an IPC service, kernel security boundary, AppArmor policy, or proof of process identity. No privileged handlers are registered by default, and no telephony, camera, microphone, network, or filesystem device operation is implemented by this module. Production use still requires a platform-owned authenticated resolver, trusted key store/verifier, service-side enforcement and AppArmor confinement.
