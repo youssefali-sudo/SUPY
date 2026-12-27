@@ -8,6 +8,9 @@ on:
       - "config/platform/systemui-integration-contract.v1.json"
       - "scripts/aosp/validate_systemui_contract.py"
       - "tests/test_systemui_contract.py"
+      - "config/platform/launcher3-integration-contract.v1.json"
+      - "scripts/aosp/validate_launcher3_contract.py"
+      - "tests/test_launcher3_contract.py"
       - "config/settings/**"
       - "scripts/settings/**"
       - "docs/UI/SUPY_SETTINGS_EXPERIENCE_V1.md"
@@ -26,6 +29,12 @@ on:
       - ".github/workflows/supy-platform-config.yml"
   pull_request:
     paths:
+      - "config/platform/systemui-integration-contract.v1.json"
+      - "scripts/aosp/validate_systemui_contract.py"
+      - "tests/test_systemui_contract.py"
+      - "config/platform/launcher3-integration-contract.v1.json"
+      - "scripts/aosp/validate_launcher3_contract.py"
+      - "tests/test_launcher3_contract.py"
       - "device/supy/**"
       - "scripts/aosp/sync-source.sh"
       - "docs/BUILD/AOSP_SOURCE_SYNC_RUNBOOK.md"
@@ -78,6 +87,10 @@ jobs:
         run: python scripts/aosp/validate_systemui_contract.py
       - name: Run SystemUI contract tests
         run: python -m unittest discover -s tests -p 'test_systemui_contract.py' -v
+      - name: Validate SUPY Launcher3 integration contract
+        run: python scripts/aosp/validate_launcher3_contract.py
+      - name: Run Launcher3 contract tests
+        run: python -m unittest discover -s tests -p 'test_launcher3_contract.py' -v
       - name: Validate SUPY Android brand resources
         run: python scripts/aosp/validate_brand_resources.py
       - name: Run brand resource validator tests
