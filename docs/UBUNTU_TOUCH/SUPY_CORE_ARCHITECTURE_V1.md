@@ -137,3 +137,20 @@ GitHub Actions validates compilation and registry behavior.
 the registry contract tests pass. It does not prove the service has been
 installed on Ubuntu Touch, activated by the target's system D-Bus, or tested
 against real board hardware.
+
+
+## 11. Secure IPC milestone — phase 1: D-Bus peer identity
+
+- The read-only Core D-Bus adaptor exposes GetPeerIdentityJson().
+- The service obtains the caller's unique D-Bus name from the current message and resolves its Unix UID through the system bus daemon (Qt DBus serviceUid lookup).
+- Missing D-Bus context, malformed sender identity, unavailable bus credentials, and UID lookup errors return an unauthenticated result.
+- The D-Bus system policy grants only the five explicitly named read-only methods to clients; service-name ownership remains restricted to the dedicated supy-core account.
+- This authenticates the bus peer's Unix credential identity at the system-bus boundary. It does not prove which app binary is running, authenticate the human user, or grant access to privileged device resources.
+
+## 12. Secure IPC milestone — phase 2: policy boundary and regression contract
+
+- The policy test parses the installed D-Bus XML and verifies the service owner and exact default method allowlist.
+- Peer UID is identity evidence only; consumers must map it to an OS-managed app identity and independently apply SUPY-TRUST/1 plus SUPY-PERM/1 before protected operations.
+- Resource services must independently verify the actual D-Bus sender/UID and enforce authorization locally. They must not trust caller-supplied app IDs, UIDs, or an unbound broker boolean.
+- No mutating method, telephony action, SMS sender, file broker, or privileged command is exposed by this Core service.
+- CI compiles the Qt service and runs the D-Bus policy contract test. Runtime D-Bus integration and device validation remain outstanding.
