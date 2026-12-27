@@ -20,13 +20,25 @@ target_compile_options(supy-capability-registry PRIVATE
     -Wall -Wextra -Wpedantic -Werror
 )
 
+add_library(supy-telephony-probe
+    src/telephony_service/telephony_probe.cpp
+    src/telephony_service/telephony_probe.h
+)
+target_link_libraries(supy-telephony-probe PUBLIC Qt5::Core Qt5::DBus)
+target_include_directories(supy-telephony-probe PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/telephony_service
+)
+target_compile_options(supy-telephony-probe PRIVATE
+    -Wall -Wextra -Wpedantic -Werror
+)
+
 add_executable(supy-capability-service
     src/capability_service/main.cpp
     src/capability_service/dbus_service.cpp
     src/capability_service/dbus_service.h
 )
 target_link_libraries(supy-capability-service PRIVATE
-    supy-capability-registry Qt5::Core Qt5::DBus
+    supy-capability-registry supy-telephony-probe Qt5::Core Qt5::DBus
 )
 target_compile_options(supy-capability-service PRIVATE
     -Wall -Wextra -Wpedantic -Werror
