@@ -1,5 +1,10 @@
 # SUPY APPS
 
-This directory is reserved for first-party system and productivity applications.
+First-party application source is maintained in independent app folders.
+The first implementation is [SUPY Notes](supy-notes/README.md), a local-only
+Qt Quick application with note creation, editing, listing and deletion.
 
-Applications must follow platform permission rules, lifecycle expectations, offline requirements, accessibility guidance, and the SUPY design system. Each application needs a data inventory, permission rationale, test plan, and support owner.
+Apps must declare only the platform permissions they need, prefer local-first
+behavior, and pass accessibility, RTL/LTR, lifecycle, data-retention and
+permission reviews. Source code is not a package: Click packaging, installation
+and device validation remain release gates.
