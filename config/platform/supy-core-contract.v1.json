@@ -85,10 +85,13 @@
       "sms",
       "sim_management",
       "network_registration",
-      "signal_strength"
+      "signal_strength",
+      "sim_presence",
+      "operator_name",
+      "roaming_status"
     ],
     "user_action_policy": "calls and SMS are handed to trusted platform applications; user confirmation is required",
-    "privacy": "do_not_collect_phone_numbers_message_contents_imsi_imei_or_sim_serials",
+    "privacy": "do_not_collect_phone_numbers_message_contents_imsi_imei_or_sim_serials_and_never_exposes_cell_identifiers",
     "status": "integration_in_progress"
   }
 }
