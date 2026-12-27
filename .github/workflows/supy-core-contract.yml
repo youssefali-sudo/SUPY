@@ -10,6 +10,7 @@ on:
       - "scripts/platform/**"
       - "tests/test_board_profile.py"
       - "tests/platform/**"
+      - "tests/test_supy_dbus_policy.py"
       - "docs/UBUNTU_TOUCH/SUPY_CORE_ARCHITECTURE_V1.md"
       - ".github/workflows/supy-core-contract.yml"
   pull_request:
@@ -46,5 +47,7 @@ jobs:
         run: python scripts/platform/validate_board_profile.py --allow-template
       - name: Run board profile tests
         run: python -m unittest discover -s tests -p 'test_board_profile.py' -v
+      - name: Test SUPY system D-Bus policy
+        run: python -m unittest discover -s tests -p 'test_supy_dbus_policy.py' -v
       - name: Compile-check provider ABI header
         run: cc -std=c11 -Wall -Wextra -Werror -I core/include -fsyntax-only tests/platform/provider_header_smoke.c
