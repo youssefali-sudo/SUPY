@@ -132,3 +132,13 @@
 
 ## Working rule
 Do not mark a capability as implemented, compatible, secure, certified, or production-ready without reproducible evidence and an accountable review.
+
+## Adoption readiness — 2026-12-27
+
+- Added the project adoption proposal at `ADOPTION_PROPOSAL.md`, including the current infrastructure gap and a device-first collaboration milestone.
+- Updated `CONTRIBUTING.md` to make Ubuntu Touch + Lomiri the active contribution path and to distinguish historical AOSP artifacts.
+- Updated `SECURITY.md` with private vulnerability-reporting guidance and explicit limits on response guarantees.
+- Added the adoption/partnership documentation index under `docs/ADOPTION/`.
+- Corrected the root README so it no longer describes AOSP as the active product base.
+- Repository visibility remains private. No license has been selected or added. Public release is blocked on an explicit license decision and review of upstream notices, third-party assets and repository contents.
+- These are documentation and project-governance improvements only. They do not constitute an Ubuntu Touch source sync, system build, boot test, or device qualification.
