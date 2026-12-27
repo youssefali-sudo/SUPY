@@ -56,3 +56,11 @@ passed validation. It does not mean the app is installed or launchable.
 - It validates the snapshot schema, source and user scope, reverse-domain package IDs, versions, display titles, and duplicate IDs, then returns a deterministic list.
 - The result explicitly marks the snapshot as untrusted until a platform bridge authenticates its origin. Install, launch, uninstall, update, and runtime permission enforcement remain unavailable.
 - This is a data-contract layer only; it does not discover installed apps on a real device.
+
+
+## App Manager aggregation service
+
+- `manager_service.py` adapts validated source inventory and an optional installed Click snapshot into the App Manager UI data contract.
+- Installed packages remain hidden unless the caller explicitly attests that the platform bridge authenticated the snapshot; this module does not implement that authentication.
+- Invalid authenticated snapshots fail closed. The service never invokes system commands or performs install, launch, remove, update, or permission-grant actions.
+- Run its contract tests with `python -m unittest discover -s tests -p 'test_supy_app_manager_service.py' -v`.
