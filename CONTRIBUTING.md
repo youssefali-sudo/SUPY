@@ -54,7 +54,12 @@ Changes to boot, update, recovery, permissions, cryptography, signing, device ac
 
 ## Licensing
 
-No project-wide license is declared by this guide. Until maintainers publish an explicit license, do not assume repository content is licensed for reuse. Preserve all upstream copyright and license notices. Ask before submitting substantial code if licensing or contribution terms affect your plans.
+- Project-authored software and configuration are licensed under [GPL-3.0-or-later](LICENSE).
+- Original project documentation is licensed under [CC BY 4.0](LICENSE-DOCS.md).
+- SUPY names, logos and brand identifiers are excluded from those grants.
+- Third-party and upstream components retain their original licenses and notices.
+
+By submitting a contribution, you confirm that you have the right to submit it under the applicable project license. Preserve upstream notices and clearly identify copied or adapted material. If you are unsure about provenance or license compatibility, open an issue before contributing.
 
 ## Respectful collaboration
 
