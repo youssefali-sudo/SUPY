@@ -1,5 +1,8 @@
-# SUPY Website
+# SUPY project website
 
-This directory is reserved for the official SUPY website and public product materials when the public launch scope is approved.
+This directory is reserved for the public project site. No website application
+or deployable frontend currently exists here. Project status and engineering
+references live in the root README and `docs/`.
 
-Do not publish private architecture details, customer information, unannounced capabilities, credentials, or unverified security and compatibility claims.
+A future website is a separate, unprivileged project surface; it must not be
+confused with the mobile operating system, system shell, or cloud backend.
