@@ -1,0 +1,107 @@
+# SUPY Core architecture v1 — shared core, replaceable board support
+
+**Status:** Initial engineering contract  
+**Platform direction:** Ubuntu Touch + Lomiri  
+**Date:** 2026-12-27
+
+## 1. Objective
+
+Build one SUPY-owned product/userland layer that can be reused across multiple supported boards. Board-specific support is isolated behind a documented provider contract and a separate board-support package (BSP).
+
+This does not mean one binary image can boot on every board. Boot firmware, kernel, device tree, drivers, vendor firmware and power/display integration remain hardware-dependent.
+
+UBports documents the same essential separation: most of Ubuntu Touch's root filesystem is shared, while the hardware bridge differs between Halium and mainline devices. Android-origin devices may require device- and Android-version-specific vendor components. See the official references below.
+
+## 2. Layer model
+
+| Layer | Owner | Reused across boards? |
+|---|---|---|
+| Boot firmware / bootloader | Board vendor / upstream firmware project | No |
+| Kernel + device tree + drivers | Linux / board vendor / port maintainers | No |
+| Hardware adaptation | Halium provider or mainline Linux interfaces | Interface shared; implementation varies |
+| Ubuntu Touch base | UBports upstream | Mostly yes |
+| Lomiri shell and system services | UBports upstream | Mostly yes |
+| SUPY Core | SUPY project | Yes, subject to upstream API compatibility |
+| SUPY UX and apps | SUPY project | Yes, adaptive to form factor |
+
+## 3. SUPY Core modules
+
+### 3.1 Identity and release metadata
+Provides SUPY product identity, version metadata, support channel and provenance. It must not invent board identity; it reads it from the board provider or trusted OS metadata.
+
+### 3.2 Capability registry
+Normalizes capability states (unknown, unavailable, available, degraded) for display, diagnostics and feature gating. Unknown is never silently treated as available.
+
+### 3.3 Settings integration
+Provides a stable settings catalog for SUPY-owned preferences. Hardware operations remain delegated to upstream system services (for example NetworkManager or platform services), not direct writes from the UI.
+
+### 3.4 Localization and adaptive experience
+Defines Arabic RTL and English LTR behavior, scalable typography, phone/tablet layouts, keyboard/navigation accessibility and reduced-motion behavior.
+
+### 3.5 Security and update integration
+Consumes upstream security controls and update mechanisms. SUPY Core must not bypass AppArmor, permission prompts, package verification, update signatures or recovery safeguards.
+
+### 3.6 Diagnostics and provenance
+Reports OS version, core contract version, board profile identity, kernel release, provider ABI and known capability status. It must not collect personal content or transmit diagnostics without explicit consent.
+
+## 4. Board-provider contract
+
+The first C ABI is defined in core/include/supy/platform/provider_v1.h.
+
+The provider may:
+- Report board identity and architecture.
+- Report the state of a known capability identifier.
+- Return bounded errors when data is unavailable.
+
+The provider may not:
+- Execute arbitrary shell commands on behalf of the core.
+- Perform unrestricted privileged actions.
+- Modify bootloader, partitions or firmware.
+- Bypass upstream authorization and confinement.
+
+The contract is intentionally narrow. Actual hardware control remains in the kernel, device services and trusted Ubuntu Touch components.
+
+## 5. Board profile and qualification
+
+Each board gets a separate profile based on config/platform/board-profile.template.json. A profile must identify:
+- Exact board vendor, model, architecture and form factor.
+- Boot chain and firmware provenance.
+- Kernel family, version and source.
+- Mainline or Halium hardware path.
+- Capability status and evidence links.
+
+A profile is template, candidate or qualified. The validator checks structure only. Qualified additionally requires concrete values and evidence, but a human engineering review and actual build/boot/test reports remain mandatory.
+
+## 6. Build strategy
+
+1. Keep SUPY Core source and metadata independent of any one board.
+2. Pin Ubuntu Touch/Lomiri upstream revisions in a reproducible manifest.
+3. Build the shared userland layer against the pinned upstream baseline.
+4. Build a separate BSP/port for each declared board.
+5. Combine the shared rootfs and board-specific boot/hardware pieces through the supported UBports porting method.
+6. Run static checks first; do not call a source tree or CI metadata test a bootable image.
+7. Require a real build host and a physical or otherwise officially supported test target before release qualification.
+
+## 7. Current deliverables and remaining work
+
+- [x] Shared-core architecture boundary.
+- [x] Versioned provider ABI header.
+- [x] Board profile template.
+- [x] Structural profile validator and tests.
+- [x] CI workflow for contract checks.
+- [ ] Runtime capability service.
+- [ ] D-Bus integration and packaging for Ubuntu Touch.
+- [ ] Pinned upstream source manifest and build integration.
+- [ ] One real BSP contributed or built by a qualified partner.
+- [ ] Boot, hardware, recovery and security evidence.
+
+## 8. Official technical references
+
+- UBports porting introduction: https://docs.ubports.com/en/latest/porting/introduction/Intro.html
+- UBports kernel and hardware abstraction: https://docs.ubports.com/en/latest/systemdev/kernel-hal.html
+- UBports architecture: https://ubports.com/architecture
+- UBports Core UT OS overview: https://ubports.com/projects/core-ut-os-54
+
+## 9. Engineering truth
+
+SUPY Core is being designed to be board-independent. SUPY OS as a complete bootable product still requires a supported board port. The repository currently contains the contracts and validation scaffolding, not a compiled runtime or bootable system image.
