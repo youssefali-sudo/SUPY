@@ -20,6 +20,7 @@
 - Added a versioned declarative OEM configuration JSON Schema and a SUPY Original example.
 - Added per-device support manifest and device qualification process templates.
 - Added a Python OEM configuration validator, schema-boundary unit tests, pinned development dependency, and a GitHub Actions validation workflow.
+- Added AOSP build-foundation documents covering host requirements, baseline selection gates, and the reproducible build lifecycle.
 
 ## Verified automation
 
@@ -32,7 +33,8 @@
 ## Implementation and verification status
 
 - The OEM configuration contract and validator are committed; this is tooling for configuration data, not an Android OS implementation.
-- No AOSP source or device image has been built.
+- AOSP build planning is documented, but no build host has been provisioned or validated.
+- No AOSP source checkout or device image has been built.
 - No device has been selected for purchase or flashed.
 - No device has been qualified.
 - No kernel, BSP, vendor driver, or firmware compatibility is confirmed for a SUPY build.
@@ -45,7 +47,7 @@
 ## Current hardware direction
 
 - Product scope: smartphones and tablets.
-- Provisional research candidates: Pixel 8a (`akita`) and Pixel Tablet (`tangorpro`).
+- Provisional research candidates: Pixel 8a (akita) and Pixel Tablet (tangorpro).
 - These candidates use different Tensor generations and are not one shared hardware platform.
 - No purchase or flashing is authorized until binary availability, exact model/revision, restoration path, build-host access, and cost are checked.
 - The commercial OEM platform remains open and should be selected with a manufacturer/ODM that can provide a maintainable BSP and support commitment.
