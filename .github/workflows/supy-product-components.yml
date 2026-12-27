@@ -43,6 +43,7 @@ on:
       - "tests/test_security_audit_chain.py"
       - "tests/test_supy_app_registry.py"
       - "tests/test_supy_app_catalog.py"
+      - "tests/test_supy_click_adapter.py"
       - "tests/test_supy_permission_policy.py"
       - "tests/test_supy_phone_contract.py"
       - "tests/test_release_manifest.py"
