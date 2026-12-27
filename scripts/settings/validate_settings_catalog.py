@@ -10,7 +10,7 @@ from pathlib import Path
 DEFAULT_PATH = Path("config/settings/settings-catalog.v1.json")
 CATEGORY_KEYS = {"id", "title", "titleEn", "icon", "offline", "items"}
 ITEM_KEYS = {"id", "title", "owner", "operation", "sensitivity", "capability", "offline"}
-OWNERS = {"android_platform", "supy_settings", "supy_platform"}
+OWNERS = {"ubuntu_touch_platform", "supy_settings", "supy_platform"}
 SENSITIVITY = {"normal", "protected", "critical"}
 OPERATIONS = {
     "delegate_platform_settings",
