@@ -12,6 +12,8 @@ on:
       - "config/settings/**"
       - "scripts/settings/**"
       - "TOOLS/**"
+      - "UI/**"
+      - "tests/test_settings_ui_contract.py"
       - "tests/test_brain_action_policy.py"
       - "tests/test_cloud_offline_queue.py"
       - "tests/test_security_audit_chain.py"
