@@ -201,3 +201,16 @@ Do not mark a capability as implemented, compatible, secure, certified, or produ
 - Added a GitHub Actions workflow to compile the service and run its automated tests.
 - This milestone is source implementation plus CI validation scaffolding. It is not yet an installed Ubuntu Touch package, a confirmed D-Bus activation on a target, a board provider, or a bootable SUPY image.
 - No physical hardware, purchase, flashing, or device modification was required.
+
+
+## First executable product components — 2026-12-27
+
+- Added `APPS/supy-notes/Main.qml`: a local Qt Quick notes application source with SQLite-backed create, edit, list and delete flows. It has no network or cloud integration and is not yet packaged as an Ubuntu Touch Click app.
+- Added `BRAIN/policy/action_policy.py`: a fail-closed policy gate for model-proposed actions. It allowlists a few navigation intents, requires a confirmation flag for note mutations, and denies unknown/privileged actions. It does not execute actions or include an LLM.
+- Added `CLOUD/sync/offline_queue.py`: a SQLite offline outbox with bounded JSON payloads, idempotent event IDs, pending reads and acknowledgements. It has no network transport, server, identity or encryption implementation.
+- Added `SECURITY/audit/hash_chain.py`: a SHA-256 hash-chained local audit log and tamper verification. It is not a digital signature or protection against an attacker who can rewrite the entire log and trusted anchor.
+- Added focused unit tests for the BRAIN policy, CLOUD outbox and SECURITY audit chain, plus `.github/workflows/supy-product-components.yml`.
+- SUPY product-components CI run 52175575120 completed successfully: Python compilation, all three test suites and the SUPY Notes source-contract checks passed.
+- SUPY capability service CI run 52175290695 completed successfully: CMake configure, C++ build, registry tests and D-Bus metadata checks passed.
+- These results verify source compilation/tests in GitHub-hosted Linux CI only. They do not prove installation or runtime behavior on Ubuntu Touch hardware.
+- Still not implemented: app store/package manager, production cloud backend, model runtime or speech stack, full device security/verified boot, Ubuntu Touch source integration, OTA/recovery, or a bootable SUPY image.
