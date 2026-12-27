@@ -89,8 +89,11 @@ A profile is template, candidate or qualified. The validator checks structure on
 - [x] Board profile template.
 - [x] Structural profile validator and tests.
 - [x] CI workflow for contract checks.
-- [ ] Runtime capability service.
-- [ ] D-Bus integration and packaging for Ubuntu Touch.
+- [x] Initial read-only capability registry service source.
+- [x] Read-only D-Bus API contract and systemd/D-Bus activation templates.
+- [x] CMake build target and automated registry tests.
+- [ ] Reviewed board-provider loading and real hardware capability reporting.
+- [ ] Ubuntu Touch package integration and target-system validation.
 - [ ] Pinned upstream source manifest and build integration.
 - [ ] One real BSP contributed or built by a qualified partner.
 - [ ] Boot, hardware, recovery and security evidence.
@@ -105,3 +108,32 @@ A profile is template, candidate or qualified. The validator checks structure on
 ## 9. Engineering truth
 
 SUPY Core is being designed to be board-independent. SUPY OS as a complete bootable product still requires a supported board port. The repository currently contains the contracts and validation scaffolding, not a compiled runtime or bootable system image.
+
+
+## 10. Initial runtime service implementation (v0.1.0)
+
+The first source implementation lives in `core/src/capability_service/`.
+It exposes the `org.supy.Core1` system-bus interface at
+`/org/supy/Core1` with read-only methods for service version, a JSON snapshot,
+and an individual capability state.
+
+The initial service reads bounded device-tree model metadata where present and
+the kernel/architecture strings exposed by Qt. It does not load a board-provider
+shared library yet. All 14 hardware capabilities therefore remain
+`unknown`; the service deliberately does not infer camera, touch, radio,
+display, or other support from a model name.
+
+The systemd template runs as the dedicated unprivileged `supy-core` account,
+has an empty Linux capability set, and enables filesystem/kernel hardening.
+The D-Bus policy permits the service account to own its name and clients to call
+its read-only interface. Packaging notes describe the account and install
+requirements.
+
+Build/test entry point: `cmake -S core -B build -DBUILD_TESTING=ON`, followed
+by `cmake --build build` and `ctest --test-dir build --output-on-failure`.
+GitHub Actions validates compilation and registry behavior.
+
+**Evidence boundary:** a successful CI build/test proves the source compiles and
+the registry contract tests pass. It does not prove the service has been
+installed on Ubuntu Touch, activated by the target's system D-Bus, or tested
+against real board hardware.
