@@ -128,6 +128,7 @@ See [ADR-0006](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md) and the 
 Start here:
 - [Arabic project overview](docs/AR/PROJECT_OVERVIEW.md)
 - [Arabic engineering roadmap](docs/AR/ROADMAP.md)
+- [Arabic device qualification framework](docs/AR/DEVICE_QUALIFICATION.md)
 - [Current project status](docs/STATUS.md)
 - [Adoption proposal](ADOPTION_PROPOSAL.md)
 - [Contribution guide](CONTRIBUTING.md)
