@@ -11,6 +11,9 @@ on:
       - "config/platform/launcher3-integration-contract.v1.json"
       - "scripts/aosp/validate_launcher3_contract.py"
       - "tests/test_launcher3_contract.py"
+      - "scripts/aosp/inspect_systemui_source.py"
+      - "tests/test_systemui_source_inspection.py"
+      - "docs/AOSP/SYSTEMUI_SOURCE_INVENTORY_RUNBOOK.md"
       - "scripts/aosp/inspect_launcher3_source.py"
       - "tests/test_launcher3_source_inspection.py"
       - "docs/AOSP/LAUNCHER3_SOURCE_INVENTORY_RUNBOOK.md"
@@ -96,6 +99,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_launcher3_contract.py' -v
       - name: Run read-only Launcher3 source inventory tests
         run: python -m unittest discover -s tests -p 'test_launcher3_source_inspection.py' -v
+      - name: Run read-only SystemUI source inventory tests
+        run: python -m unittest discover -s tests -p 'test_systemui_source_inspection.py' -v
       - name: Validate SUPY Android brand resources
         run: python scripts/aosp/validate_brand_resources.py
       - name: Run brand resource validator tests
