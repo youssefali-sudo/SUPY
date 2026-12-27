@@ -1,16 +1,25 @@
-# SUPY user interface layer
+# SUPY OS user interface
 
-The active product UI target is Ubuntu Touch + Lomiri. SUPY should integrate
-with supported shell and system-app extension points, not present a standalone
-launcher as the operating system.
+The settings screen is implemented as a Qt Quick/QML component at
+`UI/settings/SettingsPage.qml`.
 
-- `config/ui/design-tokens.v1.json` — shared visual tokens.
-- `config/ui/branding-tokens.v1.json` — brand token mapping.
-- `config/settings/settings-catalog.v1.json` — proposed Settings navigation
-  catalog, checked by `scripts/settings/validate_settings_catalog.py`.
-- `APPS/supy-notes/Main.qml` — first local-first QML application prototype.
+## Settings screen contract
 
-The settings catalog is metadata only. It cannot change radios, permissions,
-brightness, lock state, updates, or protected device settings. Those actions
-must be delegated to real platform services after integration and security
-review. A SUPY system shell is not yet implemented.
+- Arabic-first, right-to-left layout with responsive flow for category chips.
+- Receives categories from the validated settings catalog through its
+  `categories` property.
+- Supports category selection and local filtering by title, ID, or capability.
+- Emits `settingRequested(settingId)` for the platform integration layer.
+- Starts with `platformBridgeAvailable: false`; it does not claim to change
+  Wi-Fi, Bluetooth, permissions, biometrics, updates, or other device settings.
+- No privileged shell commands or direct hardware writes are performed by QML.
+
+The component is a UI layer, not a complete Settings application yet. A trusted
+Ubuntu Touch/Lomiri bridge and persistent preference service must be implemented
+and tested before device controls are enabled.
+
+## Visual direction
+
+- Deep navy surfaces with calm blue accents.
+- High-contrast Arabic typography and touch-friendly rows.
+- Shared SUPY branding assets live in `assets/branding/`.
