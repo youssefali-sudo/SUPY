@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "status": "engineering-contract",
+  "product": "SUPY OS",
+  "scope": ["phone", "tablet"],
+  "surfaces": [
+    {"id":"status_bar","owner":"AOSP SystemUI","trusted":true},
+    {"id":"notification_shade","owner":"AOSP SystemUI","trusted":true},
+    {"id":"quick_settings","owner":"AOSP SystemUI","trusted":true},
+    {"id":"privacy_indicators","owner":"Android framework and AOSP SystemUI","trusted":true},
+    {"id":"keyguard","owner":"Android Keyguard and credential framework","trusted":true},
+    {"id":"recents","owner":"Android task/window management with platform UI integration","trusted":true},
+    {"id":"home","owner":"AOSP Launcher3 or approved platform home","trusted":false},
+    {"id":"app_icons","owner":"PackageManager and LauncherApps","trusted":false},
+    {"id":"settings","owner":"AOSP Settings and framework services","trusted":true}
+  ],
+  "launcher_icon_policy": {
+    "resolve_installed_apps_from_platform": true,
+    "preserve_adaptive_icon_layers": true,
+    "preserve_work_profile_badges": true,
+    "hardcode_app_catalog": false,
+    "replace_all_app_icons_with_supy_brand": false,
+    "fallback_to_original_icon_when_themed_asset_missing": true
+  },
+  "security_invariants": {
+    "preserve_verified_boot": true,
+    "preserve_selinux_enforcement": true,
+    "preserve_platform_permission_checks": true,
+    "preserve_keyguard_credential_flow": true,
+    "preserve_privacy_indicators": true,
+    "preserve_notification_lock_screen_redaction": true,
+    "preserve_user_and_work_profile_isolation": true,
+    "allow_ui_to_self_grant_privileges": false,
+    "allow_spoofed_system_security_surfaces": false
+  },
+  "implementation_gates": [
+    "pinned_aosp_manifest",
+    "unmodified_aosp_build_and_boot",
+    "branch_specific_systemui_launcher_source_inventory",
+    "reviewed_overlayable_resource_inventory",
+    "incremental_platform_integration",
+    "phone_tablet_regression",
+    "security_and_compatibility_evidence"
+  ],
+  "evidence_required_before_claiming_implementation": [
+    "aosp_build_logs",
+    "system_image_hashes",
+    "emulator_or_device_boot_evidence",
+    "systemui_regression_results",
+    "launcher_package_profile_icon_regression_results",
+    "security_review"
+  ],
+  "explicitly_not_implemented": [
+    "no_aosp_source_checkout",
+    "no_systemui_source_patch",
+    "no_launcher3_source_patch",
+    "no_compiled_overlay",
+    "no_system_image",
+    "no_device_qualification"
+  ]
+}
