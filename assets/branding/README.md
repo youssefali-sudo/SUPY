@@ -15,3 +15,7 @@ This folder contains the initial vector identity assets for SUPY OS.
 - Do not place text, borders, or other marks inside the shield.
 
 The original generated concept poster is a visual direction reference. These SVGs are clean vector redraws for product use, not an exact pixel trace of the poster.
+
+## License and brand permissions
+
+The SUPY name, wordmark, shield, logos, and other brand identifiers in this folder are **not** covered by the repository's GPL-3.0-or-later software license or CC BY 4.0 documentation license. Do not use them in a way that implies an official SUPY release, endorsement, or affiliation without written permission from the project owner. This note does not claim that a trademark registration exists.
