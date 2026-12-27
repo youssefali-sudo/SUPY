@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Small, safe SUPY repository inspection CLI (no install or execution commands)."""
+"""Read-only SUPY repository inspection CLI (no install or execution commands)."""
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from OS.apps.registry import AppManifestError, load_manifest  # noqa: E402
+from OS.settings.catalog import SettingsCatalogError, load_catalog  # noqa: E402
 
 
 def app_dirs(root: Path) -> list[Path]:
@@ -22,8 +22,35 @@ def main() -> int:
     sub.add_parser("apps", help="list valid app manifests")
     validate = sub.add_parser("validate-apps", help="validate all app manifests")
     validate.add_argument("--root", type=Path, default=ROOT)
+    settings = sub.add_parser("settings", help="list the read-only settings catalog")
+    settings.add_argument("--category", help="filter by category id")
+    settings.add_argument("--root", type=Path, default=ROOT)
+    validate_settings = sub.add_parser("validate-settings", help="validate the settings catalog")
+    validate_settings.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
     root = getattr(args, "root", ROOT).resolve()
+
+    if args.command in {"settings", "validate-settings"}:
+        try:
+            catalog = load_catalog(root / "config/settings/settings-catalog.v1.json")
+        except (SettingsCatalogError, OSError) as exc:
+            print(f"INVALID SETTINGS CATALOG: {exc}", file=sys.stderr)
+            return 1
+        if args.command == "validate-settings":
+            count = sum(len(category["items"]) for category in catalog["categories"])
+            print(f"Validated {len(catalog['categories'])} settings categories and {count} entries.")
+            return 0
+        categories = [c for c in catalog["categories"] if not args.category or c["id"] == args.category]
+        if args.category and not categories:
+            print(f"Unknown settings category: {args.category}", file=sys.stderr)
+            return 2
+        for category in categories:
+            print(f"[{category['id']}] {category['title']} / {category['titleEn']}")
+            for item in category["items"]:
+                print(f"  {item['id']}\t{item['title']}\t{item['owner']}\t{item['operation']}")
+        print("Catalog only: no device setting was changed.")
+        return 0
+
     dirs = app_dirs(root)
     if not dirs:
         print("No application manifests found.", file=sys.stderr)
