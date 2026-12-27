@@ -36,15 +36,16 @@
 - Added the initial SUPY brand asset package: vector symbol/wordmark, monochrome mark, app-icon and boot-logo artwork, brand guide, and versioned identity tokens.
 - Prepared Android adaptive-icon XML, vector foreground, color/string resources, and a platform branding integration contract. Added an AOSP RRO integration contract and a validator/test suite that checks Android color/string resources against the versioned brand tokens. These are source resources only; they are not yet compiled or integrated into an AOSP product.
 - Added a security program index, proposed platform security baseline, initial threat model, release security gates, and incident-response procedure.
-- Added a least-privilege GitHub Actions security workflow for repository secret scanning (Gitleaks) and Python development-dependency auditing (pip-audit). The workflow has been committed but its first run and findings have not yet been verified.
+- Added a least-privilege GitHub Actions security workflow for repository secret scanning (Gitleaks) and Python development-dependency auditing (pip-audit). The earlier security run was cancelled before results were produced; concurrency is now configured to queue scans rather than cancel them on newer pushes. A completed scan and findings are still pending verification.
 - Added the first SUPY-owned Android product-property fragment under device/supy/common, restricted to the ro.supy.* namespace.
 - Added a shared SUPY Original product identity fragment setting brand, manufacturer, and model; it deliberately leaves target name, device, board, kernel, and vendor integration to a verified target-specific layer.
 - Added a dedicated device/product configuration guide plus a strict validator and unit tests for the shared identity fragment. Wired these checks into the free platform-config CI workflow for push and pull-request changes.
 - Added the SUPY Settings v1 Arabic-first information architecture and machine-readable catalog for network, display, sound, privacy, security, apps, and system/update categories.
+- Added the native About SUPY Settings integration contract: read-only identity metadata, authoritative Android version/build/patch sources, privacy boundaries, localization, adaptive layout, and evidence gates. This remains a specification pending the AOSP source checkout.
 - Added a catalog validator and unit tests that reject duplicate IDs, unknown operations, and unsafe ownership of critical settings.
 - Extended the free platform CI workflow to validate the Settings catalog and run its tests alongside product-property checks.
 - Added a Python validator and unit tests for duplicate, unreviewed, malformed, missing, and non-SUPY properties.
-- Added a free GitHub Actions workflow to validate SUPY product-property and shared product identity fragments; the run for the latest workflow-trigger commit passed. Added brand-resource consistency validation and wired it into the same workflow; its first run is pending.
+- Added a free GitHub Actions workflow to validate SUPY product-property, shared product identity, Settings catalog, and Android brand-resource consistency. Platform configuration run #8 completed successfully: https://github.com/youssefali-sudo/SUPY/actions/runs/52167219070.
 - Documented the property fragment's integration gate; it is not yet included by an AOSP product makefile.
 
 - Added SUPY SystemUI + Launcher3 native platform integration contract covering component ownership, app-icon fidelity, RRO constraints, phone/tablet behavior, security invariants, implementation gates, and regression matrix; this is a specification only and does not claim AOSP source integration.
