@@ -73,3 +73,16 @@ passed validation. It does not mean the app is installed or launchable.
 - When no authenticated installed inventory exists, reconciliation is `null`: the system does not incorrectly label source apps as uninstalled.
 - Reconciliation is informational only; it cannot install, update, launch, remove, or repair applications.
 - Tests: `python -m unittest discover -s tests -p 'test_supy_app_reconciliation.py' -v`.
+
+
+
+## Persistent application permission decisions (v1)
+
+- `permission_store.py` stores per-user, per-app, per-permission decisions in SQLite.
+- Decisions are deny-by-default; only an explicit `allow` creates an effective grant. A later deny or revoke removes it from the effective grant set.
+- The audit table records grant/deny/revoke transitions in the same database transaction as the current decision.
+- User and app scopes are part of the primary key, preventing one user's grant from authorizing another user or app.
+- The store rejects undeclared/unknown permissions and refuses a symlink database path.
+- Tests: `python -m unittest discover -s tests -p 'test_supy_permission_store.py' -v`.
+
+**Important boundary:** this is persistent policy state, not a trusted consent screen, authenticated user identity provider, tamper-proof audit log, or OS resource enforcement. Production integration must protect the database, authenticate the user, and check decisions at each privileged service boundary. No app is granted real device access by this module alone.
