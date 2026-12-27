@@ -1,0 +1,58 @@
+name: SUPY product components
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "BRAIN/**"
+      - "CLOUD/**"
+      - "SECURITY/**"
+      - "APPS/**"
+      - "tests/test_brain_action_policy.py"
+      - "tests/test_cloud_offline_queue.py"
+      - "tests/test_security_audit_chain.py"
+      - ".github/workflows/supy-product-components.yml"
+  pull_request:
+    paths:
+      - "BRAIN/**"
+      - "CLOUD/**"
+      - "SECURITY/**"
+      - "APPS/**"
+      - "tests/test_brain_action_policy.py"
+      - "tests/test_cloud_offline_queue.py"
+      - "tests/test_security_audit_chain.py"
+      - ".github/workflows/supy-product-components.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supy-components-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  python-components:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python sources
+        run: python -m compileall -q BRAIN CLOUD SECURITY tests
+      - name: Test SUPY BRAIN policy gate
+        run: python -m unittest discover -s tests -p 'test_brain_action_policy.py' -v
+      - name: Test SUPY CLOUD offline queue
+        run: python -m unittest discover -s tests -p 'test_cloud_offline_queue.py' -v
+      - name: Test SUPY SECURITY audit chain
+        run: python -m unittest discover -s tests -p 'test_security_audit_chain.py' -v
+      - name: Check SUPY Notes source contract
+        run: |
+          test -s APPS/supy-notes/Main.qml
+          grep -q 'QtQuick.LocalStorage' APPS/supy-notes/Main.qml
+          grep -q 'CREATE TABLE IF NOT EXISTS notes' APPS/supy-notes/Main.qml
+          grep -q 'function saveNote' APPS/supy-notes/Main.qml
+          grep -q 'function deleteNote' APPS/supy-notes/Main.qml
