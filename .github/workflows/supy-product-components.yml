@@ -20,7 +20,6 @@ on:
       - "tests/test_supy_app_registry.py"
       - "tests/test_supyctl.py"
       - "tests/test_settings_catalog.py"
-      - "tests/test_settings_ui_contract.py"
       - ".github/workflows/supy-product-components.yml"
   pull_request:
     paths:
@@ -32,6 +31,8 @@ on:
       - "config/settings/**"
       - "scripts/settings/**"
       - "TOOLS/**"
+      - "UI/**"
+      - "tests/test_settings_ui_contract.py"
       - "tests/test_brain_action_policy.py"
       - "tests/test_cloud_offline_queue.py"
       - "tests/test_security_audit_chain.py"
