@@ -9,10 +9,12 @@ on:
       - "SECURITY/**"
       - "APPS/**"
       - "OS/**"
+      - "TOOLS/**"
       - "tests/test_brain_action_policy.py"
       - "tests/test_cloud_offline_queue.py"
       - "tests/test_security_audit_chain.py"
       - "tests/test_supy_app_registry.py"
+      - "tests/test_supyctl.py"
       - ".github/workflows/supy-product-components.yml"
   pull_request:
     paths:
@@ -53,6 +55,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_security_audit_chain.py' -v
       - name: Test SUPY application registry
         run: python -m unittest discover -s tests -p 'test_supy_app_registry.py' -v
+      - name: Test SUPY developer CLI
+        run: python -m unittest discover -s tests -p 'test_supyctl.py' -v
+      - name: Validate all application manifests
+        run: python TOOLS/supyctl.py validate-apps
       - name: Check SUPY Notes source contract
         run: |
           test -s APPS/supy-notes/Main.qml
