@@ -16,7 +16,7 @@ This is the primary engineering workstream for the SUPY OS product. SUPY OS is a
 ## First milestones
 
 1. Freeze the product architecture and AOSP decision in ADR-0004.
-2. Select an AOSP baseline only after release and target compatibility review.
+2. Use ADR-0005's Android 17 QPR2 baseline candidate and record the resolved manifest revision at sync time.
 3. Run the read-only host preflight and identify a suitable Linux build host.
 4. Build and boot an unmodified supported AOSP virtual target.
 5. Add the first SUPY product configuration and verify it in a new image.
@@ -40,6 +40,7 @@ See [AOSP host tools](../../scripts/aosp/README.md) and [host requirements](../B
 ## Related documents
 
 - [ADR-0004: AOSP as the SUPY OS product foundation](../DECISIONS/ADR-0004-aosp-as-the-product-base.md)
+- [ADR-0005: AOSP 17 QPR2 baseline candidate](../DECISIONS/ADR-0005-aosp-17-qpr2-baseline-candidate.md)
 - [AOSP build foundation](../BUILD/README.md)
 - [System UI requirements](../UI/README.md)
 - [SUPY SystemUI + Launcher3 platform integration contract](./SUPY_SYSTEMUI_LAUNCHER3_PLATFORM_INTEGRATION_V1.md)
