@@ -44,7 +44,7 @@ def validate(path: Path) -> list[str]:
         if line == EXPECTED_INHERIT:
             inherit_count += 1
             continue
-        match = re.fullmatch(r"([A-Z0-9_]+)\\s*:=\\s*(.+)", line)
+        match = re.fullmatch(r"([A-Z0-9_]+)\s*:=\s*(.+)", line)
         if not match:
             errors.append(f"unexpected make directive: {line}")
             continue
