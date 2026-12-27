@@ -1,0 +1,55 @@
+#include "telephony_probe.h"
+
+#include <cstdlib>
+#include <iostream>
+
+int main()
+{
+    QVariantMap properties;
+    properties.insert(QStringLiteral("Manufacturer"), QStringLiteral("Test Modem"));
+    properties.insert(QStringLiteral("Model"), QStringLiteral("Reference"));
+    properties.insert(QStringLiteral("Powered"), true);
+    properties.insert(QStringLiteral("Online"), true);
+    properties.insert(QStringLiteral("Serial"), QStringLiteral("MUST_NOT_LEAK"));
+    properties.insert(QStringLiteral("Interfaces"), QStringList{
+        QStringLiteral("org.ofono.VoiceCallManager"),
+        QStringLiteral("org.ofono.MessageManager"),
+        QStringLiteral("org.ofono.SimManager"),
+        QStringLiteral("org.ofono.NetworkRegistration")
+    });
+
+    QVariantMap registration;
+    registration.insert(QStringLiteral("Status"), QStringLiteral("registered"));
+    registration.insert(QStringLiteral("Strength"), 73);
+
+    const auto modem = supy::TelephonyModemSnapshot::fromProperties(
+        QStringLiteral("/ril_0"), properties, registration);
+    if (!modem.voiceCalls || !modem.sms || !modem.simManager ||
+        !modem.networkRegistration || modem.signalStrength != 73 ||
+        modem.registrationStatus != QStringLiteral("registered")) {
+        std::cerr << "Telephony capability parsing failed\n";
+        return EXIT_FAILURE;
+    }
+
+    const auto snapshot = supy::TelephonyProbe::snapshotFromModems({modem}, true);
+    const QJsonArray modems = snapshot.value(QStringLiteral("modems")).toArray();
+    const QByteArray json = QJsonDocument(snapshot).toJson(QJsonDocument::Compact);
+    if (modems.size() != 1 ||
+        !snapshot.value(QStringLiteral("voice_calls_available")).toBool() ||
+        !snapshot.value(QStringLiteral("sms_available")).toBool() ||
+        json.contains("MUST_NOT_LEAK") || json.contains("Serial")) {
+        std::cerr << "Telephony snapshot contract or privacy check failed\n";
+        return EXIT_FAILURE;
+    }
+
+    const auto unavailable = supy::TelephonyProbe::snapshotFromModems(
+        {}, false, QStringLiteral("ofono_unavailable"));
+    if (unavailable.value(QStringLiteral("backend_available")).toBool() ||
+        unavailable.value(QStringLiteral("modem_count")).toInt() != 0) {
+        std::cerr << "Unavailable backend must fail closed\n";
+        return EXIT_FAILURE;
+    }
+
+    std::cout << "Telephony probe contract checks passed\n";
+    return EXIT_SUCCESS;
+}
