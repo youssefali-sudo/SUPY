@@ -44,6 +44,7 @@ class AppManagerServiceTests(unittest.TestCase):
         self.assertEqual(result["source_apps"][0]["declared_permissions"], ["storage.local"])
         self.assertFalse(result["source_apps"][0]["launchable"])
         self.assertFalse(result["inventory_bridge_available"])
+        self.assertIsNone(result["reconciliation"])
 
     def test_unattested_snapshot_is_not_exposed(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -63,6 +64,7 @@ class AppManagerServiceTests(unittest.TestCase):
         self.assertTrue(result["inventory_bridge_available"])
         self.assertEqual(result["installed_apps"][0]["name"], "org.supy.notes")
         self.assertFalse(result["capabilities"]["launch"])
+        self.assertEqual(result["reconciliation"]["summary"]["source_and_installed_match"], 1)
 
     def test_invalid_authenticated_snapshot_fails_closed(self):
         with tempfile.TemporaryDirectory() as temp:
