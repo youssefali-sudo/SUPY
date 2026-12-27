@@ -20,7 +20,7 @@ SYSTEMUI_PATH = "packages/SystemUI"
 DISCOVERY_TERMS = {
     "status_bar": ("statusbar", "status_bar"),
     "notifications": ("notification", "notifications"),
-    "quick_settings": ("quicksettings", "quick_settings", "qs"),
+    "quick_settings": ("quicksettings", "quick_settings"),
     "keyguard": ("keyguard", "lockscreen", "lock_screen"),
     "privacy": ("privacy", "sensors"),
 }
