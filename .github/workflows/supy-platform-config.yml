@@ -9,6 +9,8 @@ on:
       - "scripts/settings/**"
       - "docs/UI/SUPY_SETTINGS_EXPERIENCE_V1.md"
       - "tests/test_settings_catalog.py"
+      - "scripts/aosp/sync-source.sh"
+      - "docs/BUILD/AOSP_SOURCE_SYNC_RUNBOOK.md"
       - "scripts/aosp/validate_supy_properties.py"
       - "scripts/aosp/validate_supy_product_fragment.py"
       - "scripts/aosp/validate_brand_resources.py"
