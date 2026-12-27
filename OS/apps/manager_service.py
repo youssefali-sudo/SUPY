@@ -13,7 +13,7 @@ from OS.apps.catalog import build_app_catalog
 from OS.apps.reconciliation import reconcile_app_inventories
 from OS.apps.installed_inventory import (
     InstalledInventoryError,
-    validate_installed_snapshot,
+    AuthenticatedInstalledSnapshot,
 )
 
 
@@ -24,14 +24,12 @@ class AppManagerServiceError(ValueError):
 def build_manager_snapshot(
     apps_root: str | Path,
     *,
-    installed_snapshot: Any = None,
-    bridge_authenticated: bool = False,
+    authenticated_snapshot: AuthenticatedInstalledSnapshot | None = None,
 ) -> dict[str, Any]:
     """Return UI-ready source and installed lists without performing actions.
 
-    The installed snapshot is ignored unless the caller explicitly attests that
-    its bridge authenticated the origin. Authentication itself is outside this
-    module and must be implemented by the platform integration.
+    Installed data is accepted only as a bridge-issued wrapper. A caller-supplied
+    boolean is never accepted as proof of platform authentication.
     """
     source = build_app_catalog(apps_root)
     source_apps = []
@@ -55,11 +53,11 @@ def build_manager_snapshot(
 
     installed_apps: list[dict[str, Any]] = []
     bridge_available = False
-    if bridge_authenticated and installed_snapshot is not None:
-        try:
-            installed = validate_installed_snapshot(installed_snapshot)
-        except InstalledInventoryError as exc:
-            raise AppManagerServiceError(str(exc)) from exc
+    if authenticated_snapshot is not None:
+        if (not isinstance(authenticated_snapshot, AuthenticatedInstalledSnapshot)
+                or not authenticated_snapshot.is_bridge_issued()):
+            raise AppManagerServiceError("installed_snapshot_not_bridge_authenticated")
+        installed = authenticated_snapshot.inventory
         installed_apps = [{
             "name": item["name"],
             "app_id": item["name"],
