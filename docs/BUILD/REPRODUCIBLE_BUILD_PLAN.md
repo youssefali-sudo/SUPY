@@ -19,39 +19,37 @@ SUPY remains the product and engineering monorepo. The full AOSP source tree sho
 - Device integration workspace: device-specific tree, kernel sources, HAL integration, and legally obtained vendor components.
 - Artifact store: build outputs, checksums, test reports, and release bundles with controlled retention.
 
-## Staged execution
+## B0 — Baseline inputs locked
 
-### B0 — Inputs locked
-
-- [ ] Select a candidate AOSP branch based on baseline-selection gates.
-- [ ] Record manifest URL, branch, resolved manifest revision, and sync date.
+- [x] Record AOSP 17 QPR2 as the initial baseline candidate in ADR-0005.
+- [x] Record official manifest URL and moving branch alias.
+- [x] Record the current generic Cuttlefish target candidate.
+- [ ] Sync the manifest and record the resolved manifest revision.
 - [ ] Record the exact build host image, package set, and Repo version.
-- [ ] Identify whether the target is virtual or a named physical device.
-- [ ] Confirm licenses and provenance for every non-AOSP component.
+- [ ] Confirm whether the first build host and target are practically available.
 
-### B1 — Source acquisition
+## B1 — Source acquisition
 
-- [ ] Initialize Repo using the official AOSP instructions.
+- [ ] Initialize Repo using the official AOSP instructions and the branch alias in ADR-0005.
 - [ ] Sync the selected branch.
 - [ ] Save the resolved manifest (`repo manifest -r`) as a build input artifact.
 - [ ] Record source revision and checksums.
 - [ ] Verify the checkout is clean before applying SUPY changes.
 
-### B2 — Generic virtual baseline
+## B2 — Generic virtual baseline
 
-Initial candidate target from current AOSP build documentation:
+Initial candidate target:
 
-`aosp_cf_x86_64_only_phone-aosp_current-userdebug`
+`aosp_cf_x86_64_only_phone-userdebug`
 
 This is a virtual Cuttlefish phone target, not a physical handset firmware target. Reconfirm that the product and release configuration exist in the exact pinned branch before starting the build.
 
-- [ ] Choose the upstream-supported virtual target for the pinned branch.
 - [ ] Build without SUPY modifications first.
 - [ ] Preserve build logs, target name, manifest, and output checksums.
 - [ ] Boot/test the resulting virtual image using the matching Cuttlefish host package and KVM-capable environment.
 - [ ] Mark this result as generic AOSP validation only.
 
-### B3 — SUPY product integration
+## B3 — SUPY product integration
 
 - [ ] Add SUPY-owned product configuration, product identity, overlays, and default resource configuration in isolated source-controlled directories.
 - [ ] Use Runtime Resource Overlays (RRO) only where appropriate and documented.
@@ -59,14 +57,14 @@ This is a virtual Cuttlefish phone target, not a physical handset firmware targe
 - [ ] Add automated tests for each SUPY-owned component.
 - [ ] Rebuild and compare artifacts against the clean baseline.
 
-### B4 — First system-surface integration
+## B4 — First system-surface integration
 
 - [ ] Select one low-risk, clearly scoped platform surface.
 - [ ] Integrate through the correct AOSP platform module and privileged boundary.
 - [ ] Preserve permission, keyguard, trusted UI, and privileged-service boundaries.
 - [ ] Add tests, build the image, boot it, and retain regression logs.
 
-### B5 — Physical device integration
+## B5 — Physical device integration
 
 - [ ] Select one exact phone/tablet model and hardware revision.
 - [ ] Obtain supported BSP, kernel/device tree, HALs, firmware, and vendor components with valid rights.
@@ -74,7 +72,7 @@ This is a virtual Cuttlefish phone target, not a physical handset firmware targe
 - [ ] Build the device target and record all proprietary inputs by version/hash without publishing restricted binaries.
 - [ ] Boot on the exact device and execute the qualification process.
 
-### B6 — Release engineering
+## B6 — Release engineering
 
 - [ ] Establish release signing in a protected environment.
 - [ ] Verify Verified Boot/AVB integration and rollback protections for the target.
@@ -86,7 +84,7 @@ This is a virtual Cuttlefish phone target, not a physical handset firmware targe
 
 Each build record must include:
 - SUPY commit SHA.
-- AOSP manifest URL, branch, and resolved manifest revision.
+- AOSP manifest URL, branch, resolved manifest revision, and sync date.
 - Device/virtual target and build variant.
 - Build host image and tool versions.
 - Vendor/BSP input versions and provenance (if applicable).
@@ -105,6 +103,7 @@ Each build record must include:
 
 ## Upstream references
 
+- https://source.android.com/docs/setup/about/faqs
 - https://source.android.com/docs/setup/start/requirements
 - https://source.android.com/docs/setup/build/building
 - https://source.android.com/docs/devices/cuttlefish/get-started
