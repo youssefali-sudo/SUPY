@@ -38,8 +38,6 @@ jobs:
         run: go install github.com/zricethezav/gitleaks/v8@v8.24.2
 
       - name: Scan Git history and working tree
-        env:
-          PATH: ${{ env.PATH }}:${{ github.workspace }}/go/bin
         run: |
           "$(go env GOPATH)/bin/gitleaks" git . --redact --verbose
           "$(go env GOPATH)/bin/gitleaks" dir . --redact --verbose
