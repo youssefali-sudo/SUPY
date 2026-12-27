@@ -11,15 +11,24 @@ on:
       - "tests/test_settings_catalog.py"
       - "scripts/aosp/validate_supy_properties.py"
       - "scripts/aosp/validate_supy_product_fragment.py"
+      - "scripts/aosp/validate_brand_resources.py"
+      - "config/ui/branding-tokens.v1.json"
+      - "platform/android-resources/supy-branding/**"
+      - "tests/test_brand_resources.py"
       - "tests/test_supy_system_properties.py"
       - "tests/test_supy_product_fragment.py"
+      - "docs/UI/SUPY_ANDROID_PLATFORM_RESOURCE_OVERLAY_CONTRACT_V1.md"
       - ".github/workflows/supy-platform-config.yml"
   pull_request:
     paths:
       - "device/supy/**"
       - "scripts/aosp/validate_supy_properties.py"
       - "scripts/aosp/validate_supy_product_fragment.py"
+      - "scripts/aosp/validate_brand_resources.py"
+      - "config/ui/branding-tokens.v1.json"
+      - "platform/android-resources/supy-branding/**"
       - "tests/test_supy_system_properties.py"
+      - "tests/test_brand_resources.py"
       - "tests/test_supy_product_fragment.py"
       - ".github/workflows/supy-platform-config.yml"
   workflow_dispatch:
@@ -50,6 +59,10 @@ jobs:
         run: python scripts/aosp/validate_supy_product_fragment.py
       - name: Run product fragment validator tests
         run: python -m unittest discover -s tests -p 'test_supy_product_fragment.py' -v
+      - name: Validate SUPY Android brand resources
+        run: python scripts/aosp/validate_brand_resources.py
+      - name: Run brand resource validator tests
+        run: python -m unittest discover -s tests -p 'test_brand_resources.py' -v
       - name: Validate SUPY Settings catalog
         run: python scripts/settings/validate_settings_catalog.py
       - name: Run Settings catalog tests
