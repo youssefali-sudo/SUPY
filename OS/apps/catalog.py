@@ -27,7 +27,7 @@ def build_app_catalog(apps_root: str | Path) -> dict[str, Any]:
 
     entries: list[dict[str, Any]] = []
     ids: dict[str, list[int]] = {}
-    for app_dir in sorted((p for p in root.iterdir() if p.is_dir()), key=lambda p: p.name):
+    for app_dir in sorted((p for p in root.iterdir() if p.is_dir() or p.is_symlink()), key=lambda p: p.name):
         manifest_path = app_dir / "manifest.json"
         if not manifest_path.exists() and not manifest_path.is_symlink():
             continue
