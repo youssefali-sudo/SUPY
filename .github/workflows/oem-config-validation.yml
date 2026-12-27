@@ -1,0 +1,45 @@
+name: SUPY OEM configuration validation
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "config/oem/**"
+      - "scripts/validate_oem_configs.py"
+      - "tests/test_oem_config_schema.py"
+      - "requirements-dev.txt"
+      - ".github/workflows/oem-config-validation.yml"
+  pull_request:
+    paths:
+      - "config/oem/**"
+      - "scripts/validate_oem_configs.py"
+      - "tests/test_oem_config_schema.py"
+      - "requirements-dev.txt"
+      - ".github/workflows/oem-config-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-oem-config:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install validation dependency
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Validate OEM examples against JSON Schema
+        run: python scripts/validate_oem_configs.py
+
+      - name: Run OEM schema tests
+        run: python -m unittest discover -s tests -p "test_oem_config_schema.py" -v
