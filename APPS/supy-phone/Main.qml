@@ -16,8 +16,8 @@ ApplicationWindow {
     property color accent: "#65c7f2"
 
     function normalizedNumber() {
-        var value = phoneNumber.text.trim().replace(/[\\s().-]/g, "")
-        if (value.length < 3 || !/^\\+?[0-9]+$/.test(value))
+        var value = phoneNumber.text.trim().replace(/[\s().-]/g, "")
+        if (value.length < 3 || !/^\+?[0-9]+$/.test(value))
             return ""
         return value
     }
