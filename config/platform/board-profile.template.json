@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "profile_status": "template",
+  "board": {
+    "id": "example.vendor.board",
+    "vendor": "UNSELECTED",
+    "model": "UNSELECTED",
+    "architecture": "arm64",
+    "form_factor": "unknown"
+  },
+  "boot": {
+    "boot_chain": "UNSELECTED",
+    "firmware_source": "UNSELECTED"
+  },
+  "kernel": {
+    "family": "UNSELECTED",
+    "version": "UNSELECTED",
+    "source_url": "UNSELECTED",
+    "device_tree_source": "UNSELECTED"
+  },
+  "hardware_path": {
+    "type": "unresolved",
+    "halium_version": null,
+    "vendor_components_required": null
+  },
+  "capabilities": {
+    "display": "unknown",
+    "touch": "unknown",
+    "audio_output": "unknown",
+    "audio_input": "unknown",
+    "wifi": "unknown",
+    "bluetooth": "unknown",
+    "cellular": "unknown",
+    "camera": "unknown",
+    "gnss": "unknown",
+    "sensors": "unknown",
+    "battery": "unknown",
+    "suspend_resume": "unknown",
+    "storage": "unknown",
+    "usb": "unknown"
+  },
+  "evidence": [],
+  "notes": [
+    "Template only: not a real board definition.",
+    "Do not use this file as a build or flashing target."
+  ]
+}
