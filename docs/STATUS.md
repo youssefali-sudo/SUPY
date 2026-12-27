@@ -1,9 +1,9 @@
 # SUPY Project Status
 
 - Last updated: 2026-12-27
-- Product direction: SUPY OS is a complete AOSP-derived Android operating system for phones and tablets.
-- Current phase: Phase 0 — Project foundation and AOSP/hardware feasibility
-- Active engineering workstream: AOSP platform foundation, security architecture, and reproducible baseline planning
+- Product direction: SUPY OS is a SUPY-branded Ubuntu Touch + Lomiri-based mobile operating system for phones and tablets.
+- Current phase: Phase 0 — Ubuntu Touch platform transition and device feasibility
+- Active engineering workstream: Ubuntu Touch + Lomiri architecture, exact-device feasibility, and upstream baseline planning
 - Repository visibility: Private
 - Primary branch: main
 - Integration branch: develop
@@ -12,10 +12,21 @@
 - SUPY Original is the primary product identity, with a controlled White Label offering for OEM customers.
 - First-release priorities remain a balance of design, performance, and security.
 - SUPY targets phones and tablets.
-- Android Open Source Project (AOSP) is the operating-system source foundation (ADR-0004).
-- SUPY must be integrated into Android platform layers; it is not a launcher-only app.
+- Ubuntu Touch + Lomiri is the active upstream platform direction (ADR-0006).
+- AOSP ADRs and engineering artifacts are preserved as historical work; they are no longer the active product-platform direction.
+- SUPY is a complete mobile OS product layer, not a launcher-only app or APK.
+- Ubuntu Touch hardware support remains device-specific; Halium ports can still depend on Android-derived kernels and vendor components.
 - The existing native launcher is a UI prototype only, not the SUPY OS product.
-- No Android release baseline or physical reference device is approved yet.
+- No Ubuntu Touch device or physical reference device is approved yet.
+
+## Platform transition — 2026-12-27
+
+- Accepted ADR-0006: Ubuntu Touch + Lomiri is now the active SUPY OS platform direction.
+- Added `docs/UBUNTU_TOUCH/MIGRATION_PLAN_V1.md` with phased architecture, device feasibility, upstream baseline, SUPY product layer, security/update, and release gates.
+- Updated the root README to describe the new active platform and link to the migration plan.
+- Existing AOSP scripts, tests, Android product fragments, architecture diagrams and ADRs are retained. They are not silently reclassified as Ubuntu Touch implementation.
+- ADR-0004 and ADR-0005 are being marked as superseded historical decisions; their technical records remain intact.
+- No Ubuntu Touch source has been synced, no SUPY image has been built or booted, and no device has been modified.
 
 ## Completed documentation and tooling
 - Created the monorepo documentation and component boundaries.
@@ -97,21 +108,23 @@
 
 ## Current hardware direction
 - Product scope: smartphones and tablets.
-- Provisional research candidates: Pixel 8a (akita) and Pixel Tablet (tangorpro).
-- These candidates use different Tensor generations and are not one shared hardware platform.
-- No purchase or flashing is authorized until binary availability, exact model/revision, restoration path, build-host access, and cost are checked.
-- The commercial OEM platform remains open and should be selected with a manufacturer/ODM that can provide a maintainable BSP and support commitment.
+- No reference device has been approved for Ubuntu Touch.
+- The previous Pixel 8a and Pixel Tablet notes belong to the historical Android feasibility research; they do not establish Ubuntu Touch compatibility.
+- The exact make, model, hardware revision and codename must be checked against the official UBports device catalogue before any device decision.
+- No purchase, bootloader change, flashing or partition modification is authorized by the platform decision.
+- The device path must be explicitly identified as Halium-based or mainline Linux; vendor binary and kernel requirements must be documented.
 
 ## Current phase 0 exit blockers
-1. Complete no-purchase verification of exact platform/kernel combinations and required vendor binaries.
-2. Confirm practical availability and total cost of candidate hardware in the target market.
-3. Identify a suitable Linux AOSP build host and budget.
-4. Select a supported virtual AOSP target for the first reproducible baseline build.
-5. Review and approve the current architecture, OEM configuration boundaries, security baseline, and open decision register.
+1. Identify an exact candidate phone/tablet model and hardware revision.
+2. Verify its Ubuntu Touch port status and feature completeness using official UBports records.
+3. Determine Halium versus mainline Linux requirements, vendor dependencies and recovery feasibility.
+4. Identify a suitable free/available Linux build environment and validate its capacity.
+5. Select and pin an upstream Ubuntu Touch release/channel and reproduce an unmodified baseline build/boot.
+6. Review SUPY security, update, licensing and device-support ownership.
 
 ## Remaining roadmap
-- Phase 1 — AOSP baseline and reference platform feasibility: not started; blocked on baseline, build-host, and hardware decisions.
-- Phase 2 — SUPY OS platform foundation: specifications started; implementation is gated by a successful unmodified AOSP baseline build.
+- Phase 1 — Ubuntu Touch device feasibility and upstream baseline: not started; blocked on exact-device, build-host and port verification.
+- Phase 2 — SUPY OS product layer: planning started; implementation is gated by a reproducible upstream Ubuntu Touch baseline build and boot.
 - Phase 3 — SUPY CLOUD: not started.
 - Phase 4 — SUPY BRAIN and first-party apps: not started.
 - Phase 5 — OEM readiness: specification and initial config-validation tooling started; integration, signing, OTA, and qualification not started.
