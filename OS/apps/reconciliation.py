@@ -46,7 +46,7 @@ def reconcile_app_inventories(
     for item in installed_apps:
         if not isinstance(item, dict):
             raise ReconciliationError("installed_entry_must_be_object")
-        app_id = item.get("name")
+        app_id = item.get("app_id", item.get("name"))
         version = item.get("version")
         if not isinstance(app_id, str) or not app_id.strip():
             raise ReconciliationError("installed_entry_invalid_id")
