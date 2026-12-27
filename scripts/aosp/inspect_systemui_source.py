@@ -16,6 +16,40 @@ from pathlib import Path
 PROJECT_PATH = "frameworks/base"
 SYSTEMUI_PATH = "packages/SystemUI"
 
+# Broad discovery hints, not assertions about AOSP's directory layout.
+DISCOVERY_TERMS = {
+    "status_bar": ("statusbar", "status_bar"),
+    "notifications": ("notification", "notifications"),
+    "quick_settings": ("quicksettings", "quick_settings", "qs"),
+    "keyguard": ("keyguard", "lockscreen", "lock_screen"),
+    "privacy": ("privacy", "sensors"),
+}
+MAX_EXAMPLES_PER_AREA = 30
+
+
+def discover_source_areas(systemui: Path) -> dict:
+    found = {name: [] for name in DISCOVERY_TERMS}
+    counts = {name: 0 for name in DISCOVERY_TERMS}
+    source_files = sorted(
+        path for path in systemui.rglob("*")
+        if path.is_file() and path.suffix.lower() in {".kt", ".java", ".xml"}
+    )
+    for path in source_files:
+        relative = str(path.relative_to(systemui)).lower()
+        for area, terms in DISCOVERY_TERMS.items():
+            if any(term in relative for term in terms):
+                counts[area] += 1
+                if len(found[area]) < MAX_EXAMPLES_PER_AREA:
+                    found[area].append(str(path.relative_to(systemui)))
+    return {
+        area: {
+            "matching_file_count": counts[area],
+            "examples": found[area],
+            "examples_truncated": counts[area] > MAX_EXAMPLES_PER_AREA,
+        }
+        for area in DISCOVERY_TERMS
+    }
+
 
 def inspect(root: Path) -> tuple[dict | None, list[str]]:
     errors: list[str] = []
@@ -75,6 +109,7 @@ def inspect(root: Path) -> tuple[dict | None, list[str]]:
         for path in systemui.iterdir()
         if path.is_dir()
     )
+    discovered_areas = discover_source_areas(systemui)
     result = {
         "aosp_root": str(root),
         "manifest_project_path": PROJECT_PATH,
@@ -85,6 +120,7 @@ def inspect(root: Path) -> tuple[dict | None, list[str]]:
         "build_definition": str(build_file.relative_to(root)),
         "manifest": str(app_manifest.relative_to(root)),
         "top_level_source_areas": source_areas,
+        "discovered_platform_areas": discovered_areas,
         "read_only": True,
         "build_performed": False,
         "patches_applied": False,
