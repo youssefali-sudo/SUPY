@@ -92,6 +92,24 @@ class ClickAdapterTests(unittest.TestCase):
             with self.assertRaises(ClickPackageError):
                 self.validate(root)
 
+    def test_symlinked_launcher_target_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            write_package(root)
+            (root / "qml" / "linked.qml").symlink_to(root / "qml" / "Main.qml")
+            desktop = root / "app.desktop"
+            desktop.write_text(desktop.read_text().replace("qml/Main.qml", "qml/linked.qml"), encoding="utf-8")
+            with self.assertRaisesRegex(ClickPackageError, "symlinks"):
+                self.validate(root)
+
+    def test_missing_qml_entrypoint_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            write_package(root)
+            (root / "qml" / "Main.qml").unlink()
+            with self.assertRaises(ClickPackageError):
+                self.validate(root)
+
 
 if __name__ == "__main__":
     unittest.main()
