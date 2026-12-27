@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">SUPY OS app icon</title>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse"><stop stop-color="#102D55"/><stop offset="1" stop-color="#041126"/></linearGradient>
+ <linearGradient id="edge" x1="95" y1="60" x2="410" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#F7FCFF"/><stop offset=".55" stop-color="#8CBCE8"/><stop offset="1" stop-color="#1676D2"/></linearGradient>
+ <linearGradient id="s" x1="140" y1="100" x2="380" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#BDEEFF"/><stop offset=".45" stop-color="#299FEA"/><stop offset="1" stop-color="#DDF7FF"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#bg)"/>
+<path d="M256 54 420 121v124c0 98-62 166-164 207C154 411 92 343 92 245V121l164-67Z" fill="#071A36" stroke="url(#edge)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M338 147c-21-21-48-32-82-32-59 0-100 32-100 78 0 37 25 57 85 70l44 10c29 7 42 16 42 34 0 20-21 34-56 34-36 0-66-14-90-40l-41 41c32 36 78 56 132 56 69 0 117-36 117-90 0-41-27-63-88-78l-44-10c-28-7-39-15-39-29 0-16 17-27 44-27 25 0 46 9 64 26l12-43Z" fill="url(#s)"/>
+</svg>
