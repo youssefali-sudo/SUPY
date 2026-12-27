@@ -9,11 +9,24 @@ from OS.apps.click_adapter import ClickPackageError, validate_click_source
 def write_package(root: Path, *, framework="ubuntu-touch-test", groups=None):
     (root / "qml").mkdir()
     (root / "assets").mkdir()
-    (root / "qml" / "Main.qml").write_text("import QtQuick 2.0\\nItem {}\\n", encoding="utf-8")
-    (root / "assets" / "icon.svg").write_text("<svg xmlns='http://www.w3.org/2000/svg'/>", encoding="utf-8")
+    (root / "qml" / "Main.qml").write_text(
+        """import QtQuick 2.0
+Item {}
+""",
+        encoding="utf-8",
+    )
+    (root / "assets" / "icon.svg").write_text(
+        "<svg xmlns='http://www.w3.org/2000/svg'/>", encoding="utf-8"
+    )
     (root / "app.desktop").write_text(
-        "[Desktop Entry]\\nName=SUPY Demo\\nExec=qmlscene qml/Main.qml\\n"
-        "Icon=assets/icon.svg\\nType=Application\\nTerminal=false\\nX-Ubuntu-Touch=true\\n",
+        """[Desktop Entry]
+Name=SUPY Demo
+Exec=qmlscene qml/Main.qml
+Icon=assets/icon.svg
+Type=Application
+Terminal=false
+X-Ubuntu-Touch=true
+""",
         encoding="utf-8",
     )
     (root / "apparmor.json").write_text(json.dumps({
@@ -69,7 +82,10 @@ class ClickAdapterTests(unittest.TestCase):
             root = Path(temp)
             write_package(root)
             desktop = root / "app.desktop"
-            desktop.write_text(desktop.read_text().replace("qmlscene qml/Main.qml", "qmlscene qml/Main.qml; id"), encoding="utf-8")
+            desktop.write_text(
+                desktop.read_text().replace("qmlscene qml/Main.qml", "qmlscene qml/Main.qml; id"),
+                encoding="utf-8",
+            )
             with self.assertRaisesRegex(ClickPackageError, "shell control"):
                 self.validate(root)
 
@@ -81,7 +97,7 @@ class ClickAdapterTests(unittest.TestCase):
             data = json.loads(manifest_path.read_text())
             data["hooks"]["demo"]["desktop"] = "../app.desktop"
             manifest_path.write_text(json.dumps(data), encoding="utf-8")
-            with self.assertRaisesRegex(ClickPackageError, "relative path"):
+            with self.assertRaisesRegex(ClickPackageError, "stay inside"):
                 self.validate(root)
 
     def test_missing_icon_is_rejected(self):
@@ -98,7 +114,10 @@ class ClickAdapterTests(unittest.TestCase):
             write_package(root)
             (root / "qml" / "linked.qml").symlink_to(root / "qml" / "Main.qml")
             desktop = root / "app.desktop"
-            desktop.write_text(desktop.read_text().replace("qml/Main.qml", "qml/linked.qml"), encoding="utf-8")
+            desktop.write_text(
+                desktop.read_text().replace("qml/Main.qml", "qml/linked.qml"),
+                encoding="utf-8",
+            )
             with self.assertRaisesRegex(ClickPackageError, "symlinks"):
                 self.validate(root)
 
