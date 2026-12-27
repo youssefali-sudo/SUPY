@@ -3,7 +3,7 @@
 - Last updated: 2026-12-27
 - Product direction: SUPY OS is a complete AOSP-derived Android operating system for phones and tablets.
 - Current phase: Phase 0 — Project foundation and AOSP/hardware feasibility
-- Active engineering workstream: AOSP platform foundation and reproducible baseline planning
+- Active engineering workstream: AOSP platform foundation, security architecture, and reproducible baseline planning
 - Repository visibility: Private
 - Primary branch: main
 - Integration branch: develop
@@ -34,6 +34,7 @@
 - Added a read-only AOSP host preflight script; it checks host prerequisites without installing software, downloading source, or provisioning resources.
 - Added the initial SUPY brand asset package: vector symbol/wordmark, monochrome mark, app-icon and boot-logo artwork, brand guide, and versioned identity tokens.
 - Prepared Android adaptive-icon XML, vector foreground, color/string resources, and a platform branding integration contract. These are source resources only; they are not yet compiled or integrated into an AOSP product.
+- Added a security program index, proposed platform security baseline, initial threat model, release security gates, and incident-response procedure.
 
 ## Verified automation
 - GitHub Actions workflow: SUPY OEM configuration validation.
@@ -58,6 +59,8 @@
 - No cloud service is deployed.
 - No AI model is integrated.
 - No security certification or independent audit has been performed.
+- The security baseline and gates are currently documented requirements; none of the newly documented controls are claimed as implemented or verified in a booted SUPY image.
+- No penetration test, independent security audit, or release-security gate sign-off has been completed.
 - No OEM customer or partnership is confirmed.
 
 ## Current hardware direction
@@ -72,7 +75,7 @@
 2. Confirm practical availability and total cost of candidate hardware in the target market.
 3. Identify a suitable Linux AOSP build host and budget.
 4. Select a supported virtual AOSP target for the first reproducible baseline build.
-5. Review and approve the current architecture, OEM configuration boundaries, and open decision register.
+5. Review and approve the current architecture, OEM configuration boundaries, security baseline, and open decision register.
 
 ## Remaining roadmap
 - Phase 1 — AOSP baseline and reference platform feasibility: not started; blocked on baseline, build-host, and hardware decisions.
