@@ -13,6 +13,7 @@
 
 [![SUPY platform config](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-platform-config.yml/badge.svg?branch=main)](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-platform-config.yml)
 [![Security static checks](https://github.com/youssefali-sudo/SUPY/actions/workflows/security-static-checks.yml/badge.svg?branch=main)](https://github.com/youssefali-sudo/SUPY/actions/workflows/security-static-checks.yml)
+[![SUPY capability service](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-capability-service.yml/badge.svg?branch=main)](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-capability-service.yml)
 [![OEM config validation](https://github.com/youssefali-sudo/SUPY/actions/workflows/oem-config-validation.yml/badge.svg?branch=main)](https://github.com/youssefali-sudo/SUPY/actions/workflows/oem-config-validation.yml)
 
 </div>
@@ -110,14 +111,29 @@ See [ADR-0006](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md) and the 
 
 </details>
 
+## SUPY Core runtime milestone
+
+The repository now contains the first read-only capability-service implementation
+in `core/src/capability_service/`. It exposes a versioned system D-Bus interface,
+uses conservative `unknown` defaults for hardware capabilities, and includes
+CMake build/tests plus systemd/D-Bus integration templates.
+
+[Build and packaging notes](packaging/README.md) ·
+[Core architecture](docs/UBUNTU_TOUCH/SUPY_CORE_ARCHITECTURE_V1.md) ·
+[Capability service CI](.github/workflows/supy-capability-service.yml)
+
+This is not yet an installed Ubuntu Touch package or a hardware-validated
+runtime. No board provider, boot image, or device support is claimed.
+
 ## Repository guide
 
 | Area | Contents |
 |---|---|
 | `docs/UBUNTU_TOUCH/` | Active Ubuntu Touch architecture and migration planning |
-| `core/` | SUPY-owned board-independent core interfaces and integration contracts |
+| `core/` | SUPY-owned board-independent core interfaces, capability service source and contracts |
+| `packaging/` | D-Bus and systemd integration templates for SUPY Core |
 | `scripts/platform/` | Board-profile and platform contract validation |
-| `tests/platform/` | SUPY Core interface compile checks |
+| `tests/platform/` | SUPY Core interface and capability-registry tests |
 | `docs/AOSP/` | Preserved historical AOSP platform research and contracts |
 | `docs/BUILD/` | Historical build-host requirements and reproducible build research |
 | `docs/DECISIONS/` | Architecture decision records |
