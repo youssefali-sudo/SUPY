@@ -1,0 +1,15 @@
+{
+  "manifest_version": 1,
+  "id": "org.supy.phone",
+  "name": {
+    "en": "SUPY Phone",
+    "ar": "هاتف SUPY"
+  },
+  "version": "0.1.0",
+  "description": "User-confirmed cellular call and SMS handoff to trusted platform apps.",
+  "entrypoint": "Main.qml",
+  "permissions": [
+    "telephony.call",
+    "telephony.sms"
+  ]
+}
