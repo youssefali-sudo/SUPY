@@ -18,7 +18,9 @@
 - [AOSP baseline selection gates](BUILD/AOSP_BASELINE_SELECTION.md)
 - [Reproducible AOSP build plan](BUILD/REPRODUCIBLE_BUILD_PLAN.md)
 
-## System UI
+## System UI and launcher
+- [Native SUPY Launcher Android prototype](../prototypes/supy-launcher-android/README.md)
+- [System UI foundation index](UI/README.md)
 - [System UI foundation index](UI/README.md)
 - [System UI foundation specification](UI/SUPY_SYSTEM_UI_FOUNDATION_V1.md)
 - [Core surface requirements](UI/CORE_SURFACE_REQUIREMENTS_V1.md)
