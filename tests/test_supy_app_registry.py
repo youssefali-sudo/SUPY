@@ -28,7 +28,7 @@ class AppRegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(AppManifestError, "unsupported permissions"):
             validate_manifest(manifest)
 
-    def test_path_traversal_is_rejected(self):
+    def test_explicit_telephony_permissions_are_allowed(self):\n        manifest = {**VALID, "permissions": ["telephony.call", "telephony.sms"]}\n        result = validate_manifest(manifest)\n        self.assertEqual(result["permissions"], ["telephony.call", "telephony.sms"])\n\n    def test_path_traversal_is_rejected(self):
         manifest = {**VALID, "entrypoint": "../outside.qml"}
         with self.assertRaisesRegex(AppManifestError, "must not escape"):
             validate_manifest(manifest)
