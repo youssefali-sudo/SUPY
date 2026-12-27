@@ -1,6 +1,6 @@
 # SUPY Project Status
 
-- Last updated: 2026-12-27
+- Last updated: 2026-12-28
 - Product direction: SUPY OS is a SUPY-branded Ubuntu Touch + Lomiri-based mobile operating system for phones and tablets.
 - Current phase: Phase 0 — Ubuntu Touch platform transition and device feasibility
 - Active engineering workstream: Ubuntu Touch + Lomiri architecture, exact-device feasibility, and upstream baseline planning
@@ -214,3 +214,27 @@ Do not mark a capability as implemented, compatible, secure, certified, or produ
 - SUPY capability service CI run 52175290695 completed successfully: CMake configure, C++ build, registry tests and D-Bus metadata checks passed.
 - These results verify source compilation/tests in GitHub-hosted Linux CI only. They do not prove installation or runtime behavior on Ubuntu Touch hardware.
 - Still not implemented: app store/package manager, production cloud backend, model runtime or speech stack, full device security/verified boot, Ubuntu Touch source integration, OTA/recovery, or a bootable SUPY image.
+
+
+## Three-stage engineering increment — 2026-12-28
+
+### Stage 1 — Cellular and phone foundation
+- Extended the read-only oFono probe to report SIM presence, operator name, roaming state, registration state, and bounded signal strength.
+- Added tests for multiple modem endpoints, absent SIM metadata, invalid signal-strength values, unavailable backend, and privacy exclusions.
+- SUPY Phone remains a user-confirmed handoff to platform `tel:` and `sms:` handlers. Dual-SIM slot selection, inbox/history, direct call/SMS APIs, and hardware validation remain open.
+- Capability-service and core-contract CI for the telephony increment completed successfully on the earlier stage commit; the latest multi-modem test commit has a new run pending.
+
+### Stage 2 — Application permission foundation
+- Added `OS/apps/permissions.py`, a fail-closed policy requiring a known permission, declaration in the app manifest, and explicit grant input.
+- Added tests for explicit grants, undeclared permissions, unknown permissions, malformed inputs, and app-specific decisions.
+- This is a policy primitive only. There is no persistent trusted grant store, consent UI, AppArmor profile generation, or enforcement at OS service boundaries yet.
+
+### Stage 3 — Update/release safety foundation
+- Added `OS/update/release_manifest.py` to validate release metadata, strict version advancement, minimum OS version, target board, security patch date, artifact size, and SHA-256 digest.
+- The validator explicitly returns publisher authentication and installation permission as false. A digest is not a publisher signature.
+- Still required before OTA: signed metadata, trusted key storage and rotation, rollback protection, atomic update/recovery design, and device-specific boot qualification.
+
+### Current evidence boundary
+- Python source and policy tests are included in product-component CI.
+- C++ telephony code is compiled and tested in GitHub-hosted Linux CI, not on a physical modem.
+- No SUPY image, installer, OTA updater, hardware port, or device qualification is claimed.
