@@ -37,6 +37,10 @@
 - Prepared Android adaptive-icon XML, vector foreground, color/string resources, and a platform branding integration contract. These are source resources only; they are not yet compiled or integrated into an AOSP product.
 - Added a security program index, proposed platform security baseline, initial threat model, release security gates, and incident-response procedure.
 - Added a least-privilege GitHub Actions security workflow for repository secret scanning (Gitleaks) and Python development-dependency auditing (pip-audit). The workflow has been committed but its first run and findings have not yet been verified.
+- Added the first SUPY-owned Android product-property fragment under device/supy/common, restricted to the ro.supy.* namespace.
+- Added a Python validator and unit tests for duplicate, unreviewed, malformed, missing, and non-SUPY properties.
+- Added a free GitHub Actions workflow to validate the SUPY product-property fragment; no successful workflow run has yet been observed.
+- Documented the property fragment's integration gate; it is not yet included by an AOSP product makefile.
 
 ## Verified automation
 - GitHub Actions workflow: SUPY OEM configuration validation.
@@ -45,12 +49,14 @@
 - OEM schema unit tests: passed.
 - Run record: https://github.com/youssefali-sudo/SUPY/actions/runs/52158898823
 - The UI token JSON has not yet been wired into an Android platform build or CI validator.
+- SUPY platform-property validation workflow added; its run result is pending/unverified.
 - The launcher workflow run failed during Android SDK setup because the action attempted to install the obsolete SDK package named `tools`. The Gradle assemble step was skipped; no launcher APK was produced by that run.
 - Launcher workflow run: https://github.com/youssefali-sudo/SUPY/actions/runs/52160319948
 
 ## Actual implementation and verification status
 - OEM configuration contract and validator are committed; this is tooling for configuration data, not an Android OS implementation.
 - AOSP build planning and read-only host preflight tooling are committed, but no build host has been provisioned or validated.
+- Initial SUPY Android product-property source, static validator, and unit tests are committed; the property fragment has not been included in a real AOSP product or built into an image.
 - No AOSP source checkout or system image has been built.
 - No AOSP emulator image has been booted.
 - No SUPY platform configuration has been built into an Android image yet.
