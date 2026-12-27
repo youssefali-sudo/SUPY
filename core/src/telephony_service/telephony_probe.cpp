@@ -3,8 +3,6 @@
 #include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusMessage>
-#include <QDBusMetaType>
-#include <QDBusReply>
 #include <QJsonArray>
 #include <QDBusObjectPath>
 #include <QVariant>
@@ -133,7 +131,7 @@ QJsonObject TelephonyProbe::snapshot() const
         return snapshotFromModems({}, false, QStringLiteral("ofono_unavailable_or_access_denied"));
 
     const QDBusArgument array = reply.arguments().first().value<QDBusArgument>();
-    if (!array.isValid())
+    if (array.currentType() != QDBusArgument::ArrayType)
         return snapshotFromModems({}, false, QStringLiteral("invalid_ofono_reply"));
 
     QList<TelephonyModemSnapshot> modems;
