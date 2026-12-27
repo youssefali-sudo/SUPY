@@ -93,9 +93,9 @@ passed validation. It does not mean the app is installed or launchable.
 
 - Protocol identifier: `SUPY-PERM/1`; request envelope fields are exact and unknown/missing fields are rejected.
 - Each request binds app identity, declared permission, resource, operation and UUID request ID. A fixed permission-to-operation map prevents permission/operation substitution.
-- The broker checks the persistent user/app grant and stores each well-formed request ID once; duplicate IDs are denied as replay attempts, including after process restart.
+- The broker first requires SUPY-TRUST/1 verification of the complete canonical manifest, then checks the persistent user/app grant. Missing or invalid trust is denied even when a permission grant exists. It stores each well-formed request ID once; duplicate IDs are denied as replay attempts, including after process restart.
 - The broker returns a decision only. It does not itself perform calls, open devices, access files, send SMS, or invoke privileged commands.
-- A trusted platform adapter must authenticate the IPC peer and user, derive app identity from the OS (never from untrusted request text), and enforce the decision at the resource service boundary.
+- Signature verification is delegated to a trusted platform verifier backed by protected publisher keys; the Python trust registry does not itself implement cryptography or establish a root of trust. A trusted platform adapter must authenticate the IPC peer and user, derive app identity from the OS (never from untrusted request text), and enforce the decision at the resource service boundary.
 - Tests: `python -m unittest discover -s tests -p 'test_supy_permission_protocol.py' -v`.
 
 ## SUPY Trust Registry v1
