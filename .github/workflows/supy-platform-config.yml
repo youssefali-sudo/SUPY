@@ -5,6 +5,10 @@ on:
     branches: [main, develop]
     paths:
       - "device/supy/**"
+      - "config/settings/**"
+      - "scripts/settings/**"
+      - "docs/UI/SUPY_SETTINGS_EXPERIENCE_V1.md"
+      - "tests/test_settings_catalog.py"
       - "scripts/aosp/validate_supy_properties.py"
       - "tests/test_supy_system_properties.py"
       - ".github/workflows/supy-platform-config.yml"
@@ -38,3 +42,7 @@ jobs:
         run: python scripts/aosp/validate_supy_properties.py
       - name: Run property validator tests
         run: python -m unittest discover -s tests -p 'test_supy_system_properties.py' -v
+      - name: Validate SUPY Settings catalog
+        run: python scripts/settings/validate_settings_catalog.py
+      - name: Run Settings catalog tests
+        run: python -m unittest discover -s tests -p 'test_settings_catalog.py' -v
