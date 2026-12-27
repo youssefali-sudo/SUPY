@@ -1,5 +1,10 @@
 # SUPY BRAIN
 
-This directory is reserved for on-device inference, model/runtime integration, voice interaction, and the system capability broker.
+The first executable component is the fail-closed action policy gate in
+[policy/action_policy.py](policy/action_policy.py). It validates model-proposed
+actions against a narrow allowlist, requires confirmation for note mutations,
+and denies unknown or privileged actions. It never executes commands or grants
+permissions.
 
-Model output is untrusted input. Any system action must be validated and authorized by trusted platform code. Record device resource budgets, model provenance, offline behavior, privacy impact, and failure modes.
+No language model, speech engine, or device-control integration is bundled yet.
+Model/runtime selection remains independent from trusted authorization code.
