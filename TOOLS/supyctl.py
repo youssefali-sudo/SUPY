@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from OS.apps.catalog import build_app_catalog  # noqa: E402
+from OS.apps.manager_service import build_manager_snapshot  # noqa: E402
 from OS.apps.registry import AppManifestError, load_manifest  # noqa: E402
 from OS.settings.catalog import SettingsCatalogError, load_catalog  # noqa: E402
 
@@ -35,21 +35,27 @@ def main() -> int:
 
     if args.command == "app-manager":
         try:
-            inventory = build_app_catalog(root / "APPS")
+            snapshot = build_manager_snapshot(root / "APPS")
         except (OSError, ValueError) as exc:
             print(f"APP INVENTORY ERROR: {exc}", file=sys.stderr)
             return 1
-        for item in inventory["entries"]:
-            label = item["name"]["en"]
-            print(f"{item['status']}\t{item['app_id'] or '-'}\t{label}\t{item['version'] or '-'}")
+        for item in snapshot["source_apps"]:
+            names = item["name"]
+            label = names.get("en", item["title"]) if isinstance(names, dict) else item["title"]
+            print(f"{item['status']}\t{item['app_id']}\t{label}\t{item['version'] or '-'}")
             if item["reason"] and item["status"] == "blocked":
                 print(f"  reason: {item['reason']}")
             if item["declared_permissions"]:
                 print(f"  declared permissions: {', '.join(item['declared_permissions'])}")
-        summary = inventory["summary"]
-        print(f"Apps: {summary['total']} | valid: {summary['valid']} | blocked: {summary['blocked']}")
-        print("Read-only source inventory: install, launch, update and permission enforcement are unavailable.")
-        return 1 if summary["blocked"] else 0
+        summary = snapshot["summary"]
+        print(
+            f"Source apps: {summary['source_total']} | "
+            f"installed apps: {summary['installed_total']} | "
+            f"blocked source entries: {summary['source_blocked']}"
+        )
+        print("Installed inventory: unavailable (no authenticated platform bridge).")
+        print("Read-only: install, launch, update, uninstall and permission enforcement are unavailable.")
+        return 1 if summary["source_blocked"] else 0
 
     if args.command in {"settings", "validate-settings"}:
         try:
