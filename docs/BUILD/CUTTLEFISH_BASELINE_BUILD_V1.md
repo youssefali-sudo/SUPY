@@ -14,7 +14,7 @@ This script prepares a **generic upstream AOSP virtual-phone baseline**. It does
 From the SUPY repository:
 
 ```bash
-AOSP_ROOT=/absolute/path/to/aosp ./scripts/aosp/build-cuttlefish-baseline.sh
+AOSP_ROOT=/absolute/path/to/aosp bash scripts/aosp/build-cuttlefish-baseline.sh
 ```
 
 The default target is:
