@@ -10,7 +10,9 @@ on:
       - "docs/UI/SUPY_SETTINGS_EXPERIENCE_V1.md"
       - "tests/test_settings_catalog.py"
       - "scripts/aosp/validate_supy_properties.py"
+      - "scripts/aosp/validate_supy_product_fragment.py"
       - "tests/test_supy_system_properties.py"
+      - "tests/test_supy_product_fragment.py"
       - ".github/workflows/supy-platform-config.yml"
   pull_request:
     paths:
@@ -42,6 +44,10 @@ jobs:
         run: python scripts/aosp/validate_supy_properties.py
       - name: Run property validator tests
         run: python -m unittest discover -s tests -p 'test_supy_system_properties.py' -v
+      - name: Validate shared SUPY product fragment
+        run: python scripts/aosp/validate_supy_product_fragment.py
+      - name: Run product fragment validator tests
+        run: python -m unittest discover -s tests -p 'test_supy_product_fragment.py' -v
       - name: Validate SUPY Settings catalog
         run: python scripts/settings/validate_settings_catalog.py
       - name: Run Settings catalog tests
