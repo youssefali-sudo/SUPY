@@ -61,8 +61,9 @@ def build_manager_snapshot(
         except InstalledInventoryError as exc:
             raise AppManagerServiceError(str(exc)) from exc
         installed_apps = [{
-            "name": item["title"],
+            "name": item["name"],
             "app_id": item["name"],
+            "display_name": item["title"],
             "title": item["title"],
             "version": item["version"],
             "inventory_type": "installed",
