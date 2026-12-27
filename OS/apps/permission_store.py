@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -24,11 +25,10 @@ class PermissionStore:
     def __init__(self, database_path: str | Path):
         self.database_path = Path(database_path)
         if str(self.database_path) == ":memory:":
-            self.database_path = ":memory:"
-        else:
-            self.database_path.parent.mkdir(parents=True, exist_ok=True)
-            if self.database_path.exists() and self.database_path.is_symlink():
-                raise PermissionStoreError("permission database must not be a symlink")
+            raise PermissionStoreError("use a file-backed database for persistent decisions")
+        self.database_path.parent.mkdir(parents=True, exist_ok=True)
+        if self.database_path.exists() and self.database_path.is_symlink():
+            raise PermissionStoreError("permission database must not be a symlink")
         self._initialize()
 
     def _connect(self) -> sqlite3.Connection:
@@ -37,8 +37,17 @@ class PermissionStore:
         connection.execute("PRAGMA foreign_keys = ON")
         return connection
 
+    @contextmanager
+    def _connection(self):
+        db = self._connect()
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
+
     def _initialize(self) -> None:
-        with self._connect() as db:
+        with self._connection() as db:
             db.execute("""
                 CREATE TABLE IF NOT EXISTS permission_decisions (
                     user_id TEXT NOT NULL,
@@ -81,7 +90,7 @@ class PermissionStore:
         if decision not in ("allow", "deny"):
             raise PermissionStoreError("consent decision must be allow or deny")
         stored = "granted" if decision == "allow" else "denied"
-        with self._connect() as db:
+        with self._connection() as db:
             db.execute("""
                 INSERT INTO permission_decisions(user_id, app_id, permission, decision)
                 VALUES (?, ?, ?, ?)
