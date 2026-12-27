@@ -1,6 +1,8 @@
 #include "telephony_probe.h"
 
-#include <QJsonArray>\n#include <QJsonDocument>\n#include <cstdlib>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <cstdlib>
 #include <iostream>
 
 int main()
@@ -27,7 +29,8 @@ int main()
     if (!modem.voiceCalls || !modem.sms || !modem.simManager ||
         !modem.networkRegistration || modem.signalStrength != 73 ||
         modem.registrationStatus != QStringLiteral("registered")) {
-        std::cerr << "Telephony capability parsing failed\n";
+        std::cerr << "Telephony capability parsing failed
+";
         return EXIT_FAILURE;
     }
 
@@ -38,7 +41,8 @@ int main()
         !snapshot.value(QStringLiteral("voice_calls_available")).toBool() ||
         !snapshot.value(QStringLiteral("sms_available")).toBool() ||
         json.contains("MUST_NOT_LEAK") || json.contains("Serial")) {
-        std::cerr << "Telephony snapshot contract or privacy check failed\n";
+        std::cerr << "Telephony snapshot contract or privacy check failed
+";
         return EXIT_FAILURE;
     }
 
@@ -46,10 +50,12 @@ int main()
         {}, false, QStringLiteral("ofono_unavailable"));
     if (unavailable.value(QStringLiteral("backend_available")).toBool() ||
         unavailable.value(QStringLiteral("modem_count")).toInt() != 0) {
-        std::cerr << "Unavailable backend must fail closed\n";
+        std::cerr << "Unavailable backend must fail closed
+";
         return EXIT_FAILURE;
     }
 
-    std::cout << "Telephony probe contract checks passed\n";
+    std::cout << "Telephony probe contract checks passed
+";
     return EXIT_SUCCESS;
 }
