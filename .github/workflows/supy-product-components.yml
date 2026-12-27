@@ -9,12 +9,15 @@ on:
       - "SECURITY/**"
       - "APPS/**"
       - "OS/**"
+      - "config/settings/**"
+      - "scripts/settings/**"
       - "TOOLS/**"
       - "tests/test_brain_action_policy.py"
       - "tests/test_cloud_offline_queue.py"
       - "tests/test_security_audit_chain.py"
       - "tests/test_supy_app_registry.py"
       - "tests/test_supyctl.py"
+      - "tests/test_settings_catalog.py"
       - ".github/workflows/supy-product-components.yml"
   pull_request:
     paths:
@@ -22,6 +25,10 @@ on:
       - "CLOUD/**"
       - "SECURITY/**"
       - "APPS/**"
+      - "OS/**"
+      - "config/settings/**"
+      - "scripts/settings/**"
+      - "TOOLS/**"
       - "tests/test_brain_action_policy.py"
       - "tests/test_cloud_offline_queue.py"
       - "tests/test_security_audit_chain.py"
@@ -59,6 +66,12 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_supyctl.py' -v
       - name: Validate all application manifests
         run: python TOOLS/supyctl.py validate-apps
+      - name: Test SUPY settings catalog
+        run: python -m unittest discover -s tests -p 'test_settings_catalog.py' -v
+      - name: Validate SUPY settings catalog
+        run: python TOOLS/supyctl.py validate-settings
+      - name: Check SUPY settings CLI
+        run: python TOOLS/supyctl.py settings --category display
       - name: Check SUPY Notes source contract
         run: |
           test -s APPS/supy-notes/Main.qml
