@@ -20,6 +20,16 @@ class SystemUiSourceInspectionTests(unittest.TestCase):
             encoding="utf-8",
         )
         (systemui / "src").mkdir()
+        for area, filename in (
+            ("statusbar", "StatusBarService.java"),
+            ("notifications", "NotificationEntry.java"),
+            ("quicksettings", "QuickSettingsPanel.kt"),
+            ("keyguard", "KeyguardManager.java"),
+            ("privacy", "PrivacyIndicatorController.kt"),
+        ):
+            folder = systemui / "src" / area
+            folder.mkdir(parents=True)
+            (folder / filename).write_text("// fixture only\\n", encoding="utf-8")
         (root / "supy-aosp-manifest-lock.xml").write_text(
             '<manifest><project name="platform/frameworks/base" path="frameworks/base" '
             'revision="abcdef0123456789" /></manifest>',
@@ -37,6 +47,16 @@ class SystemUiSourceInspectionTests(unittest.TestCase):
         self.assertTrue(result["read_only"])
         self.assertFalse(result["build_performed"])
         self.assertFalse(result["patches_applied"])
+
+    def test_discovers_platform_areas_without_assuming_source_layout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result, errors = inspect(self.make_checkout(Path(tmp)))
+        self.assertEqual(errors, [])
+        areas = result["discovered_platform_areas"]
+        for area in ("status_bar", "notifications", "quick_settings", "keyguard", "privacy"):
+            self.assertEqual(areas[area]["matching_file_count"], 1)
+            self.assertEqual(len(areas[area]["examples"]), 1)
+        self.assertTrue(result["read_only"])
 
     def test_rejects_missing_manifest_lock(self):
         with tempfile.TemporaryDirectory() as tmp:
