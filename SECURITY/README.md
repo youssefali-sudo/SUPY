@@ -1,5 +1,10 @@
 # SUPY Security Engineering
 
-This directory is reserved for cross-product security requirements, control mappings, secure development practices, test plans, dependency review, and release security evidence.
+The first executable security utility is [the hash-chained audit log](audit/hash_chain.py).
+It detects modified, removed or reordered records when verified against the
+chain. It is tamper-evident, not a digital signature, and cannot protect against
+an attacker able to rewrite the entire file and its trusted anchor.
 
-The authoritative starting points are [SECURITY.md](../SECURITY.md) and [the initial threat model](../docs/SECURITY/THREAT_MODEL.md). Do not place exploit details, credentials, private keys, or sensitive customer data in this directory.
+Production use still requires platform-owned access controls, protected
+retention and an externally retained chain head. See [SECURITY.md](../SECURITY.md)
+and [the threat model](../docs/SECURITY/THREAT_MODEL.md).
