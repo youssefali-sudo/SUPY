@@ -21,11 +21,11 @@
 
 ## What is SUPY OS?
 
-SUPY OS is a complete Android operating-system product built on the **Android Open Source Project (AOSP)**. SUPY is integrated into Android's platform layers: framework, SystemUI, Settings, Launcher3, product configuration, and—once a specific device is qualified—its device adaptation layer.
+SUPY OS is an independent mobile operating-system project for phones and tablets, currently planned on the **Ubuntu Touch + Lomiri** foundation. The project aims to develop a distinct SUPY product experience and integration layer while respecting upstream platform components.
 
 **SUPY OS is not a standalone launcher, website, or APK.** The intended deliverable is a bootable system image for a declared compatible target. Ubuntu Touch ports on many Android-origin devices still rely on Halium and device-specific Android vendor components; selecting Ubuntu Touch does not remove all Android-derived hardware dependencies.
 
-> **Honest project status:** The platform direction has changed by ADR-0006. The migration plan is committed, but no Ubuntu Touch source checkout, SUPY system image, boot, device modification, or device qualification is currently claimed.
+> **Honest project status:** ADR-0006 selects Ubuntu Touch + Lomiri as the active platform direction, and the migration plan is documented. No Ubuntu Touch source checkout, SUPY system image, boot, device modification, or device qualification is currently claimed.
 
 <div align="center">
   <img src="assets/branding/supy-symbol.svg" alt="SUPY shield and S symbol" width="132"/>
@@ -36,15 +36,15 @@ SUPY OS is a complete Android operating-system product built on the **Android Op
 
 ![SUPY OS platform architecture](docs/media/supy-os-platform-architecture.svg)
 
-The diagram describes the intended platform boundaries. It is an architecture illustration, not a screenshot of a running build.
+The diagram describes intended platform boundaries. It is an architecture illustration, not a screenshot of a running build.
 
 | Layer | Responsibility |
 |---|---|
-| SUPY experience | Native home experience, Settings integration, system visual identity |
+| SUPY experience | Native system experience, Settings integration and SUPY visual identity |
 | Ubuntu Touch / Lomiri | Root filesystem, shell, compositor, system services and permission framework |
 | Upstream foundation | Pinned Ubuntu Touch / UBports source components and build system |
 | Device adaptation | Halium + matched vendor components, or a verified mainline Linux kernel/port |
-| Cross-cutting controls | Verified Boot, SELinux, update signing, security review and test evidence |
+| Cross-cutting controls | Boot integrity, update signing, security review and test evidence |
 
 ## Design direction
 
@@ -59,7 +59,7 @@ The diagram describes the intended platform boundaries. It is an architecture il
 | Item | Current decision / state |
 |---|---|
 | OS foundation | Ubuntu Touch + Lomiri |
-| Upstream maintainer | UBports community |
+| Upstream community | UBports |
 | Device path | To be selected per exact device: Halium or mainline Linux |
 | Physical reference device | Not approved |
 | Ubuntu Touch source sync | Not completed |
@@ -75,11 +75,9 @@ See [ADR-0006](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md) and the 
 <summary><strong>Architecture and product decisions</strong></summary>
 
 - [x] Ubuntu Touch + Lomiri selected as the active operating-system foundation.
-- [x] AOSP decision history preserved; see ADR-0004 and ADR-0005.
+- [x] AOSP decision history preserved as historical work.
 - [x] SUPY Original and controlled White Label direction documented.
 - [x] Phone and tablet product scope documented.
-- [x] SUPY product identity properties prepared.
-- [x] SystemUI and Launcher3 platform integration contract documented.
 - [ ] Select and qualify an exact Ubuntu Touch-supported reference device.
 - [ ] Pin and reproduce an upstream Ubuntu Touch baseline build.
 - [ ] Boot and validate the upstream baseline on the exact target.
@@ -94,10 +92,10 @@ See [ADR-0006](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md) and the 
 - [x] Initial threat model and security baseline documented.
 - [x] Release security gates and incident response plan documented.
 - [x] Repository secret scanning and dependency-audit workflow configured.
-- [ ] Security workflow findings reviewed and closed.
-- [ ] Verified Boot / AVB configuration validated on a declared target.
-- [ ] OTA, recovery and rollback tested.
-- [ ] Independent security review and compatibility testing.
+- [ ] Review and close security workflow findings.
+- [ ] Validate boot integrity on a declared target.
+- [ ] Test OTA, recovery and rollback.
+- [ ] Complete independent security and compatibility review.
 
 </details>
 
@@ -108,7 +106,6 @@ See [ADR-0006](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md) and the 
 - [x] Versioned brand tokens.
 - [x] System UI foundation and adaptive layout requirements.
 - [x] Platform architecture illustration.
-- [ ] Actual AOSP resource overlays built and visually verified.
 - [ ] Running-system screenshots from a verified image.
 
 </details>
@@ -119,47 +116,46 @@ See [ADR-0006](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md) and the 
 |---|---|
 | `docs/UBUNTU_TOUCH/` | Active Ubuntu Touch architecture and migration planning |
 | `docs/AOSP/` | Preserved historical AOSP platform research and contracts |
-| `docs/BUILD/` | Build host requirements, Cuttlefish baseline and reproducible build plan |
+| `docs/BUILD/` | Historical build-host requirements and reproducible build research |
 | `docs/DECISIONS/` | Architecture decision records |
 | `docs/SECURITY/` | Threat model, security baseline and release gates |
 | `docs/UI/` | System UI, Settings and branding specifications |
-| `device/supy/` | Initial SUPY product metadata fragments; not yet a complete device tree |
-| `config/` | Versioned product, UI and settings configuration |
+| `device/supy/` | Historical product metadata; not a complete device tree |
+| `config/` | Versioned product and UI configuration |
 | `assets/branding/` | Approved SUPY identity artwork |
-| `docs/media/` | Architecture illustrations and project documentation visuals |
-| `.github/workflows/` | Free CI validation and security workflows |
+| `.github/workflows/` | Repository validation and security workflows |
 
 Start here:
 - [Current project status](docs/STATUS.md)
+- [Adoption proposal](ADOPTION_PROPOSAL.md)
+- [Contribution guide](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
 - [Ubuntu Touch migration plan](docs/UBUNTU_TOUCH/MIGRATION_PLAN_V1.md)
 - [Ubuntu Touch platform decision](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md)
 - [Historical AOSP engineering index](docs/AOSP/README.md)
-- [SystemUI + Launcher3 integration contract](docs/AOSP/SUPY_SYSTEMUI_LAUNCHER3_PLATFORM_INTEGRATION_V1.md)
-- [Reproducible build plan](docs/BUILD/REPRODUCIBLE_BUILD_PLAN.md)
-- [Security program](docs/SECURITY/README.md)
 - [SUPY brand guide](docs/BRANDING/SUPY_OS_BRAND_GUIDE_V1.md)
 
 ## Project principles
 
-1. **Platform-native integration:** system surfaces belong in the upstream platform's trusted shell and service layers.
+1. **Platform-native integration:** build on the trusted shell and service layers of the selected upstream platform.
 2. **Real app identity:** each installed app keeps its own label and icon resources.
-3. **Security by design:** no UI shortcut may bypass Android permission, keyguard, SELinux or Verified Boot boundaries.
-4. **Offline-capable core:** essential OS functions must not depend on SUPY CLOUD availability.
+3. **Security by design:** do not bypass platform permission, lock-screen, isolation or boot-integrity boundaries.
+4. **Offline-capable core:** essential OS functions must not depend on SUPY cloud availability.
 5. **Evidence over claims:** a specification, mockup or CI metadata check is not a booted OS feature.
-6. **Upstream respect:** preserve AOSP notices, licenses and third-party component obligations.
+6. **Upstream respect:** preserve all upstream notices, licenses and third-party obligations.
 
 ## Build and contribution rules
 
-- Keep full AOSP source checkouts outside this product repository and track them through Repo manifests.
-- Pin the resolved manifest revision for every build record.
+- Keep full upstream source checkouts outside this product repository unless a documented exception is approved.
+- Pin resolved source revisions for every reproducible build record.
 - Do not commit private signing keys, credentials, customer data or restricted vendor binaries.
-- Do not invent device trees, kernel configurations, vendor blobs or lunch targets.
-- Do not flash a generic image to a physical phone or tablet; no device modification is authorized during planning.
+- Do not invent device trees, kernel configurations, vendor blobs or build targets.
+- Do not flash a generic image to a physical phone or tablet.
 - Mark a feature complete only after build, boot and acceptance evidence exists.
-- Security-sensitive platform changes require explicit review.
+- Review security-sensitive platform changes carefully.
 
-## Licensing and OEM note
+## Adoption and licensing
 
-SUPY's intended product model is **SUPY Original + SUPY White Label**. OEM-specific builds require written agreements covering branding, intellectual property, support, update obligations and third-party license compliance. This README is not a commercial license or legal agreement.
+SUPY is seeking technical collaborators, a build environment and a suitable device partner. Read the [project adoption proposal](ADOPTION_PROPOSAL.md) for the first collaboration milestone.
 
-AOSP and all included upstream or third-party components remain subject to their respective licenses and notices.
+No project-wide license is declared yet. Do not assume repository content is licensed for reuse until maintainers publish an explicit license. AOSP, Ubuntu Touch, Lomiri and all third-party components remain subject to their own licenses and notices. OEM or White Label deployments require separate written agreements covering branding, support, updates and compliance.
