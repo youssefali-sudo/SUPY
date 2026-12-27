@@ -47,6 +47,7 @@
 - Documented the property fragment's integration gate; it is not yet included by an AOSP product makefile.
 
 - Added SUPY SystemUI + Launcher3 native platform integration contract covering component ownership, app-icon fidelity, RRO constraints, phone/tablet behavior, security invariants, implementation gates, and regression matrix; this is a specification only and does not claim AOSP source integration.
+- Redesigned the root README with explicit OS-vs-APK clarification, project status badges, workflow badges, approved brand artwork, and a conceptual platform architecture diagram. Added media asset documentation; no running-system screenshots exist yet.
 - Accepted ADR-0005 to use the official `android-latest-release` manifest as the initial AOSP baseline candidate; as of 2026-12-27 it resolves to the Android 17 QPR2 release branch. The exact resolved manifest revision still must be captured at sync time.
 - Updated the generic Cuttlefish baseline candidate to `aosp_cf_x86_64_only_phone-userdebug` based on current AOSP Cuttlefish documentation, and aligned the guarded build script and reproducible build plan. This remains unbuilt.
 
