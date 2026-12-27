@@ -19,15 +19,16 @@
 - Added SUPY OEM and White Label platform specification.
 - Added a versioned declarative OEM configuration JSON Schema and a SUPY Original example.
 - Added per-device support manifest and device qualification process templates.
-- Expanded the open decisions register for OEM configuration, OTA ownership, GMS, signing custody, and support lifecycle.
+- Added a Python OEM configuration validator, schema-boundary unit tests, pinned development dependency, and a GitHub Actions validation workflow.
 
 ## Implementation and verification status
 
+- The OEM configuration contract and validator are committed; this is tooling for configuration data, not an Android OS implementation.
+- GitHub Actions is configured to validate OEM configuration examples and run schema tests on relevant changes. The latest workflow result must be checked before claiming CI is passing.
 - No AOSP source or device image has been built.
 - No device has been selected for purchase or flashed.
 - No device has been qualified.
 - No kernel, BSP, vendor driver, or firmware compatibility is confirmed for a SUPY build.
-- The OEM JSON Schema and example are committed as configuration artifacts; runtime validation tooling and build integration are not implemented yet.
 - No SUPY system UI or Android framework modification has been implemented.
 - No cloud service is deployed.
 - No AI model is integrated.
@@ -56,7 +57,7 @@
 - Phase 2 — SUPY OS foundation: not started.
 - Phase 3 — SUPY CLOUD foundation: not started.
 - Phase 4 — SUPY BRAIN and first-party apps: not started.
-- Phase 5 — OEM readiness: specification work started; implementation and qualification not started.
+- Phase 5 — OEM readiness: specification and initial config-validation tooling started; integration, signing, OTA, and qualification not started.
 - Phase 6 — Commercial pilot: not started; no partner confirmed.
 
 ## Working rule
