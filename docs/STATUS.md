@@ -46,6 +46,8 @@
 - Added a free GitHub Actions workflow to validate the SUPY product-property fragment; no successful workflow run has yet been observed.
 - Documented the property fragment's integration gate; it is not yet included by an AOSP product makefile.
 
+- Added SUPY SystemUI + Launcher3 native platform integration contract covering component ownership, app-icon fidelity, RRO constraints, phone/tablet behavior, security invariants, implementation gates, and regression matrix; this is a specification only and does not claim AOSP source integration.
+
 ## Verified automation
 - GitHub Actions workflow: SUPY OEM configuration validation.
 - Latest previously inspected OEM validation run: successful.
