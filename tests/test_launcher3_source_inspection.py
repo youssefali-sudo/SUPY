@@ -44,7 +44,7 @@ class Launcher3SourceInspectionTests(unittest.TestCase):
             (root / "supy-aosp-manifest-lock.xml").unlink()
             result, errors = inspect(root)
         self.assertIsNone(result)
-        self.assertTrue(any("manifest lock is missing" if False else "is missing" in error for error in errors))
+        self.assertTrue(any("is missing" in error and "manifest" in error for error in errors))
 
     def test_rejects_ambiguous_launcher_manifest_entries(self):
         with tempfile.TemporaryDirectory() as tmp:
