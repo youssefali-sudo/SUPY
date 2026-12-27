@@ -1,0 +1,47 @@
+name: SUPY capability service
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "core/**"
+      - "tests/platform/capability_registry_test.cpp"
+      - "packaging/**"
+      - ".github/workflows/supy-capability-service.yml"
+  pull_request:
+    paths:
+      - "core/**"
+      - "tests/platform/capability_registry_test.cpp"
+      - "packaging/**"
+      - ".github/workflows/supy-capability-service.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes cmake ninja-build qtbase5-dev
+
+      - name: Configure
+        run: cmake -S core -B build -G Ninja -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --parallel 2
+
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Check service and D-Bus metadata
+        run: |
+          test -x build/supy-capability-service
+          grep -q 'Name=org.supy.Core1' packaging/dbus/org.supy.Core1.service
+          grep -q 'Type=dbus' packaging/systemd/supy-capability-service.service
