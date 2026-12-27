@@ -6,11 +6,12 @@
 #include <QCoreApplication>
 #include <QDBusAbstractAdaptor>
 #include <QDBusConnection>
+#include <QDBusContext>
 #include <QObject>
 
 namespace supy {
 
-class CapabilityDbusAdaptor final : public QDBusAbstractAdaptor {
+class CapabilityDbusAdaptor final : public QDBusAbstractAdaptor, protected QDBusContext {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "org.supy.Core1")
 
@@ -20,6 +21,7 @@ public:
 
 public slots:
     QString GetVersion() const;
+    QString GetPeerIdentityJson() const;
     QString GetSnapshotJson() const;
     QString GetCapabilityState(uint capabilityId) const;
     QString GetTelephonySnapshotJson() const;
