@@ -39,7 +39,7 @@ bool registerCapabilityService(QCoreApplication& app,
 {
     Q_UNUSED(app);
 
-    const QDBusConnection bus = QDBusConnection::systemBus();
+    QDBusConnection bus = QDBusConnection::systemBus();
     if (!bus.isConnected()) {
         if (errorMessage)
             *errorMessage = QStringLiteral("Cannot connect to the system D-Bus");
