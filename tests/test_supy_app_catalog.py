@@ -54,7 +54,19 @@ class AppCatalogTests(unittest.TestCase):
             self.assertEqual(result["summary"]["blocked"], 2)
             self.assertTrue(all(x["reason"] == "duplicate_application_id" for x in result["entries"]))
 
-    def test_application_directory_symlink_is_blocked(self):\n        with tempfile.TemporaryDirectory() as temp:\n            root = Path(temp)\n            outside = root / "outside"\n            outside.mkdir()\n            self._write_app(outside, "real-app", VALID)\n            (root / "linked-app").symlink_to(outside / "real-app", target_is_directory=True)\n            result = build_app_catalog(root)\n            linked = next(x for x in result["entries"] if x["source_directory"] == "linked-app")\n            self.assertEqual(linked["status"], "blocked")\n            self.assertEqual(linked["reason"], "application_directory_symlink")\n\n    def test_inventory_is_sorted_and_empty_directories_are_ignored(self):
+    def test_application_directory_symlink_is_blocked(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            outside = root / "outside"
+            outside.mkdir()
+            self._write_app(outside, "real-app", VALID)
+            (root / "linked-app").symlink_to(outside / "real-app", target_is_directory=True)
+            result = build_app_catalog(root)
+            linked = next(x for x in result["entries"] if x["source_directory"] == "linked-app")
+            self.assertEqual(linked["status"], "blocked")
+            self.assertEqual(linked["reason"], "application_directory_symlink")
+
+    def test_inventory_is_sorted_and_empty_directories_are_ignored(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / "empty").mkdir()
