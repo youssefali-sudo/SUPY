@@ -4,7 +4,7 @@ This file tracks decisions that must be resolved before the relevant implementat
 
 | ID | Decision required | Why it matters | Required evidence | Status |
 |---|---|---|---|---|
-| ODR-001 | First target device category and reference device | Determines BSP, drivers, resource budgets, and test plan | Exact model/revision, chipset, vendor documentation, device access | Open |
+| ODR-001 | Final development reference device(s) | Determines BSP, drivers, resource budgets, and test plan | Exact model/revision, binaries, restoration path, local availability and cost | Open — Pixel 8a and Pixel Tablet are provisional candidates |
 | ODR-002 | AOSP baseline | Determines API level, security support, compatibility, and build requirements | Supported release status, device vendor support, build feasibility | Blocked by ODR-001 |
 | ODR-003 | Google Mobile Services strategy | Affects customer requirements, licensing, certification, and compatibility | OEM target-market needs and current program requirements | Open |
 | ODR-004 | SUPY CLOUD hosting and data residency | Affects privacy, operating cost, reliability, and customer contracts | Data classification, target regions, budget, service-level goals | Open |
@@ -12,6 +12,8 @@ This file tracks decisions that must be resolved before the relevant implementat
 | ODR-006 | Update signing and release ownership | Critical for device integrity and OEM operations | Boot-chain capabilities, key custody model, rollback/recovery support | Blocked by ODR-001 |
 | ODR-007 | Local AI model and runtime | Depends on device RAM, storage, NPU/GPU/CPU, and latency budget | Benchmark on reference hardware and model license review | Blocked by ODR-001 |
 | ODR-008 | White Label customization limits | Prevents partner branding from weakening platform guarantees | Configuration schema, mandatory notices, security invariants | Open |
+| ODR-009 | Commercial OEM chipset/BSP family | Determines scalable phone/tablet hardware coverage and long-term maintenance | OEM/ODM documentation, source access, firmware rights, support lifecycle | Open — separate from Pixel research devices |
+| ODR-010 | AOSP build-host strategy | Full source builds require substantial Linux host resources and may incur cloud costs | Host specification, storage, RAM, build-time and cost estimate | Open |
 
 ## Decision rules
 
@@ -20,3 +22,4 @@ This file tracks decisions that must be resolved before the relevant implementat
 - Do not promise Google services, update support, or security properties before requirements are verified.
 - Resolve each decision through an ADR or a linked specification.
 - Record assumptions separately from confirmed facts.
+- Do not purchase or flash a reference device until its exact hardware revision, binary availability, restoration route, and cost have been checked.
