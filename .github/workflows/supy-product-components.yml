@@ -27,7 +27,7 @@ on:
       - "tests/test_supy_permission_policy.py"
       - "tests/test_supy_permission_store.py"
       - "tests/test_supy_permission_protocol.py"
-      - "tests/test_supy_resource_guard.py"
+      - "tests/test_supy_resource_guard.py"\n      - "tests/test_supy_resource_dispatcher.py"
       - "tests/test_supy_trust_registry.py"
       - "tests/test_supy_phone_contract.py"
       - "tests/test_release_manifest.py"
