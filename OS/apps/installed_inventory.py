@@ -5,6 +5,7 @@ trusted platform bridge may supply a snapshot collected from the target OS.
 """
 from __future__ import annotations
 
+import json
 import re
 from typing import Any
 
@@ -80,26 +81,43 @@ _AUTHENTICATED_SNAPSHOT_ISSUER = object()
 
 
 class AuthenticatedInstalledSnapshot:
-    """In-process wrapper created only after a trusted verifier approves."""
-    __slots__ = ("inventory", "_issuer")
+    """Immutable-by-interface wrapper created only after a trusted verifier approves."""
+    __slots__ = ("_inventory_json", "_issuer")
 
     def __init__(self, issuer: object, inventory: dict[str, Any]):
         if issuer is not _AUTHENTICATED_SNAPSHOT_ISSUER:
             raise PermissionError("authenticated snapshots are bridge-issued only")
-        self.inventory = inventory
+        self._inventory_json = json.dumps(
+            inventory, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+            allow_nan=False,
+        )
         self._issuer = issuer
+
+    @property
+    def inventory(self) -> dict[str, Any]:
+        """Return a defensive copy; consumers cannot mutate verified state."""
+        return json.loads(self._inventory_json)
 
     def is_bridge_issued(self) -> bool:
         return self._issuer is _AUTHENTICATED_SNAPSHOT_ISSUER
 
 
 def authenticate_installed_snapshot(snapshot: Any, *, verifier: Any) -> AuthenticatedInstalledSnapshot:
-    """Validate snapshot data and require a platform-owned origin verifier."""
+    """Validate a detached JSON snapshot and require a platform-owned origin verifier."""
     if not callable(verifier):
         raise InstalledInventoryError("snapshot_verifier_unavailable")
-    inventory = validate_installed_snapshot(snapshot)
     try:
-        approved = verifier(snapshot)
+        snapshot_json = json.dumps(
+            snapshot, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+            allow_nan=False,
+        )
+        detached_snapshot = json.loads(snapshot_json)
+    except (TypeError, ValueError, RecursionError) as exc:
+        raise InstalledInventoryError("snapshot_not_canonical_json") from exc
+
+    inventory = validate_installed_snapshot(detached_snapshot)
+    try:
+        approved = verifier(json.loads(snapshot_json))
     except Exception as exc:
         raise InstalledInventoryError("snapshot_verification_failed") from exc
     if approved is not True:

@@ -3,6 +3,7 @@ import unittest
 from OS.apps.installed_inventory import (
     InstalledInventoryError,
     validate_installed_snapshot,
+    authenticate_installed_snapshot,
 )
 
 
@@ -43,6 +44,25 @@ class InstalledInventoryTests(unittest.TestCase):
         duplicate = {"name": "org.supy.notes", "version": "1.0"}
         with self.assertRaisesRegex(InstalledInventoryError, "duplicate_installed_package_id"):
             validate_installed_snapshot({**VALID, "packages": [duplicate, duplicate]})
+
+    def test_authenticated_snapshot_is_detached_from_caller_input(self):
+        original = {**VALID, "packages": [dict(VALID["packages"][0])]}
+        trusted = authenticate_installed_snapshot(original, verifier=lambda snapshot: True)
+        original["packages"][0]["version"] = "9.9.9"
+        self.assertEqual(trusted.inventory["entries"][0]["version"], "1.2.0")
+
+    def test_authenticated_inventory_reads_are_defensive_copies(self):
+        trusted = authenticate_installed_snapshot(VALID, verifier=lambda snapshot: True)
+        exposed = trusted.inventory
+        exposed["entries"][0]["version"] = "9.9.9"
+        exposed["entries"].clear()
+        self.assertEqual(trusted.inventory["summary"]["total"], 2)
+        self.assertEqual(trusted.inventory["entries"][0]["version"], "2.0")
+
+    def test_rejects_non_json_snapshot_values(self):
+        malformed = {**VALID, "extra": object()}
+        with self.assertRaisesRegex(InstalledInventoryError, "canonical_json"):
+            authenticate_installed_snapshot(malformed, verifier=lambda snapshot: True)
 
     def test_rejects_non_object_and_non_array_inputs(self):
         with self.assertRaises(InstalledInventoryError):

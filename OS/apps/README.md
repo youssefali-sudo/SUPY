@@ -132,6 +132,6 @@ passed validation. It does not mean the app is installed or launchable.
 
 - The App Manager no longer accepts a caller-supplied `bridge_authenticated=True` boolean.
 - `authenticate_installed_snapshot()` first validates the Click inventory schema, then requires an injected verifier to return literal `True`; false, missing, malformed and throwing verifiers fail closed.
-- The result is an in-process `AuthenticatedInstalledSnapshot` wrapper whose constructor requires a module-private issuer token. The manager accepts only that wrapper.
+- The result is an in-process `AuthenticatedInstalledSnapshot` wrapper whose constructor requires a module-private issuer token. Its canonical JSON payload is private and every `inventory` read returns a defensive copy, so later mutation of the caller input or a consumer copy cannot alter the accepted snapshot. The manager accepts only that wrapper.
 - This is a safer in-process contract, not cryptographic attestation by itself. Production must supply a platform-owned verifier that authenticates the D-Bus peer, binds the response to a fresh request/nonce and derives package ownership from the OS. The repository does not yet contain that production bridge.
-- Tests cover raw snapshot rejection, boolean rejection, forged wrapper rejection, verifier failure and successful normalization with a test verifier.
+- Tests cover raw snapshot rejection, boolean rejection, forged wrapper rejection, verifier failure, non-JSON rejection, detached input, defensive reads and successful normalization with a test verifier.
