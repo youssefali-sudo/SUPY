@@ -184,15 +184,15 @@ Page {
                                 font.bold: true
                             }
                             Label {
-                                text: modelData.id + "  •  " + settingData.capability
+                                text: settingData.id + "  •  " + settingData.capability
                                 color: "#91A4BA"
                                 font.pixelSize: 11
                             }
                         }
                         Label {
                             text: settingData.sensitivity === "critical" ? "حساس" :
-                                  modelData.sensitivity === "protected" ? "محمي" : "عادي"
-                            color: modelData.sensitivity === "critical" ? "#FCA5A5" : "#9CCDE8"
+                                  settingData.sensitivity === "protected" ? "محمي" : "عادي"
+                            color: settingData.sensitivity === "critical" ? "#FCA5A5" : "#9CCDE8"
                             font.pixelSize: 11
                         }
                         Label {
