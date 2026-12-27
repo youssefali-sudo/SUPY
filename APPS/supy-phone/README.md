@@ -26,3 +26,11 @@ Source prototype only. The QML screen and URI handoff have not yet been
 validated on a physical device or a packaged Ubuntu Touch image. Dual-SIM,
 VoLTE/IMS, emergency calling, carrier-specific behavior, and audio routing
 remain device-port validation requirements.
+
+## Security and platform contract
+
+The manifest permissions are declarations only at this stage; the SUPY app
+registry does not yet enforce runtime permissions. The QML screen delegates
+to registered `tel:` and `sms:` handlers, so the trusted system app remains
+responsible for final confirmation. The Core probe is read-only and does not
+initiate calls, send messages, or change radio state.
