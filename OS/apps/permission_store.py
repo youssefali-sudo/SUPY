@@ -137,7 +137,7 @@ class PermissionStore:
             raise PermissionStoreError("invalid app identity")
         if not isinstance(user_id, str) or not _USER_ID.fullmatch(user_id):
             raise PermissionStoreError("invalid user scope")
-        with self._connect() as db:
+        with self._connection() as db:
             rows = db.execute("""
                 SELECT permission FROM permission_decisions
                 WHERE app_id=? AND user_id=? AND decision='granted'
@@ -160,7 +160,7 @@ class PermissionStore:
             raise PermissionStoreError("invalid user scope")
         if not isinstance(app_id, str) or not app_id.strip():
             raise PermissionStoreError("invalid app identity")
-        with self._connect() as db:
+        with self._connection() as db:
             rows = db.execute("""
                 SELECT permission, decision, recorded_at FROM permission_audit
                 WHERE user_id=? AND app_id=? ORDER BY sequence
