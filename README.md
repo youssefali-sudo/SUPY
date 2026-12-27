@@ -156,6 +156,11 @@ Start here:
 
 ## Adoption and licensing
 
-SUPY is seeking technical collaborators, a build environment and a suitable device partner. Read the [project adoption proposal](ADOPTION_PROPOSAL.md) for the first collaboration milestone.
+SUPY is an open-source project seeking technical collaborators, a build environment and a suitable device partner. Read the [project adoption proposal](ADOPTION_PROPOSAL.md) for the first collaboration milestone.
 
-No project-wide license is declared yet. Do not assume repository content is licensed for reuse until maintainers publish an explicit license. AOSP, Ubuntu Touch, Lomiri and all third-party components remain subject to their own licenses and notices. OEM or White Label deployments require separate written agreements covering branding, support, updates and compliance.
+- Project-authored software and configuration: [GPL-3.0-or-later](LICENSE).
+- Original project documentation: [CC BY 4.0](LICENSE-DOCS.md).
+- SUPY name and brand identity: excluded from those licenses; see the [brand guide](docs/BRANDING/SUPY_OS_BRAND_GUIDE_V1.md).
+- Ubuntu Touch, Lomiri, AOSP, Linux and all third-party components retain their own licenses and notices.
+
+OEM or White Label deployments require separate written agreements covering branding, support, updates and compliance. The repository's GitHub visibility is managed separately from its license files.
