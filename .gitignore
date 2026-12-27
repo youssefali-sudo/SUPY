@@ -1,0 +1,45 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+private/
+
+# Local tooling and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build outputs and caches
+build/
+out/
+dist/
+.cache/
+.gradle/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# Android local files
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Generated reports
+coverage/
+test-results/
