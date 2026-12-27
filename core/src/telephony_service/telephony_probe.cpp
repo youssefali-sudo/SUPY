@@ -26,7 +26,7 @@ QVariantMap readInterfaceProperties(const QDBusConnection& bus,
                                     const QString& path,
                                     const QString& interfaceName)
 {
-    QDBusMessage call = QDBusMessage::createMethodCall(
+    const QDBusMessage call = QDBusMessage::createMethodCall(
         QString::fromLatin1(kOfonoService), path, interfaceName,
         QStringLiteral("GetProperties"));
     const QDBusMessage reply = bus.call(call, QDBus::Block, 2000);
@@ -39,7 +39,8 @@ QVariantMap readInterfaceProperties(const QDBusConnection& bus,
 TelephonyModemSnapshot TelephonyModemSnapshot::fromProperties(
     const QString& objectPath,
     const QVariantMap& properties,
-    const QVariantMap& registrationProperties)
+    const QVariantMap& registrationProperties,
+    const QVariantMap& simProperties)
 {
     TelephonyModemSnapshot result;
     result.objectPath = objectPath;
@@ -54,12 +55,22 @@ TelephonyModemSnapshot TelephonyModemSnapshot::fromProperties(
     result.simManager = hasInterface(interfaces, QString::fromLatin1(kSimInterface));
     result.networkRegistration = hasInterface(interfaces, QString::fromLatin1(kNetworkInterface));
 
+    if (result.simManager)
+        result.simPresent = simProperties.value(QStringLiteral("Present")).toBool();
+
     if (result.networkRegistration) {
-        const QString status = registrationProperties.value(QStringLiteral("Status")).toString();
-        if (!status.isEmpty())
-            result.registrationStatus = status;
+        result.registrationStatus =
+            registrationProperties.value(QStringLiteral("Status")).toString();
+        if (result.registrationStatus.isEmpty())
+            result.registrationStatus = QStringLiteral("unknown");
+        result.operatorName =
+            registrationProperties.value(QStringLiteral("Name")).toString();
+        result.roaming = result.registrationStatus.compare(
+            QStringLiteral("roaming"), Qt::CaseInsensitive) == 0;
+
         bool strengthOk = false;
-        const int strength = registrationProperties.value(QStringLiteral("Strength")).toInt(&strengthOk);
+        const int strength =
+            registrationProperties.value(QStringLiteral("Strength")).toInt(&strengthOk);
         if (strengthOk && strength >= 0 && strength <= 100)
             result.signalStrength = strength;
     }
@@ -80,8 +91,12 @@ QJsonObject TelephonyModemSnapshot::toJson() const
     result.insert(QStringLiteral("voice_calls_supported"), voiceCalls);
     result.insert(QStringLiteral("sms_supported"), sms);
     result.insert(QStringLiteral("sim_manager_available"), simManager);
+    result.insert(QStringLiteral("sim_present"), simManager ? QJsonValue(simPresent)
+                                                            : QJsonValue(QJsonValue::Null));
     result.insert(QStringLiteral("network_registration_available"), networkRegistration);
+    result.insert(QStringLiteral("operator_name"), operatorName);
     result.insert(QStringLiteral("registration_status"), registrationStatus);
+    result.insert(QStringLiteral("roaming"), roaming);
     result.insert(QStringLiteral("signal_strength_percent"), signalStrength);
     return result;
 }
@@ -92,7 +107,10 @@ QJsonObject TelephonyProbe::snapshotFromModems(
     const QString& backendError)
 {
     QJsonArray modemArray;
-    bool voice = false, sms = false, sim = false, registration = false;
+    bool voice = false;
+    bool sms = false;
+    bool sim = false;
+    bool registration = false;
     for (const auto& modem : modems) {
         modemArray.append(modem.toJson());
         voice = voice || modem.voiceCalls;
@@ -123,12 +141,13 @@ QJsonObject TelephonyProbe::snapshot() const
     if (!bus.isConnected())
         return snapshotFromModems({}, false, QStringLiteral("system_dbus_unavailable"));
 
-    QDBusMessage call = QDBusMessage::createMethodCall(
+    const QDBusMessage call = QDBusMessage::createMethodCall(
         QString::fromLatin1(kOfonoService), QString::fromLatin1(kOfonoRoot),
         QString::fromLatin1(kManagerInterface), QStringLiteral("GetModems"));
     const QDBusMessage reply = bus.call(call, QDBus::Block, 3000);
     if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().isEmpty())
-        return snapshotFromModems({}, false, QStringLiteral("ofono_unavailable_or_access_denied"));
+        return snapshotFromModems({}, false,
+                                   QStringLiteral("ofono_unavailable_or_access_denied"));
 
     const QDBusArgument array = reply.arguments().first().value<QDBusArgument>();
     if (array.currentType() != QDBusArgument::ArrayType)
@@ -145,13 +164,19 @@ QJsonObject TelephonyProbe::snapshot() const
         iterator.endStructure();
 
         const QString path = objectPath.path();
-        const QStringList interfaces = properties.value(QStringLiteral("Interfaces")).toStringList();
+        const QStringList interfaces =
+            properties.value(QStringLiteral("Interfaces")).toStringList();
         QVariantMap registrationProperties;
+        QVariantMap simProperties;
         if (hasInterface(interfaces, QString::fromLatin1(kNetworkInterface)))
             registrationProperties = readInterfaceProperties(
                 bus, path, QString::fromLatin1(kNetworkInterface));
+        if (hasInterface(interfaces, QString::fromLatin1(kSimInterface)))
+            simProperties = readInterfaceProperties(
+                bus, path, QString::fromLatin1(kSimInterface));
+
         modems.append(TelephonyModemSnapshot::fromProperties(
-            path, properties, registrationProperties));
+            path, properties, registrationProperties, simProperties));
     }
     iterator.endArray();
     return snapshotFromModems(modems, true);
