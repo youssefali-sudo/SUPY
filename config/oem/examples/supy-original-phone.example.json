@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "product": {
+    "productId": "supy.reference.phone",
+    "displayName": "SUPY Phone",
+    "manufacturerDisplayName": "SUPY",
+    "formFactors": [
+      "phone"
+    ],
+    "deviceTargets": [
+      "reference-phone-placeholder"
+    ]
+  },
+  "branding": {
+    "edition": "supy-original",
+    "logoAsset": "assets/branding/supy-logo.png",
+    "bootAnimationAsset": "assets/branding/supy-boot.zip",
+    "theme": {
+      "accentLight": "#2563EB",
+      "accentDark": "#60A5FA",
+      "stylePreset": "supy-default"
+    }
+  },
+  "regional": {
+    "defaultLocale": "ar-EG",
+    "supportedLocales": [
+      "ar-EG",
+      "en-US"
+    ],
+    "defaultRegion": "EG",
+    "timeZone": "Africa/Cairo"
+  },
+  "applications": {
+    "preloadAllowlist": [],
+    "defaultHandlers": {}
+  },
+  "services": {
+    "supyCloudEnabled": false,
+    "supyBrainEnabled": false,
+    "cloudRegion": "not-configured",
+    "optionalFeatures": []
+  },
+  "support": {
+    "supportUrl": "https://supy.example/support"
+  },
+  "metadata": {
+    "configId": "supy-reference-phone-v1",
+    "configVersion": "1.0.0",
+    "minimumSupyPlatformVersion": "0.1.0",
+    "owner": "SUPY"
+  }
+}
