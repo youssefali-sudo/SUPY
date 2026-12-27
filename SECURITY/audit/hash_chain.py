@@ -26,7 +26,7 @@ def append_event(path: str | Path, event: dict[str, Any]) -> str:
     body = {"previous_hash": previous, "event": event}
     digest = hashlib.sha256(_canonical(body)).hexdigest()
     with target.open("ab") as stream:
-        stream.write(_canonical({**body, "hash": digest}) + b"\\n")
+        stream.write(_canonical({**body, "hash": digest}) + b"\n")
         stream.flush()
     return digest
 
