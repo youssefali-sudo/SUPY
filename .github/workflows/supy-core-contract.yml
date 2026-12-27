@@ -1,0 +1,50 @@
+name: SUPY Core contract
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "core/**"
+      - "config/platform/board-profile.template.json"
+      - "config/platform/supy-core-contract.v1.json"
+      - "scripts/platform/**"
+      - "tests/test_board_profile.py"
+      - "tests/platform/**"
+      - "docs/UBUNTU_TOUCH/SUPY_CORE_ARCHITECTURE_V1.md"
+      - ".github/workflows/supy-core-contract.yml"
+  pull_request:
+    paths:
+      - "core/**"
+      - "config/platform/board-profile.template.json"
+      - "config/platform/supy-core-contract.v1.json"
+      - "scripts/platform/**"
+      - "tests/test_board_profile.py"
+      - "tests/platform/**"
+      - "docs/UBUNTU_TOUCH/SUPY_CORE_ARCHITECTURE_V1.md"
+      - ".github/workflows/supy-core-contract.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supy-core-contract-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate shared core contracts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate generic board profile template
+        run: python scripts/platform/validate_board_profile.py --allow-template
+      - name: Run board profile tests
+        run: python -m unittest discover -s tests -p 'test_board_profile.py' -v
+      - name: Compile-check provider ABI header
+        run: cc -std=c11 -Wall -Wextra -Werror -I core/include -fsyntax-only tests/platform/provider_header_smoke.c
