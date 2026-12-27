@@ -29,8 +29,7 @@ int main()
     if (!modem.voiceCalls || !modem.sms || !modem.simManager ||
         !modem.networkRegistration || modem.signalStrength != 73 ||
         modem.registrationStatus != QStringLiteral("registered")) {
-        std::cerr << "Telephony capability parsing failed
-";
+        std::cerr << "Telephony capability parsing failed" << std::endl;
         return EXIT_FAILURE;
     }
 
@@ -41,8 +40,7 @@ int main()
         !snapshot.value(QStringLiteral("voice_calls_available")).toBool() ||
         !snapshot.value(QStringLiteral("sms_available")).toBool() ||
         json.contains("MUST_NOT_LEAK") || json.contains("Serial")) {
-        std::cerr << "Telephony snapshot contract or privacy check failed
-";
+        std::cerr << "Telephony snapshot contract or privacy check failed" << std::endl;
         return EXIT_FAILURE;
     }
 
@@ -50,12 +48,10 @@ int main()
         {}, false, QStringLiteral("ofono_unavailable"));
     if (unavailable.value(QStringLiteral("backend_available")).toBool() ||
         unavailable.value(QStringLiteral("modem_count")).toInt() != 0) {
-        std::cerr << "Unavailable backend must fail closed
-";
+        std::cerr << "Unavailable backend must fail closed" << std::endl;
         return EXIT_FAILURE;
     }
 
-    std::cout << "Telephony probe contract checks passed
-";
+    std::cout << "Telephony probe contract checks passed" << std::endl;
     return EXIT_SUCCESS;
 }
