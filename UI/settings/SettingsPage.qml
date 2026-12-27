@@ -1,6 +1,6 @@
-import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
+import QtQuick 2.12
+import QtQuick.Controls 2.12
+import QtQuick.Layouts 1.12
 
 Page {
     id: root
@@ -130,11 +130,11 @@ Page {
                 Repeater {
                     model: root.categories
                     delegate: Button {
-                        required property var modelData
-                        text: modelData.title
+                        property var categoryData: modelData
+                        text: categoryData.title
                         checkable: true
-                        checked: modelData.id === root.selectedCategoryId
-                        onClicked: root.selectedCategoryId = modelData.id
+                        checked: categoryData.id === root.selectedCategoryId
+                        onClicked: root.selectedCategoryId = categoryData.id
                         contentItem: Label {
                             text: parent.text
                             color: parent.checked ? "#071522" : "#D7E4F2"
@@ -162,7 +162,7 @@ Page {
             Repeater {
                 model: root.visibleItems()
                 delegate: ItemDelegate {
-                    required property var modelData
+                    property var settingData: modelData
                     Layout.fillWidth: true
                     Layout.leftMargin: 16
                     Layout.rightMargin: 16
@@ -170,7 +170,7 @@ Page {
                         root.statusMessage = root.platformBridgeAvailable
                             ? "تم إرسال طلب فتح الإعداد إلى طبقة المنصة."
                             : "هذا العنصر جاهز للربط، لكن Platform Bridge غير متصل بعد."
-                        root.settingRequested(modelData.id)
+                        root.settingRequested(settingData.id)
                     }
                     contentItem: RowLayout {
                         spacing: 12
@@ -178,19 +178,19 @@ Page {
                             Layout.fillWidth: true
                             spacing: 4
                             Label {
-                                text: modelData.title
+                                text: settingData.title
                                 color: "#F1F5F9"
                                 font.pixelSize: 15
                                 font.bold: true
                             }
                             Label {
-                                text: modelData.id + "  •  " + modelData.capability
+                                text: modelData.id + "  •  " + settingData.capability
                                 color: "#91A4BA"
                                 font.pixelSize: 11
                             }
                         }
                         Label {
-                            text: modelData.sensitivity === "critical" ? "حساس" :
+                            text: settingData.sensitivity === "critical" ? "حساس" :
                                   modelData.sensitivity === "protected" ? "محمي" : "عادي"
                             color: modelData.sensitivity === "critical" ? "#FCA5A5" : "#9CCDE8"
                             font.pixelSize: 11
