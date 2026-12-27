@@ -4,7 +4,7 @@
 - Product direction: SUPY OS is a SUPY-branded Ubuntu Touch + Lomiri-based mobile operating system for phones and tablets.
 - Current phase: Phase 0 — Ubuntu Touch platform transition and device feasibility
 - Active engineering workstream: Ubuntu Touch + Lomiri architecture, exact-device feasibility, and upstream baseline planning
-- Repository visibility: Private (license files are present; public release still requires owner-controlled visibility change)
+- Repository visibility: Public (verified through GitHub repository metadata on 2026-12-28)
 - Primary branch: main
 - Integration branch: develop
 
@@ -261,3 +261,17 @@ Do not mark a capability as implemented, compatible, secure, certified, or produ
 - Added product CI coverage for the Click adapter tests on push and pull requests.
 - The adapter is metadata validation only: it does not build a .click archive, install, launch, create AppArmor profiles, or enforce device policy. Framework and AppArmor compatibility remain dependent on a pinned, qualified Ubuntu Touch target profile.
 - Upstream Click package structure and confinement requirements are documented by UBports: https://docs.ubports.com/en/latest/appdev/platform/click.html
+
+
+## App security and App Manager increment — 2026-12-28
+
+- Added a persistent SQLite permission-decision store with per-user/per-app/per-permission scope, deny-by-default behavior, and grant/deny/revoke audit events.
+- Added SUPY-PERM/1 exact request envelopes, UUID replay protection, and a fixed permission/resource/operation binding map.
+- Added SUPY-TRUST/1 manifest-digest trust evaluation with fail-closed behavior and delegated signature verification.
+- Added a resource identity guard contract that requires a D-Bus peer credential assertion and an OS-provided identity resolver; the resolver itself is not yet implemented or authenticated by this module.
+- Added App Manager source/installed reconciliation with explicit version-mismatch reporting.
+- Corrected the App Manager aggregation test to expect version drift when source version 0.1.0 differs from installed version 1.0.0.
+- Product-components CI run [52184121904](https://github.com/youssefali-sudo/SUPY/actions/runs/52184121904) completed successfully: all 29 steps passed, including app manager, permission store, resource guard, permission protocol, trust registry, settings and SUPY Notes source checks.
+- Security static checks run [52184121905](https://github.com/youssefali-sudo/SUPY/actions/runs/52184121905) was still in progress at the last status check; do not treat it as passed until GitHub reports a completed success.
+- These are code contracts and CI validation, not device-level enforcement. Production D-Bus identity resolution, protected publisher-key storage, cryptographic signature implementation, AppArmor attribution, consent UI, privileged resource services, direct telephony APIs, OTA installation and physical device validation remain open.
+- The repository is public, but publication does not imply that a bootable image, device port or production-ready OS exists.

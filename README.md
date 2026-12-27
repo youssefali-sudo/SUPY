@@ -148,6 +148,35 @@ CMake build/tests plus systemd/D-Bus integration templates.
 This is not yet an installed Ubuntu Touch package or a hardware-validated
 runtime. No board provider, boot image, or device support is claimed.
 
+
+## Latest verified engineering milestone — 2026-12-28
+
+The application-security foundation now has several separate, testable layers:
+
+- **Persistent permission decisions:** SQLite-backed per-user, per-app grants with deny-by-default behavior and grant/deny/revoke audit events.
+- **Permission protocol:** `SUPY-PERM/1` binds a UUID request to an app, declared permission, resource and operation; duplicate request IDs are rejected.
+- **Publisher trust contract:** `SUPY-TRUST/1` binds publisher/key metadata to a canonical manifest digest and delegates signature verification to a platform verifier.
+- **Resource identity guard:** checks a D-Bus peer-identity contract and requires a platform resolver to derive app/user identity from OS-owned credentials before policy evaluation.
+- **App Manager reconciliation:** distinguishes matching packages, version drift, source-only entries, installed-only entries and blocked manifests.
+
+[Latest product-components CI run](https://github.com/youssefali-sudo/SUPY/actions/runs/52184121904) completed successfully. All 29 steps in the product-components job passed, including the permission store, resource guard, trust registry, App Manager, settings and app-manifest checks.
+
+[Latest security static-check run](https://github.com/youssefali-sudo/SUPY/actions/runs/52184121905) was still running when this README update was prepared; its result is intentionally not presented as a pass.
+
+**Important:** these are tested source-level contracts and CI checks. The production D-Bus identity resolver, publisher key store and cryptographic verifier, AppArmor/process attribution, consent UI, privileged resource services and device-level enforcement are not integrated yet. No direct SMS sending, app installation/launch, OTA installation, bootable image or qualified hardware is claimed.
+
+## Immediate engineering gates
+
+1. Choose and verify one exact Ubuntu Touch-supported phone or tablet target.
+2. Reproduce an unmodified upstream Ubuntu Touch build and boot before adding SUPY system integration.
+3. Implement the platform-owned identity resolver, protected publisher keys and reviewed signature verification.
+4. Connect permission decisions to actual service boundaries and AppArmor confinement.
+5. Integrate app installation/launch through the supported Click/Lomiri platform services.
+6. Build, boot and validate the SUPY product layer on the declared target.
+7. Implement signed OTA, recovery and rollback only after boot-chain and target support are established.
+
+The project remains open to maintainers and a device/build partner. See [the adoption proposal](ADOPTION_PROPOSAL.md).
+
 ## Repository guide
 
 | Area | Contents |
