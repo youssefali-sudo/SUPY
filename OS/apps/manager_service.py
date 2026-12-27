@@ -12,7 +12,6 @@ from typing import Any
 from OS.apps.catalog import build_app_catalog
 from OS.apps.reconciliation import reconcile_app_inventories
 from OS.apps.installed_inventory import (
-    InstalledInventoryError,
     AuthenticatedInstalledSnapshot,
 )
 
