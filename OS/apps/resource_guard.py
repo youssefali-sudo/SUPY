@@ -84,7 +84,7 @@ def authorize_resource_access(
     decision = authorize_request(
         store, manifest, user_id, request, trust_registry, signature_verifier
     )
-    return {**decision, "peer_uid": uid, "identity_source": "system_dbus_credentials"}
+    return {**decision, "peer_uid": uid, "identity_source": "system_dbus_credentials",\n            "resolved_app_id": app_id, "resolved_user_id": user_id}
 
 
 def authorize_resource_ticket(
