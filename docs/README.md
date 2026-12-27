@@ -8,6 +8,7 @@
 
 ## Architecture
 - [System overview](ARCHITECTURE/SYSTEM_OVERVIEW.md)
+- [SUPY OEM and White Label platform specification](ARCHITECTURE/SUPY_OEM_PLATFORM_SPEC_V1.md)
 
 ## Hardware
 - [Phone and tablet reference device strategy](HARDWARE/REFERENCE_DEVICE_STRATEGY.md)
