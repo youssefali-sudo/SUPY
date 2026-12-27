@@ -9,6 +9,7 @@ on:
       - "SECURITY/**"
       - "APPS/**"
       - "OS/**"
+      - "tests/test_release_manifest.py"
       - "config/settings/**"
       - "scripts/settings/**"
       - "TOOLS/**"
@@ -75,6 +76,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_supy_app_registry.py' -v
       - name: Test SUPY app permission policy
         run: python -m unittest discover -s tests -p 'test_supy_permission_policy.py' -v
+      - name: Test SUPY release metadata gate
+        run: python -m unittest discover -s tests -p 'test_release_manifest.py' -v
       - name: Test SUPY Phone app contract
         run: python -m unittest discover -s tests -p 'test_supy_phone_contract.py' -v
       - name: Test SUPY developer CLI
