@@ -17,10 +17,9 @@
 - The existing native launcher is a UI prototype only, not the SUPY OS product.
 - No Android release baseline or physical reference device is approved yet.
 
-## Completed documentation and planning
+## Completed documentation and tooling
 - Created the monorepo documentation and component boundaries.
-- Recorded the SUPY Original + White Label product direction.
-- Recorded balanced design, performance, and security as first-release priorities.
+- Recorded the SUPY Original + White Label product direction and first-release priorities.
 - Added the architecture overview, roadmap, initial threat model, and engineering completion checklist.
 - Established the phone + tablet product scope in ADR-0003.
 - Added provisional Pixel 8a and Pixel Tablet reference-candidate research.
@@ -32,6 +31,7 @@
 - Added SUPY System UI foundation specification, core surface requirements, and machine-readable v1 design tokens.
 - Accepted ADR-0004 to make AOSP the actual SUPY OS product foundation.
 - Added the AOSP platform engineering index and staged platform integration plan.
+- Added a read-only AOSP host preflight script; it checks host prerequisites without installing software, downloading source, or provisioning resources.
 
 ## Verified automation
 - GitHub Actions workflow: SUPY OEM configuration validation.
@@ -45,7 +45,7 @@
 
 ## Actual implementation and verification status
 - OEM configuration contract and validator are committed; this is tooling for configuration data, not an Android OS implementation.
-- AOSP build planning is documented, but no build host has been provisioned or validated.
+- AOSP build planning and read-only host preflight tooling are committed, but no build host has been provisioned or validated.
 - No AOSP source checkout or system image has been built.
 - No AOSP emulator image has been booted.
 - No SUPY platform configuration has been built into an Android image yet.
