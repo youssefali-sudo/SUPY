@@ -21,14 +21,22 @@ int main()
     });
 
     QVariantMap registration;
-    registration.insert(QStringLiteral("Status"), QStringLiteral("registered"));
+    registration.insert(QStringLiteral("Status"), QStringLiteral("roaming"));
+    registration.insert(QStringLiteral("Name"), QStringLiteral("Example Carrier"));
     registration.insert(QStringLiteral("Strength"), 73);
+    registration.insert(QStringLiteral("CellId"), QStringLiteral("PRIVATE_CELL_ID"));
+
+    QVariantMap sim;
+    sim.insert(QStringLiteral("Present"), true);
+    sim.insert(QStringLiteral("SubscriberIdentity"), QStringLiteral("PRIVATE_IMSI"));
 
     const auto modem = supy::TelephonyModemSnapshot::fromProperties(
-        QStringLiteral("/ril_0"), properties, registration);
+        QStringLiteral("/ril_0"), properties, registration, sim);
     if (!modem.voiceCalls || !modem.sms || !modem.simManager ||
-        !modem.networkRegistration || modem.signalStrength != 73 ||
-        modem.registrationStatus != QStringLiteral("registered")) {
+        !modem.simPresent || !modem.networkRegistration || !modem.roaming ||
+        modem.operatorName != QStringLiteral("Example Carrier") ||
+        modem.signalStrength != 73 ||
+        modem.registrationStatus != QStringLiteral("roaming")) {
         std::cerr << "Telephony capability parsing failed" << std::endl;
         return EXIT_FAILURE;
     }
@@ -39,7 +47,11 @@ int main()
     if (modems.size() != 1 ||
         !snapshot.value(QStringLiteral("voice_calls_available")).toBool() ||
         !snapshot.value(QStringLiteral("sms_available")).toBool() ||
-        json.contains("MUST_NOT_LEAK") || json.contains("Serial")) {
+        !modems.first().toObject().value(QStringLiteral("sim_present")).toBool() ||
+        !modems.first().toObject().value(QStringLiteral("roaming")).toBool() ||
+        json.contains("MUST_NOT_LEAK") || json.contains("Serial") ||
+        json.contains("PRIVATE_IMSI") || json.contains("PRIVATE_CELL_ID") ||
+        json.contains("SubscriberIdentity") || json.contains("CellId")) {
         std::cerr << "Telephony snapshot contract or privacy check failed" << std::endl;
         return EXIT_FAILURE;
     }
