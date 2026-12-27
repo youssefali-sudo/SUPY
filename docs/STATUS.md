@@ -47,6 +47,8 @@
 - Documented the property fragment's integration gate; it is not yet included by an AOSP product makefile.
 
 - Added SUPY SystemUI + Launcher3 native platform integration contract covering component ownership, app-icon fidelity, RRO constraints, phone/tablet behavior, security invariants, implementation gates, and regression matrix; this is a specification only and does not claim AOSP source integration.
+- Accepted ADR-0005 to use the official `android-latest-release` manifest as the initial AOSP baseline candidate; as of 2026-12-27 it resolves to the Android 17 QPR2 release branch. The exact resolved manifest revision still must be captured at sync time.
+- Updated the generic Cuttlefish baseline candidate to `aosp_cf_x86_64_only_phone-userdebug` based on current AOSP Cuttlefish documentation, and aligned the guarded build script and reproducible build plan. This remains unbuilt.
 
 ## Verified automation
 - GitHub Actions workflow: SUPY OEM configuration validation.
@@ -65,6 +67,8 @@
 - Initial SUPY Android product-property source, shared product identity fragment, static validators, and unit tests are committed; the fragments have not been included in a real AOSP target product or built into an image.
 - SUPY Settings currently consists of a proposed information architecture and validated catalog data only; no Settings application or privileged platform operation has been implemented.
 - No AOSP source checkout or system image has been built.
+- ADR-0005 is a source-selection decision only; the `android-latest-release` manifest has not been synced and no resolved manifest revision has been recorded.
+- The updated Cuttlefish build script has not been executed against an AOSP checkout; its target availability and output layout still require confirmation in the pinned source tree.
 - No AOSP emulator image has been booted.
 - No SUPY platform configuration has been built into an Android image yet.
 - No device has been selected for purchase or flashed.
