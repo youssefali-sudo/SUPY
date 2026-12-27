@@ -22,6 +22,7 @@ on:
       - "tests/test_supy_installed_inventory.py"
       - "tests/test_supy_app_manager_ui.py"
       - "tests/test_supy_app_manager_service.py"
+      - "tests/test_supy_app_reconciliation.py"
       - "tests/test_supy_click_adapter.py"
       - "tests/test_supy_permission_policy.py"
       - "tests/test_supy_phone_contract.py"
@@ -92,6 +93,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_supy_app_manager_ui.py' -v
       - name: Test SUPY App Manager aggregation service
         run: python -m unittest discover -s tests -p 'test_supy_app_manager_service.py' -v
+      - name: Test SUPY app inventory reconciliation
+        run: python -m unittest discover -s tests -p 'test_supy_app_reconciliation.py' -v
       - name: Inspect SUPY App Manager inventory
         run: python TOOLS/supyctl.py app-manager
       - name: Test SUPY app permission policy
