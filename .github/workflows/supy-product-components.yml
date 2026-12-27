@@ -8,9 +8,11 @@ on:
       - "CLOUD/**"
       - "SECURITY/**"
       - "APPS/**"
+      - "OS/**"
       - "tests/test_brain_action_policy.py"
       - "tests/test_cloud_offline_queue.py"
       - "tests/test_security_audit_chain.py"
+      - "tests/test_supy_app_registry.py"
       - ".github/workflows/supy-product-components.yml"
   pull_request:
     paths:
@@ -42,13 +44,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile Python sources
-        run: python -m compileall -q BRAIN CLOUD SECURITY tests
+        run: python -m compileall -q BRAIN CLOUD SECURITY OS tests
       - name: Test SUPY BRAIN policy gate
         run: python -m unittest discover -s tests -p 'test_brain_action_policy.py' -v
       - name: Test SUPY CLOUD offline queue
         run: python -m unittest discover -s tests -p 'test_cloud_offline_queue.py' -v
       - name: Test SUPY SECURITY audit chain
         run: python -m unittest discover -s tests -p 'test_security_audit_chain.py' -v
+      - name: Test SUPY application registry
+        run: python -m unittest discover -s tests -p 'test_supy_app_registry.py' -v
       - name: Check SUPY Notes source contract
         run: |
           test -s APPS/supy-notes/Main.qml
