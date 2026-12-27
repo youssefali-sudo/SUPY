@@ -3,6 +3,8 @@
 #include <QCoreApplication>
 #include <QDBusConnectionInterface>
 #include <QDBusError>
+#include <QDBusReply>
+#include <QJsonObject>
 #include <QJsonDocument>
 
 namespace supy {
@@ -20,6 +22,41 @@ CapabilityDbusAdaptor::CapabilityDbusAdaptor(CapabilityRegistry* registry,
 QString CapabilityDbusAdaptor::GetVersion() const
 {
     return QStringLiteral("1");
+}
+
+QString CapabilityDbusAdaptor::GetPeerIdentityJson() const
+{
+    QJsonObject identity;
+    identity.insert(QStringLiteral("schema_version"), 1);
+    identity.insert(QStringLiteral("authenticated_peer"), false);
+
+    if (!calledFromDBus()) {
+        identity.insert(QStringLiteral("reason"), QStringLiteral("not_called_over_dbus"));
+        return QString::fromUtf8(QJsonDocument(identity).toJson(QJsonDocument::Compact));
+    }
+
+    const QString sender = message().service();
+    if (!sender.startsWith(QStringLiteral(":"))) {
+        identity.insert(QStringLiteral("reason"), QStringLiteral("invalid_dbus_sender"));
+        return QString::fromUtf8(QJsonDocument(identity).toJson(QJsonDocument::Compact));
+    }
+
+    if (!connection().interface()) {
+        identity.insert(QStringLiteral("reason"), QStringLiteral("bus_identity_unavailable"));
+        return QString::fromUtf8(QJsonDocument(identity).toJson(QJsonDocument::Compact));
+    }
+
+    const QDBusReply<uint> uidReply = connection().interface()->serviceUid(sender);
+    if (!uidReply.isValid()) {
+        identity.insert(QStringLiteral("reason"), QStringLiteral("peer_uid_lookup_failed"));
+        return QString::fromUtf8(QJsonDocument(identity).toJson(QJsonDocument::Compact));
+    }
+
+    identity.insert(QStringLiteral("authenticated_peer"), true);
+    identity.insert(QStringLiteral("sender_unique_name"), sender);
+    identity.insert(QStringLiteral("unix_uid"), static_cast<int>(uidReply.value()));
+    identity.insert(QStringLiteral("identity_source"), QStringLiteral("system_dbus_credentials"));
+    return QString::fromUtf8(QJsonDocument(identity).toJson(QJsonDocument::Compact));
 }
 
 QString CapabilityDbusAdaptor::GetSnapshotJson() const
