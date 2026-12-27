@@ -3,7 +3,7 @@
 # This does NOT build SUPY product customizations or physical-device firmware.
 set -Eeuo pipefail
 
-TARGET="${SUPY_AOSP_TARGET:-aosp_cf_x86_64_only_phone-aosp_current-userdebug}"
+TARGET="${SUPY_AOSP_TARGET:-aosp_cf_x86_64_only_phone-userdebug}"
 if [[ -z "${AOSP_ROOT:-}" ]]; then
   echo "ERROR: Set AOSP_ROOT to an existing, fully synced AOSP checkout." >&2
   exit 2
@@ -15,7 +15,7 @@ if [[ ! -f "$AOSP_ROOT/build/envsetup.sh" ]]; then
   exit 2
 fi
 
-if [[ "$TARGET" != "aosp_cf_x86_64_only_phone-aosp_current-userdebug" ]]; then
+if [[ "$TARGET" != "aosp_cf_x86_64_only_phone-userdebug" ]]; then
   echo "ERROR: This baseline script only permits the reviewed generic Cuttlefish target." >&2
   echo "Requested: $TARGET" >&2
   exit 2
