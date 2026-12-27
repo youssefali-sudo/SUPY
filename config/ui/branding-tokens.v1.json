@@ -1,0 +1,21 @@
+{
+  "brand": "SUPY OS",
+  "version": 1,
+  "palette": {
+    "navy": "#071A36",
+    "navyDeep": "#041126",
+    "blue": "#1676D2",
+    "blueBright": "#299FEA",
+    "blueSoft": "#8EDFFF",
+    "silver": "#DCEBFA",
+    "white": "#F7FCFF"
+  },
+  "semantic": {
+    "brandPrimary": "#1676D2",
+    "brandAccent": "#8EDFFF",
+    "brandSurfaceDark": "#071A36",
+    "brandSurfaceLight": "#F7FCFF",
+    "brandTextOnDark": "#F7FCFF",
+    "brandTextOnLight": "#071A36"
+  }
+}
