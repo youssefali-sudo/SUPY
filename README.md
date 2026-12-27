@@ -13,7 +13,7 @@
 
 [![SUPY platform config](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-platform-config.yml/badge.svg?branch=main)](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-platform-config.yml)
 [![Security static checks](https://github.com/youssefali-sudo/SUPY/actions/workflows/security-static-checks.yml/badge.svg?branch=main)](https://github.com/youssefali-sudo/SUPY/actions/workflows/security-static-checks.yml)
-[![SUPY capability service](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-capability-service.yml/badge.svg?branch=main)](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-capability-service.yml)
+[![SUPY product components](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-product-components.yml/badge.svg?branch=main)](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-product-components.yml)\n[![SUPY capability service](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-capability-service.yml/badge.svg?branch=main)](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-capability-service.yml)
 [![OEM config validation](https://github.com/youssefali-sudo/SUPY/actions/workflows/oem-config-validation.yml/badge.svg?branch=main)](https://github.com/youssefali-sudo/SUPY/actions/workflows/oem-config-validation.yml)
 
 </div>
@@ -110,6 +110,28 @@ See [ADR-0006](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md) and the 
 - [ ] Running-system screenshots from a verified image.
 
 </details>
+
+## First executable SUPY components
+
+The repository now contains small, testable implementations across several
+product areas:
+
+- [SUPY Notes](APPS/supy-notes/README.md): local Qt Quick notes app source with
+  create, edit, list and delete operations.
+- [SUPY BRAIN policy gate](BRAIN/policy/action_policy.py): fail-closed
+  allowlist; unknown and privileged model-proposed actions are denied.
+- [SUPY CLOUD offline outbox](CLOUD/sync/offline_queue.py): SQLite queue with
+  bounded payloads, idempotent event IDs and acknowledgements; no network
+  transport is implemented yet.
+- [SUPY SECURITY audit chain](SECURITY/audit/hash_chain.py): SHA-256-linked
+  local audit records with tamper detection; not a digital signature.
+- [SUPY capability service](core/README.md): read-only Qt/D-Bus service source.
+
+[SUPY product component CI](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-product-components.yml)
+
+These are initial components, not a complete app store, hosted cloud, AI model,
+full security platform, installed Ubuntu Touch package or bootable operating
+system. Their limits and release gates are recorded in each subsystem.
 
 ## SUPY Core runtime milestone
 
