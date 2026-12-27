@@ -14,7 +14,7 @@
         {
           "id": "wifi",
           "title": "Wi‑Fi",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "wifi",
@@ -23,7 +23,7 @@
         {
           "id": "bluetooth",
           "title": "Bluetooth",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "bluetooth",
@@ -32,7 +32,7 @@
         {
           "id": "mobile_network",
           "title": "شبكة الهاتف",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "telephony",
@@ -41,7 +41,7 @@
         {
           "id": "hotspot",
           "title": "نقطة الاتصال",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "tethering",
@@ -59,7 +59,7 @@
         {
           "id": "brightness",
           "title": "السطوع",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "display_brightness",
@@ -77,7 +77,7 @@
         {
           "id": "font_scale",
           "title": "حجم النص",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "font_scale",
@@ -86,7 +86,7 @@
         {
           "id": "screen_timeout",
           "title": "مهلة إيقاف الشاشة",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "screen_timeout",
@@ -104,7 +104,7 @@
         {
           "id": "volume",
           "title": "مستوى الصوت",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "audio_volume",
@@ -113,7 +113,7 @@
         {
           "id": "ringer",
           "title": "وضع الرنين",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "ringer_mode",
@@ -122,7 +122,7 @@
         {
           "id": "vibration",
           "title": "الاهتزاز",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "vibrator",
@@ -140,7 +140,7 @@
         {
           "id": "permissions",
           "title": "أذونات التطبيقات",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "critical",
           "capability": "runtime_permissions",
@@ -149,7 +149,7 @@
         {
           "id": "privacy_dashboard",
           "title": "لوحة الخصوصية",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "critical",
           "capability": "privacy_dashboard",
@@ -158,7 +158,7 @@
         {
           "id": "camera_mic",
           "title": "الكاميرا والميكروفون",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "critical",
           "capability": "sensor_privacy",
@@ -167,7 +167,7 @@
         {
           "id": "location",
           "title": "إعدادات الموقع",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "critical",
           "capability": "location",
@@ -185,7 +185,7 @@
         {
           "id": "screen_lock",
           "title": "قفل الشاشة",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "critical",
           "capability": "keyguard",
@@ -194,7 +194,7 @@
         {
           "id": "biometrics",
           "title": "القياسات الحيوية",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "critical",
           "capability": "biometrics",
@@ -203,7 +203,7 @@
         {
           "id": "device_integrity",
           "title": "سلامة الجهاز",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "read_only_platform_status",
           "sensitivity": "critical",
           "capability": "verified_boot_status",
@@ -212,7 +212,7 @@
         {
           "id": "encryption",
           "title": "تشفير الجهاز",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "read_only_platform_status",
           "sensitivity": "critical",
           "capability": "file_based_encryption",
@@ -230,7 +230,7 @@
         {
           "id": "installed_apps",
           "title": "التطبيقات المثبتة",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "package_manager",
@@ -239,7 +239,7 @@
         {
           "id": "default_apps",
           "title": "التطبيقات الافتراضية",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "role_manager",
@@ -248,7 +248,7 @@
         {
           "id": "notifications",
           "title": "إشعارات التطبيقات",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "protected",
           "capability": "notification_manager",
@@ -275,7 +275,7 @@
         {
           "id": "about_device",
           "title": "حول الجهاز",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "read_only_platform_status",
           "sensitivity": "normal",
           "capability": "build_information",
@@ -284,7 +284,7 @@
         {
           "id": "reset_options",
           "title": "خيارات إعادة الضبط",
-          "owner": "android_platform",
+          "owner": "ubuntu_touch_platform",
           "operation": "delegate_platform_settings",
           "sensitivity": "critical",
           "capability": "device_reset",
