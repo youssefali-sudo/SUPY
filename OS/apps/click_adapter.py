@@ -34,7 +34,10 @@ def _inside_file(root: Path, relative: Any, field: str) -> Path:
         current = current / part
         if current.is_symlink():
             raise ClickPackageError(f"{field} must not traverse symlinks")
-    resolved = current.resolve(strict=True)
+    try:
+        resolved = current.resolve(strict=True)
+    except OSError as exc:
+        raise ClickPackageError(f"{field} target does not exist or cannot be resolved") from exc
     try:
         resolved.relative_to(root)
     except ValueError as exc:
