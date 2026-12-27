@@ -129,6 +129,7 @@ Start here:
 - [Arabic project overview](docs/AR/PROJECT_OVERVIEW.md)
 - [Arabic engineering roadmap](docs/AR/ROADMAP.md)
 - [Arabic device qualification framework](docs/AR/DEVICE_QUALIFICATION.md)
+- [December 2026 device candidate research](docs/AR/DEVICE_CANDIDATES_RESEARCH_2026-12.md)
 - [Current project status](docs/STATUS.md)
 - [Adoption proposal](ADOPTION_PROPOSAL.md)
 - [Contribution guide](CONTRIBUTING.md)
