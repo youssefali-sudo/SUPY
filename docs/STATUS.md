@@ -238,3 +238,13 @@ Do not mark a capability as implemented, compatible, secure, certified, or produ
 - Python source and policy tests are included in product-component CI.
 - C++ telephony code is compiled and tested in GitHub-hosted Linux CI, not on a physical modem.
 - No SUPY image, installer, OTA updater, hardware port, or device qualification is claimed.
+
+
+## SUPY App Manager — read-only inventory milestone (2026-12-28)
+
+- Added `OS/apps/catalog.py` to discover application source directories in a deterministic order, validate each manifest and entrypoint through the shared registry, and report invalid entries.
+- Duplicate application IDs block every conflicting inventory entry. Symlinked application directories are rejected.
+- Added `supyctl app-manager` for a local read-only inventory, including declared permissions and explicit capability boundaries.
+- Added tests for valid inventory, invalid manifests, duplicate IDs, deterministic ordering, empty directories, and symlink rejection.
+- The inventory does not install, launch, update, uninstall, persist permission grants, or enforce runtime permissions. `source_available` is not the same as installed or launchable.
+- Product CI for this increment is running; its result must be checked before treating the new tests as passing.
