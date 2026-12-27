@@ -1,4 +1,3 @@
-import json
 import unittest
 from pathlib import Path
 
@@ -12,7 +11,7 @@ class SupyPhoneContractTests(unittest.TestCase):
         self.assertEqual(manifest["id"], "org.supy.phone")
         self.assertEqual(manifest["permissions"], ["telephony.call", "telephony.sms"])
 
-    def test_phone_ui_uses_platform_handlers_and_requires_user_handoff(self):
+    def test_phone_ui_uses_platform_handlers_and_user_confirmation(self):
         root = Path(__file__).resolve().parents[1] / "APPS/supy-phone"
         source = (root / "Main.qml").read_text(encoding="utf-8")
         self.assertIn('Qt.openUrlExternally("tel:" + number)', source)
@@ -24,7 +23,7 @@ class SupyPhoneContractTests(unittest.TestCase):
     def test_phone_ui_validates_number_before_handoff(self):
         root = Path(__file__).resolve().parents[1] / "APPS/supy-phone"
         source = (root / "Main.qml").read_text(encoding="utf-8")
-        self.assertIn('/^\\+?[0-9]+$/', source)
+        self.assertIn(r'/^\+?[0-9]+$/', source)
         self.assertIn("function normalizedNumber()", source)
 
 
