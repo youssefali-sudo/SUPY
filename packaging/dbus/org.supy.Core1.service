@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.supy.Core1
+Exec=/usr/bin/supy-capability-service
+User=supy-core
+SystemdService=supy-capability-service.service
