@@ -70,8 +70,6 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_supy_app_registry.py' -v
       - name: Test SUPY Phone app contract
         run: python -m unittest discover -s tests -p 'test_supy_phone_contract.py' -v
-      - name: Test SUPY Phone app contract
-        run: python -m unittest discover -s tests -p 'test_supy_phone_contract.py' -v
       - name: Test SUPY developer CLI
         run: python -m unittest discover -s tests -p 'test_supyctl.py' -v
       - name: Validate all application manifests
