@@ -18,6 +18,12 @@
 - [AOSP baseline selection gates](BUILD/AOSP_BASELINE_SELECTION.md)
 - [Reproducible AOSP build plan](BUILD/REPRODUCIBLE_BUILD_PLAN.md)
 
+## System UI
+- [System UI foundation index](UI/README.md)
+- [System UI foundation specification](UI/SUPY_SYSTEM_UI_FOUNDATION_V1.md)
+- [Core surface requirements](UI/CORE_SURFACE_REQUIREMENTS_V1.md)
+- [Machine-readable design tokens](../config/ui/design-tokens.v1.json)
+
 ## Hardware
 - [Phone and tablet reference device strategy](HARDWARE/REFERENCE_DEVICE_STRATEGY.md)
 - [Per-device support manifest template](HARDWARE/DEVICE_SUPPORT_MANIFEST_TEMPLATE.md)
