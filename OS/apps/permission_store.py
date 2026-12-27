@@ -68,6 +68,17 @@ class PermissionStore:
                     recorded_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
                 )
             """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS protocol_requests (
+                    request_id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    app_id TEXT NOT NULL,
+                    permission TEXT NOT NULL,
+                    allowed INTEGER NOT NULL CHECK (allowed IN (0, 1)),
+                    reason TEXT NOT NULL,
+                    recorded_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+                )
+            """)
 
     @staticmethod
     def _validate_request(manifest: Mapping[str, Any], permission: str, user_id: str) -> str:
@@ -107,7 +118,7 @@ class PermissionStore:
     def revoke(self, manifest: Mapping[str, Any], permission: str,
                user_id: str) -> dict[str, str]:
         app_id = self._validate_request(manifest, permission, user_id)
-        with self._connect() as db:
+        with self._connection() as db:
             db.execute("""
                 INSERT INTO permission_decisions(user_id, app_id, permission, decision)
                 VALUES (?, ?, ?, 'revoked')
@@ -155,3 +166,28 @@ class PermissionStore:
                 WHERE user_id=? AND app_id=? ORDER BY sequence
             """, (user_id, app_id)).fetchall()
         return [dict(row) for row in rows]
+
+    def record_protocol_request(self, request_id: str, user_id: str, app_id: str,
+                                permission: str, allowed: bool, reason: str) -> bool:
+        """Persist a protocol request ID once; return False on replay or storage error."""
+        if not isinstance(request_id, str) or len(request_id) != 36:
+            return False
+        if not isinstance(user_id, str) or not _USER_ID.fullmatch(user_id):
+            return False
+        if not isinstance(app_id, str) or not app_id.strip():
+            return False
+        if not isinstance(permission, str) or not permission.strip():
+            return False
+        if not isinstance(allowed, bool) or not isinstance(reason, str):
+            return False
+        try:
+            with self._connection() as db:
+                db.execute("""INSERT INTO protocol_requests
+                    (request_id, user_id, app_id, permission, allowed, reason)
+                    VALUES (?, ?, ?, ?, ?, ?)""",
+                    (request_id, user_id, app_id, permission, int(allowed), reason))
+            return True
+        except sqlite3.IntegrityError:
+            return False
+        except sqlite3.Error:
+            return False
