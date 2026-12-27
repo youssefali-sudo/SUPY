@@ -4,10 +4,10 @@
 
 ### Beyond Hardware. Powered by Software.
 
-**AOSP-derived operating system platform for phones and tablets.**
+**Ubuntu Touch + Lomiri-based operating system platform for phones and tablets.**
 
 ![Project stage](https://img.shields.io/badge/stage-Engineering%20Foundation-2563eb?style=for-the-badge)
-![Android baseline](https://img.shields.io/badge/AOSP-Android%2017%20QPR2%20candidate-3978a8?style=for-the-badge)
+![Platform](https://img.shields.io/badge/platform-Ubuntu%20Touch%20%2B%20Lomiri-E95420?style=for-the-badge)
 ![Device support](https://img.shields.io/badge/device%20support-Not%20qualified-64748b?style=for-the-badge)
 ![System image](https://img.shields.io/badge/system%20image-Not%20built-b45309?style=for-the-badge)
 
@@ -23,9 +23,9 @@
 
 SUPY OS is a complete Android operating-system product built on the **Android Open Source Project (AOSP)**. SUPY is integrated into Android's platform layers: framework, SystemUI, Settings, Launcher3, product configuration, and—once a specific device is qualified—its device adaptation layer.
 
-**SUPY OS is not a standalone launcher, website, or APK.** The intended deliverable is a bootable system image for a declared compatible target. Android apps may run on the operating system, but SUPY OS itself is the operating system.
+**SUPY OS is not a standalone launcher, website, or APK.** The intended deliverable is a bootable system image for a declared compatible target. Ubuntu Touch ports on many Android-origin devices still rely on Halium and device-specific Android vendor components; selecting Ubuntu Touch does not remove all Android-derived hardware dependencies.
 
-> **Honest project status:** Engineering foundation and specifications are in progress. No complete AOSP source checkout, SUPY system image, emulator boot, physical-device flash, or device qualification is currently claimed.
+> **Honest project status:** The platform direction has changed by ADR-0006. The migration plan is committed, but no Ubuntu Touch source checkout, SUPY system image, boot, device modification, or device qualification is currently claimed.
 
 <div align="center">
   <img src="assets/branding/supy-symbol.svg" alt="SUPY shield and S symbol" width="132"/>
@@ -41,9 +41,9 @@ The diagram describes the intended platform boundaries. It is an architecture il
 | Layer | Responsibility |
 |---|---|
 | SUPY experience | Native home experience, Settings integration, system visual identity |
-| Android platform | Framework services, package management, window/task management, keyguard and permissions |
-| AOSP foundation | Upstream Android source, pinned manifest and build system |
-| Device adaptation | Kernel, device tree, HAL, vendor interface and firmware for each qualified model |
+| Ubuntu Touch / Lomiri | Root filesystem, shell, compositor, system services and permission framework |
+| Upstream foundation | Pinned Ubuntu Touch / UBports source components and build system |
+| Device adaptation | Halium + matched vendor components, or a verified mainline Linux kernel/port |
 | Cross-cutting controls | Verified Boot, SELinux, update signing, security review and test evidence |
 
 ## Design direction
@@ -58,33 +58,33 @@ The diagram describes the intended platform boundaries. It is an architecture il
 
 | Item | Current decision / state |
 |---|---|
-| OS foundation | AOSP |
-| Initial release candidate | Android 17 QPR2 |
-| Manifest | `android-latest-release` |
-| Generic virtual target candidate | `aosp_cf_x86_64_only_phone-userdebug` |
+| OS foundation | Ubuntu Touch + Lomiri |
+| Upstream maintainer | UBports community |
+| Device path | To be selected per exact device: Halium or mainline Linux |
 | Physical reference device | Not approved |
-| AOSP source sync | Not completed |
+| Ubuntu Touch source sync | Not completed |
 | SUPY system image | Not built |
-| Emulator boot | Not verified |
+| Device boot | Not verified |
 | Physical device support | Not qualified |
 
-The `android-latest-release` manifest currently points to Android 17 QPR2. The exact resolved manifest revision must be captured at source-sync time because the alias can move. See [ADR-0005](docs/DECISIONS/ADR-0005-aosp-17-qpr2-baseline-candidate.md).
+See [ADR-0006](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md) and the [Ubuntu Touch migration plan](docs/UBUNTU_TOUCH/MIGRATION_PLAN_V1.md). ADR-0004 and ADR-0005 remain preserved as historical AOSP decisions.
 
 ## Engineering progress
 
 <details>
 <summary><strong>Architecture and product decisions</strong></summary>
 
-- [x] AOSP selected as the operating-system foundation.
+- [x] Ubuntu Touch + Lomiri selected as the active operating-system foundation.
+- [x] AOSP decision history preserved; see ADR-0004 and ADR-0005.
 - [x] SUPY Original and controlled White Label direction documented.
 - [x] Phone and tablet product scope documented.
 - [x] SUPY product identity properties prepared.
 - [x] SystemUI and Launcher3 platform integration contract documented.
-- [ ] AOSP source checkout and resolved manifest capture.
-- [ ] Clean upstream AOSP baseline build and Cuttlefish boot.
-- [ ] SUPY product configuration compiled into an image.
-- [ ] Native SystemUI / Launcher3 source integration and regression testing.
-- [ ] Physical reference-device qualification.
+- [ ] Select and qualify an exact Ubuntu Touch-supported reference device.
+- [ ] Pin and reproduce an upstream Ubuntu Touch baseline build.
+- [ ] Boot and validate the upstream baseline on the exact target.
+- [ ] Add the SUPY product layer and branding.
+- [ ] Complete device, security and update qualification.
 
 </details>
 
@@ -117,7 +117,8 @@ The `android-latest-release` manifest currently points to Android 17 QPR2. The e
 
 | Area | Contents |
 |---|---|
-| `docs/AOSP/` | AOSP platform integration and SystemUI / Launcher3 contracts |
+| `docs/UBUNTU_TOUCH/` | Active Ubuntu Touch architecture and migration planning |
+| `docs/AOSP/` | Preserved historical AOSP platform research and contracts |
 | `docs/BUILD/` | Build host requirements, Cuttlefish baseline and reproducible build plan |
 | `docs/DECISIONS/` | Architecture decision records |
 | `docs/SECURITY/` | Threat model, security baseline and release gates |
@@ -130,8 +131,9 @@ The `android-latest-release` manifest currently points to Android 17 QPR2. The e
 
 Start here:
 - [Current project status](docs/STATUS.md)
-- [AOSP engineering index](docs/AOSP/README.md)
-- [AOSP baseline decision](docs/DECISIONS/ADR-0005-aosp-17-qpr2-baseline-candidate.md)
+- [Ubuntu Touch migration plan](docs/UBUNTU_TOUCH/MIGRATION_PLAN_V1.md)
+- [Ubuntu Touch platform decision](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md)
+- [Historical AOSP engineering index](docs/AOSP/README.md)
 - [SystemUI + Launcher3 integration contract](docs/AOSP/SUPY_SYSTEMUI_LAUNCHER3_PLATFORM_INTEGRATION_V1.md)
 - [Reproducible build plan](docs/BUILD/REPRODUCIBLE_BUILD_PLAN.md)
 - [Security program](docs/SECURITY/README.md)
@@ -139,7 +141,7 @@ Start here:
 
 ## Project principles
 
-1. **Platform-native integration:** system surfaces belong in Android's trusted platform layers.
+1. **Platform-native integration:** system surfaces belong in the upstream platform's trusted shell and service layers.
 2. **Real app identity:** each installed app keeps its own label and icon resources.
 3. **Security by design:** no UI shortcut may bypass Android permission, keyguard, SELinux or Verified Boot boundaries.
 4. **Offline-capable core:** essential OS functions must not depend on SUPY CLOUD availability.
@@ -152,7 +154,7 @@ Start here:
 - Pin the resolved manifest revision for every build record.
 - Do not commit private signing keys, credentials, customer data or restricted vendor binaries.
 - Do not invent device trees, kernel configurations, vendor blobs or lunch targets.
-- Do not flash a generic Cuttlefish image to a physical phone or tablet.
+- Do not flash a generic image to a physical phone or tablet; no device modification is authorized during planning.
 - Mark a feature complete only after build, boot and acceptance evidence exists.
 - Security-sensitive platform changes require explicit review.
 
