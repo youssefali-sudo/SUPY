@@ -2,6 +2,7 @@
 
 #include "capability_registry.h"
 
+#include <QCoreApplication>
 #include <QDBusAbstractAdaptor>
 #include <QDBusConnection>
 #include <QObject>
