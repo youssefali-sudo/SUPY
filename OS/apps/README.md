@@ -97,3 +97,11 @@ passed validation. It does not mean the app is installed or launchable.
 - The broker returns a decision only. It does not itself perform calls, open devices, access files, send SMS, or invoke privileged commands.
 - A trusted platform adapter must authenticate the IPC peer and user, derive app identity from the OS (never from untrusted request text), and enforce the decision at the resource service boundary.
 - Tests: `python -m unittest discover -s tests -p 'test_supy_permission_protocol.py' -v`.
+
+## SUPY Trust Registry v1
+
+- trust_registry.py binds an app ID and publisher/key identifiers to the SHA-256 digest of the complete canonical manifest.
+- Signature verification is delegated to an injected trusted verifier. The verifier receives publisher ID, key ID, deterministic signature payload, and signature text.
+- Missing registry entries, digest mismatches, malformed metadata, verifier errors, and non-true verification results all fail closed as untrusted.
+- The module intentionally does not implement cryptography, manage publisher keys, establish a root of trust, or authenticate the verifier. A production platform adapter must connect it to a protected publisher-key store and a reviewed signature implementation.
+- Tests: python -m unittest discover -s tests -p 'test_supy_trust_registry.py' -v.
