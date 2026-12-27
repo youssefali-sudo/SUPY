@@ -29,6 +29,22 @@ def build_app_catalog(apps_root: str | Path) -> dict[str, Any]:
     ids: dict[str, list[int]] = {}
     for app_dir in sorted((p for p in root.iterdir() if p.is_dir() or p.is_symlink()), key=lambda p: p.name):
         manifest_path = app_dir / "manifest.json"
+        if app_dir.is_symlink():
+            entries.append({
+                "source_directory": app_dir.name,
+                "app_id": None,
+                "name": {"en": app_dir.name, "ar": app_dir.name},
+                "version": None,
+                "description": None,
+                "declared_permissions": [],
+                "manifest_valid": False,
+                "status": "blocked",
+                "reason": "application_directory_symlink",
+                "launchable": False,
+                "installable": False,
+                "permission_grants": "not_available",
+            })
+            continue
         if not manifest_path.exists() and not manifest_path.is_symlink():
             continue
         entry: dict[str, Any] = {
