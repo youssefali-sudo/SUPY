@@ -47,7 +47,7 @@ def validate_release_manifest(
     unknown = set(data) - _REQUIRED
     if unknown:
         raise ReleaseManifestError("unknown fields: " + ", ".join(sorted(unknown)))
-    if data["schema_version"] != 1:
+    if isinstance(data["schema_version"], bool) or data["schema_version"] != 1:
         raise ReleaseManifestError("schema_version must be 1")
     release_id = data["release_id"]
     if not isinstance(release_id, str) or not release_id.strip() or len(release_id) > 96:
@@ -61,7 +61,7 @@ def validate_release_manifest(
     if installed < minimum:
         raise ReleaseManifestError("installed version does not meet minimum_os_version")
 
-    if data["channel"] not in _CHANNELS:
+    if not isinstance(data["channel"], str) or data["channel"] not in _CHANNELS:
         raise ReleaseManifestError("unsupported release channel")
     try:
         patch_date = date.fromisoformat(data["security_patch_date"])
