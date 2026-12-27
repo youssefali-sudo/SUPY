@@ -1,11 +1,21 @@
 # SUPY Project Status
 
 - Last updated: 2026-12-27
-- Current phase: Phase 0 — Project foundation and hardware feasibility
-- Active preparation workstream: SUPY System UI foundation specification
+- Product direction: SUPY OS is a complete AOSP-derived Android operating system for phones and tablets.
+- Current phase: Phase 0 — Project foundation and AOSP/hardware feasibility
+- Active engineering workstream: AOSP platform foundation and reproducible baseline planning
 - Repository visibility: Private
 - Primary branch: main
 - Integration branch: develop
+
+## Accepted product decisions
+- SUPY Original is the primary product identity, with a controlled White Label offering for OEM customers.
+- First-release priorities remain a balance of design, performance, and security.
+- SUPY targets phones and tablets.
+- Android Open Source Project (AOSP) is the operating-system source foundation (ADR-0004).
+- SUPY must be integrated into Android platform layers; it is not a launcher-only app.
+- The existing native launcher is a UI prototype only, not the SUPY OS product.
+- No Android release baseline or physical reference device is approved yet.
 
 ## Completed documentation and planning
 - Created the monorepo documentation and component boundaries.
@@ -20,26 +30,29 @@
 - Added a Python OEM configuration validator, schema-boundary unit tests, pinned development dependency, and GitHub Actions validation workflow.
 - Added AOSP build-foundation documents covering host requirements, baseline selection gates, and reproducible build lifecycle.
 - Added SUPY System UI foundation specification, core surface requirements, and machine-readable v1 design tokens.
+- Accepted ADR-0004 to make AOSP the actual SUPY OS product foundation.
+- Added the AOSP platform engineering index and staged platform integration plan.
 
 ## Verified automation
 - GitHub Actions workflow: SUPY OEM configuration validation.
-- Latest previously inspected run: successful.
+- Latest previously inspected OEM validation run: successful.
 - OEM example JSON Schema validation: passed.
 - OEM schema unit tests: passed.
 - Run record: https://github.com/youssefali-sudo/SUPY/actions/runs/52158898823
-- The new UI token JSON was committed as a configuration artifact; it has not yet been wired into an Android build or CI validator.
+- The UI token JSON has not yet been wired into an Android platform build or CI validator.
+- The launcher workflow run failed during Android SDK setup because the action attempted to install the obsolete SDK package named `tools`. The Gradle assemble step was skipped; no launcher APK was produced by that run.
+- Launcher workflow run: https://github.com/youssefali-sudo/SUPY/actions/runs/52160319948
 
-## Implementation and verification status
+## Actual implementation and verification status
 - OEM configuration contract and validator are committed; this is tooling for configuration data, not an Android OS implementation.
 - AOSP build planning is documented, but no build host has been provisioned or validated.
-- No AOSP source checkout or device image has been built.
+- No AOSP source checkout or system image has been built.
+- No AOSP emulator image has been booted.
+- No SUPY platform configuration has been built into an Android image yet.
 - No device has been selected for purchase or flashed.
 - No device has been qualified.
 - No kernel, BSP, vendor driver, or firmware compatibility is confirmed for a SUPY build.
-- Added the first native Kotlin/Jetpack Compose SUPY Launcher application source, including HOME intent registration, launcher-app discovery, local filtering, and app launch actions.
-- Added a GitHub Actions workflow intended to compile the launcher debug APK and publish it as a workflow artifact. Build success remains unverified until the workflow completes.
-- The launcher is an ordinary selectable Home application; it does not implement privileged SystemUI, keyguard, quick settings, notification shade, or protected settings surfaces.
-- No APK build result or physical-device test is confirmed yet.
+- The Kotlin/Jetpack Compose launcher source remains a standalone UI prototype only. It is not the product deliverable and is not a custom ROM.
 - No cloud service is deployed.
 - No AI model is integrated.
 - No security certification or independent audit has been performed.
@@ -56,13 +69,13 @@
 1. Complete no-purchase verification of exact platform/kernel combinations and required vendor binaries.
 2. Confirm practical availability and total cost of candidate hardware in the target market.
 3. Identify a suitable Linux AOSP build host and budget.
-4. Decide whether to proceed with emulation first or qualify one physical reference device.
+4. Select a supported virtual AOSP target for the first reproducible baseline build.
 5. Review and approve the current architecture, OEM configuration boundaries, and open decision register.
 
 ## Remaining roadmap
-- Phase 1 — Feasibility and reference platform: not started; blocked on phase 0 hardware/build-host decisions.
-- Phase 2 — SUPY OS foundation: not started; System UI requirements and design-token preparation have begun, but platform implementation is gated by Phase 1.
-- Phase 3 — SUPY CLOUD foundation: not started.
+- Phase 1 — AOSP baseline and reference platform feasibility: not started; blocked on baseline, build-host, and hardware decisions.
+- Phase 2 — SUPY OS platform foundation: specifications started; implementation is gated by a successful unmodified AOSP baseline build.
+- Phase 3 — SUPY CLOUD: not started.
 - Phase 4 — SUPY BRAIN and first-party apps: not started.
 - Phase 5 — OEM readiness: specification and initial config-validation tooling started; integration, signing, OTA, and qualification not started.
 - Phase 6 — Commercial pilot: not started; no partner confirmed.
