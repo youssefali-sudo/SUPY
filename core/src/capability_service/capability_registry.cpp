@@ -42,7 +42,7 @@ QString readBoardModel()
 CapabilityRegistry::CapabilityRegistry()
     : boardModel_(readBoardModel()),
       architecture_(QSysInfo::currentCpuArchitecture()),
-      kernelRelease_(QString::fromLocal8Bit(QSysInfo::kernelVersion()))
+      kernelRelease_(QSysInfo::kernelVersion())
 {
     // Until a reviewed board provider supplies evidence, every hardware
     // capability remains UNKNOWN. Never infer hardware support from a model.
