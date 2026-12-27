@@ -33,7 +33,7 @@ QString CapabilityDbusAdaptor::GetCapabilityState(uint capabilityId) const
     return stateName(registry_->stateFor(capabilityId));
 }
 
-bool registerCapabilityService(QCoreApplication& app,
+QString CapabilityDbusAdaptor::GetTelephonySnapshotJson() const\n{\n    return QString::fromUtf8(\n        QJsonDocument(telephonyProbe_.snapshot()).toJson(QJsonDocument::Compact));\n}\n\nbool registerCapabilityService(QCoreApplication& app,
                                CapabilityRegistry& registry,
                                QString* errorMessage)
 {
