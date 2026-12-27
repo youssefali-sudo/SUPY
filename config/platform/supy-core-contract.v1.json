@@ -1,0 +1,49 @@
+{
+  "contract_version": 1,
+  "product": "SUPY OS",
+  "active_upstream": "Ubuntu Touch + Lomiri",
+  "scope": "board-independent product and userland integration layer",
+  "shared_core": [
+    "product_identity",
+    "release_metadata",
+    "capability_registry",
+    "settings_integration",
+    "localization_arabic_rtl_english_ltr",
+    "security_policy_integration",
+    "update_policy_integration",
+    "diagnostics_metadata"
+  ],
+  "upstream_owned": [
+    "linux_kernel",
+    "bootloader",
+    "device_tree",
+    "hardware_drivers",
+    "apparmor_enforcement",
+    "systemd",
+    "dbus",
+    "network_manager",
+    "display_compositor",
+    "package_and_system_update_engine"
+  ],
+  "board_provider": {
+    "abi_header": "core/include/supy/platform/provider_v1.h",
+    "abi_version": 1,
+    "allowed_responsibilities": [
+      "report_board_identity",
+      "report_capability_state"
+    ],
+    "forbidden_responsibilities": [
+      "arbitrary_shell_execution",
+      "unrestricted_privileged_operations",
+      "bootloader_modification",
+      "raw_partition_writes",
+      "bypassing_upstream_permission_controls"
+    ]
+  },
+  "hardware_paths": [
+    "mainline_linux",
+    "halium",
+    "unresolved"
+  ],
+  "completion_rule": "A board is supported only after its board profile, source provenance, reproducible build, boot evidence, hardware tests, recovery path, and security review are recorded."
+}
