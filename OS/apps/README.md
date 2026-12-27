@@ -105,3 +105,14 @@ passed validation. It does not mean the app is installed or launchable.
 - Missing registry entries, digest mismatches, malformed metadata, verifier errors, and non-true verification results all fail closed as untrusted.
 - The module intentionally does not implement cryptography, manage publisher keys, establish a root of trust, or authenticate the verifier. A production platform adapter must connect it to a protected publisher-key store and a reviewed signature implementation.
 - Tests: python -m unittest discover -s tests -p 'test_supy_trust_registry.py' -v.
+
+
+## SUPY Resource Security Boundary v1
+
+- `resource_guard.py` accepts only a peer identity marked as authenticated from system D-Bus credentials and validates the unique sender name and numeric Unix UID.
+- A platform-supplied identity resolver must map the sender and UID to an OS-managed app ID and authenticated user ID. Caller-provided request identity must match both the resolver result and the verified app manifest.
+- The guard then applies SUPY-TRUST/1 and SUPY-PERM/1, including persistent per-user grants and request replay checks.
+- Missing credentials, resolver errors, unresolved identities, and identity mismatches fail closed.
+- The module returns an authorization decision only. It does not execute resource operations or prove that a production resolver is correctly backed by AppArmor, package ownership, process credentials, or a login manager.
+- Tests: `python -m unittest discover -s tests -p 'test_supy_resource_guard.py' -v`.
+
