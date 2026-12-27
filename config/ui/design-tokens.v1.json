@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "status": "proposed",
+  "units": {
+    "spacing": "dp",
+    "radius": "dp",
+    "type": "sp"
+  },
+  "layout": {
+    "compactMaxWidthDp": 599,
+    "mediumMinWidthDp": 600,
+    "mediumMaxWidthDp": 839,
+    "expandedMinWidthDp": 840
+  },
+  "spacing": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "10": 40,
+    "12": 48
+  },
+  "radius": {
+    "small": 8,
+    "medium": 12,
+    "large": 16,
+    "extraLarge": 24
+  },
+  "typography": {
+    "display": {
+      "sizeSp": 32,
+      "weight": 700
+    },
+    "headline": {
+      "sizeSp": 24,
+      "weight": 700
+    },
+    "title": {
+      "sizeSp": 20,
+      "weight": 600
+    },
+    "body": {
+      "sizeSp": 16,
+      "weight": 400
+    },
+    "bodySmall": {
+      "sizeSp": 14,
+      "weight": 400
+    },
+    "label": {
+      "sizeSp": 12,
+      "weight": 600
+    }
+  },
+  "color": {
+    "light": {
+      "background": "#F7F8FA",
+      "surface": "#FFFFFF",
+      "surfaceVariant": "#EEF1F5",
+      "textPrimary": "#151A23",
+      "textSecondary": "#586273",
+      "outline": "#D7DDE6",
+      "accent": "#2457D6",
+      "accentContrast": "#FFFFFF",
+      "success": "#18794E",
+      "warning": "#9A5B00",
+      "error": "#B42318"
+    },
+    "dark": {
+      "background": "#10141B",
+      "surface": "#171E28",
+      "surfaceVariant": "#222C39",
+      "textPrimary": "#F3F5F8",
+      "textSecondary": "#B2BBC8",
+      "outline": "#354152",
+      "accent": "#8EABFF",
+      "accentContrast": "#101B38",
+      "success": "#62C394",
+      "warning": "#F0B85A",
+      "error": "#FF8A80"
+    }
+  },
+  "constraints": {
+    "minimumTouchTargetDp": 48,
+    "minimumTextContrast": "WCAG 2.2 AA",
+    "supportsRtl": true,
+    "supportsLtr": true,
+    "supportsDynamicFontScale": true,
+    "securitySensitiveSurfacesMustUseTrustedPlatformComponents": true
+  }
+}
