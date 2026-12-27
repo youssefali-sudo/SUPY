@@ -18,7 +18,9 @@ on:
     paths:
       - "device/supy/**"
       - "scripts/aosp/validate_supy_properties.py"
+      - "scripts/aosp/validate_supy_product_fragment.py"
       - "tests/test_supy_system_properties.py"
+      - "tests/test_supy_product_fragment.py"
       - ".github/workflows/supy-platform-config.yml"
   workflow_dispatch:
 
