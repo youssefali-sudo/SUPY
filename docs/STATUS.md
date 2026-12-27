@@ -142,3 +142,10 @@ Do not mark a capability as implemented, compatible, secure, certified, or produ
 - Corrected the root README so it no longer describes AOSP as the active product base.
 - Repository visibility remains private. No license has been selected or added. Public release is blocked on an explicit license decision and review of upstream notices, third-party assets and repository contents.
 - These are documentation and project-governance improvements only. They do not constitute an Ubuntu Touch source sync, system build, boot test, or device qualification.
+
+## Licensing and publication gate
+
+- Preliminary licensing review: [docs/LICENSING_REVIEW.md](LICENSING_REVIEW.md).
+- No project-wide license has been added.
+- The proposed software/documentation/brand separation remains a proposal pending provenance, dependency, and rights review.
+- The repository remains private; no visibility change has been authorized.
