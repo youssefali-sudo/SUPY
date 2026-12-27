@@ -6,12 +6,16 @@
 - [Current project status](STATUS.md)
 - [Open decisions register](OPEN_DECISIONS.md)
 
-## Architecture
+## Architecture and OEM
 - [System overview](ARCHITECTURE/SYSTEM_OVERVIEW.md)
 - [SUPY OEM and White Label platform specification](ARCHITECTURE/SUPY_OEM_PLATFORM_SPEC_V1.md)
+- [OEM configuration schema](../config/oem/oem-config.schema.json)
+- [SUPY Original phone configuration example](../config/oem/examples/supy-original-phone.example.json)
 
 ## Hardware
 - [Phone and tablet reference device strategy](HARDWARE/REFERENCE_DEVICE_STRATEGY.md)
+- [Per-device support manifest template](HARDWARE/DEVICE_SUPPORT_MANIFEST_TEMPLATE.md)
+- [Device qualification process](HARDWARE/DEVICE_QUALIFICATION_PROCESS.md)
 
 ## Security
 - [Initial threat model](SECURITY/THREAT_MODEL.md)
