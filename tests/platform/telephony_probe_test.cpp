@@ -1,6 +1,6 @@
 #include "telephony_probe.h"
 
-#include <cstdlib>
+#include <QJsonArray>\n#include <QJsonDocument>\n#include <cstdlib>
 #include <iostream>
 
 int main()
