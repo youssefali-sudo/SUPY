@@ -211,3 +211,13 @@ SUPY is an open-source project seeking technical collaborators, a build environm
 - Ubuntu Touch, Lomiri, AOSP, Linux and all third-party components retain their own licenses and notices.
 
 OEM or White Label deployments require separate written agreements covering branding, support, updates and compliance. The repository's GitHub visibility is managed separately from its license files.
+
+
+## Latest SUPY engineering increments — 2026-12-28
+
+- [SUPY Phone](APPS/supy-phone/README.md): early call/SMS handoff interface; calls and messages still require trusted platform handlers and user confirmation.
+- [Telephony probe](core/src/telephony_service/telephony_probe.cpp): read-only oFono discovery for modem capabilities, SIM presence, operator name, roaming and signal strength. Multiple modem endpoints are enumerated; physical SIM-slot selection is not implemented.
+- [App permission policy](OS/apps/README.md): fail-closed decision primitive requiring a known, declared permission and explicit grant input. It is not yet wired to OS resource enforcement or a persistent consent UI.
+- [Release metadata validation](OS/update/README.md): board/version/size/digest checks for candidate release artifacts. It does not authenticate publishers or permit installation.
+
+These are source-level milestones with CI tests. They do not establish a bootable image, qualified device, installed package, or hardware-tested cellular stack.
