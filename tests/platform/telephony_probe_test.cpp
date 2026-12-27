@@ -56,6 +56,32 @@ int main()
         return EXIT_FAILURE;
     }
 
+    // A second modem represents another radio/modem endpoint, not a
+    // guaranteed physical SIM slot. Missing optional interfaces stay unknown.
+    QVariantMap secondProperties;
+    secondProperties.insert(QStringLiteral("Manufacturer"), QStringLiteral("Second Modem"));
+    secondProperties.insert(QStringLiteral("Powered"), false);
+    secondProperties.insert(QStringLiteral("Online"), false);
+    secondProperties.insert(QStringLiteral("Interfaces"), QStringList{
+        QStringLiteral("org.ofono.NetworkRegistration")
+    });
+    QVariantMap secondRegistration;
+    secondRegistration.insert(QStringLiteral("Status"), QStringLiteral("searching"));
+    secondRegistration.insert(QStringLiteral("Strength"), 140); // invalid range
+    const auto secondModem = supy::TelephonyModemSnapshot::fromProperties(
+        QStringLiteral("/ril_1"), secondProperties, secondRegistration);
+    const auto multiple = supy::TelephonyProbe::snapshotFromModems(
+        {modem, secondModem}, true);
+    const QJsonArray multipleModems = multiple.value(QStringLiteral("modems")).toArray();
+    if (multipleModems.size() != 2 ||
+        multiple.value(QStringLiteral("modem_count")).toInt() != 2 ||
+        multipleModems.at(1).toObject().value(QStringLiteral("signal_strength_percent")).toInt() != -1 ||
+        !multipleModems.at(1).toObject().value(QStringLiteral("sim_present")).isNull() ||
+        multipleModems.at(1).toObject().value(QStringLiteral("roaming")).toBool()) {
+        std::cerr << "Multi-modem or unknown-state handling failed" << std::endl;
+        return EXIT_FAILURE;
+    }
+
     const auto unavailable = supy::TelephonyProbe::snapshotFromModems(
         {}, false, QStringLiteral("ofono_unavailable"));
     if (unavailable.value(QStringLiteral("backend_available")).toBool() ||
