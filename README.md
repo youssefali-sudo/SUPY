@@ -78,7 +78,7 @@ See [ADR-0006](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md) and the 
 - [x] AOSP decision history preserved as historical work.
 - [x] SUPY Original and controlled White Label direction documented.
 - [x] Phone and tablet product scope documented.
-- [ ] Select and qualify an exact Ubuntu Touch-supported reference device.
+- [x] Define the board-independent SUPY Core boundary and board-provider contract.\n- [ ] Select and qualify an exact Ubuntu Touch-supported reference device.
 - [ ] Pin and reproduce an upstream Ubuntu Touch baseline build.
 - [ ] Boot and validate the upstream baseline on the exact target.
 - [ ] Add the SUPY product layer and branding.
@@ -115,6 +115,9 @@ See [ADR-0006](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md) and the 
 | Area | Contents |
 |---|---|
 | `docs/UBUNTU_TOUCH/` | Active Ubuntu Touch architecture and migration planning |
+| `core/` | SUPY-owned board-independent core interfaces and integration contracts |
+| `scripts/platform/` | Board-profile and platform contract validation |
+| `tests/platform/` | SUPY Core interface compile checks |
 | `docs/AOSP/` | Preserved historical AOSP platform research and contracts |
 | `docs/BUILD/` | Historical build-host requirements and reproducible build research |
 | `docs/DECISIONS/` | Architecture decision records |
@@ -136,6 +139,8 @@ Start here:
 - [Security policy](SECURITY.md)
 - [Ubuntu Touch migration plan](docs/UBUNTU_TOUCH/MIGRATION_PLAN_V1.md)
 - [Ubuntu Touch platform decision](docs/DECISIONS/ADR-0006-ubuntu-touch-lomiri-platform.md)
+- [Board-independent SUPY Core architecture](docs/UBUNTU_TOUCH/SUPY_CORE_ARCHITECTURE_V1.md)
+- [ADR-0007: board-independent SUPY Core](docs/DECISIONS/ADR-0007-board-independent-supy-core.md)
 - [Historical AOSP engineering index](docs/AOSP/README.md)
 - [SUPY brand guide](docs/BRANDING/SUPY_OS_BRAND_GUIDE_V1.md)
 
