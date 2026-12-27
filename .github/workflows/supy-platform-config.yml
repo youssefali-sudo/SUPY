@@ -5,6 +5,9 @@ on:
     branches: [main, develop]
     paths:
       - "device/supy/**"
+      - "config/platform/systemui-integration-contract.v1.json"
+      - "scripts/aosp/validate_systemui_contract.py"
+      - "tests/test_systemui_contract.py"
       - "config/settings/**"
       - "scripts/settings/**"
       - "docs/UI/SUPY_SETTINGS_EXPERIENCE_V1.md"
@@ -71,6 +74,10 @@ jobs:
         run: python scripts/aosp/validate_supy_product_fragment.py
       - name: Run product fragment validator tests
         run: python -m unittest discover -s tests -p 'test_supy_product_fragment.py' -v
+      - name: Validate SUPY SystemUI and Launcher integration contract
+        run: python scripts/aosp/validate_systemui_contract.py
+      - name: Run SystemUI contract tests
+        run: python -m unittest discover -s tests -p 'test_systemui_contract.py' -v
       - name: Validate SUPY Android brand resources
         run: python scripts/aosp/validate_brand_resources.py
       - name: Run brand resource validator tests
