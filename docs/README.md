@@ -12,6 +12,12 @@
 - [OEM configuration schema](../config/oem/oem-config.schema.json)
 - [SUPY Original phone configuration example](../config/oem/examples/supy-original-phone.example.json)
 
+## Build foundation
+- [AOSP build foundation index](BUILD/README.md)
+- [AOSP build host requirements](BUILD/AOSP_BUILD_HOST_REQUIREMENTS.md)
+- [AOSP baseline selection gates](BUILD/AOSP_BASELINE_SELECTION.md)
+- [Reproducible AOSP build plan](BUILD/REPRODUCIBLE_BUILD_PLAN.md)
+
 ## Hardware
 - [Phone and tablet reference device strategy](HARDWARE/REFERENCE_DEVICE_STRATEGY.md)
 - [Per-device support manifest template](HARDWARE/DEVICE_SUPPORT_MANIFEST_TEMPLATE.md)
