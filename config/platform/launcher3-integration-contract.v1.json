@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "status": "engineering-contract",
+  "product": "SUPY OS",
+  "component": "AOSP Launcher3 integrated as the privileged/default HOME experience",
+  "scope": [
+    "phone",
+    "tablet"
+  ],
+  "ownership": {
+    "home_role": "Android platform HOME role; selected through platform configuration",
+    "installed_app_inventory": "PackageManager and LauncherApps; never a bundled static list",
+    "app_launch": "Platform activity resolution and permission enforcement",
+    "widgets": "Android AppWidgetManager and host lifecycle",
+    "shortcuts": "LauncherApps dynamic and pinned shortcut APIs",
+    "profiles": "Android UserManager and managed-profile boundaries",
+    "recents": "Android task and window-management surfaces; not independently simulated by launcher"
+  },
+  "app_identity": {
+    "source": "platform_package_and_activity_metadata",
+    "preserve_adaptive_icon_layers": true,
+    "preserve_original_app_identity": true,
+    "preserve_work_profile_badges": true,
+    "preserve_suspended_and_disabled_state": true,
+    "static_or_fabricated_app_catalog": false,
+    "blanket_supy_icon_replacement": false,
+    "missing_theme_asset_fallback": "original_platform_icon"
+  },
+  "workspace": {
+    "phone": "single_primary_workspace_with_adaptive_grid",
+    "tablet": "large_screen_workspace_with_resizable_grid_and_optional_dock",
+    "grid_must_adapt_to_window_size_classes": true,
+    "support_folders": true,
+    "support_app_shortcuts": true,
+    "support_widgets": true,
+    "support_drag_and_drop": true,
+    "persist_layout_per_user": true,
+    "prevent_cross_profile_data_leakage": true
+  },
+  "navigation": {
+    "rtl_and_ltr": true,
+    "arabic_first": true,
+    "locale_aware_labels": true,
+    "keyboard_navigation": true,
+    "screen_reader_semantics": true,
+    "respect_font_scaling": true,
+    "respect_display_size": true,
+    "respect_edge_to_edge_and_insets": true,
+    "avoid_fixed_pixel_assumptions": true
+  },
+  "search": {
+    "searchable_sources": [
+      "installed_apps",
+      "launcher_shortcuts",
+      "approved_on_device_content_providers"
+    ],
+    "respect_profile_and_user_boundaries": true,
+    "expose_private_work_content_without_authorization": false,
+    "remote_search_default": false
+  },
+  "performance": {
+    "avoid_blocking_main_thread": true,
+    "lazy_load_non_visible_icons": true,
+    "cancel_stale_icon_loads": true,
+    "cache_key_includes_user_and_package_version": true,
+    "handle_package_change_events": true,
+    "recover_after_process_recreation": true
+  },
+  "security": {
+    "launcher_cannot_grant_itself_permissions": true,
+    "launch_through_platform_activity_manager": true,
+    "honor_suspended_apps": true,
+    "honor_user_restrictions": true,
+    "preserve_profile_challenge": true,
+    "no_notification_or_privacy_surface_spoofing": true,
+    "no_cross_user_intent_or_data_shortcuts": true
+  },
+  "acceptance_gates": [
+    "pinned_aosp_manifest_and_source_inventory",
+    "unmodified_aosp_build_and_boot",
+    "Launcher3_source_patch_review",
+    "package_install_update_remove_regression",
+    "adaptive_icon_and_work_badge_regression",
+    "widget_host_lifecycle_regression",
+    "rtl_ltr_phone_tablet_regression",
+    "accessibility_and_font_scale_regression",
+    "multi_user_and_managed_profile_security_review",
+    "cold_start_and_scroll_performance_measurements"
+  ],
+  "evidence_required": [
+    "source_commit_and_patch_set",
+    "build_logs_and_image_hashes",
+    "phone_and_tablet_boot_evidence",
+    "package_icon_widget_and_shortcut_test_results",
+    "rtl_ltr_and_accessibility_test_results",
+    "multi_user_security_test_results",
+    "startup_and_frame_performance_measurements"
+  ],
+  "explicitly_not_implemented": [
+    "no_aosp_source_checkout",
+    "no_launcher3_source_patch",
+    "no_launcher_package_built",
+    "no_system_image",
+    "no_phone_or_tablet_boot_verification",
+    "no_device_qualification"
+  ]
+}
