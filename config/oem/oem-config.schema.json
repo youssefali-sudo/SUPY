@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://supy.example/schemas/oem-config-v1.schema.json",
+  "title": "SUPY OEM Product Configuration",
+  "description": "Declarative, non-executable OEM branding and product configuration. Security-critical settings are intentionally not configurable here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "product",
+    "branding",
+    "regional",
+    "applications",
+    "services"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "productId",
+        "displayName",
+        "formFactors"
+      ],
+      "properties": {
+        "productId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "manufacturerDisplayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "formFactors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "phone",
+              "tablet"
+            ]
+          }
+        },
+        "deviceTargets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]{1,96}$"
+          }
+        }
+      }
+    },
+    "branding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "edition",
+        "logoAsset",
+        "bootAnimationAsset",
+        "theme"
+      ],
+      "properties": {
+        "edition": {
+          "enum": [
+            "supy-original",
+            "white-label"
+          ]
+        },
+        "logoAsset": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "bootAnimationAsset": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "wallpaperAsset": {
+          "$ref": "#/$defs/assetPath"
+        },
+        "theme": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "accentLight",
+            "accentDark"
+          ],
+          "properties": {
+            "accentLight": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "accentDark": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "stylePreset": {
+              "enum": [
+                "supy-default",
+                "minimal",
+                "enterprise"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "regional": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defaultLocale",
+        "supportedLocales",
+        "defaultRegion"
+      ],
+      "properties": {
+        "defaultLocale": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+        },
+        "supportedLocales": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+          }
+        },
+        "defaultRegion": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "timeZone": {
+          "type": "string",
+          "maxLength": 64
+        }
+      }
+    },
+    "applications": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preloadAllowlist",
+        "defaultHandlers"
+      ],
+      "properties": {
+        "preloadAllowlist": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._]{3,180}$"
+          }
+        },
+        "defaultHandlers": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "browser",
+              "dialer",
+              "messaging",
+              "launcher",
+              "files"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._]{3,180}$"
+          }
+        }
+      }
+    },
+    "services": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supyCloudEnabled",
+        "supyBrainEnabled"
+      ],
+      "properties": {
+        "supyCloudEnabled": {
+          "type": "boolean"
+        },
+        "supyBrainEnabled": {
+          "type": "boolean"
+        },
+        "cloudTenantId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,62}$"
+        },
+        "cloudRegion": {
+          "enum": [
+            "not-configured",
+            "eu",
+            "us",
+            "me-central",
+            "apac"
+          ]
+        },
+        "optionalFeatures": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "drive",
+              "sync",
+              "backup",
+              "workspace",
+              "device-management"
+            ]
+          }
+        }
+      }
+    },
+    "support": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "supportUrl": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 512
+        },
+        "supportEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "warrantyTextKey": {
+          "type": "string",
+          "maxLength": 96
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "configId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9._-]{3,96}$"
+        },
+        "configVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "minimumSupyPlatformVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "owner": {
+          "type": "string",
+          "maxLength": 96
+        }
+      }
+    }
+  },
+  "$defs": {
+    "assetPath": {
+      "type": "string",
+      "pattern": "^assets/[a-zA-Z0-9._/-]{1,180}$"
+    }
+  }
+}
