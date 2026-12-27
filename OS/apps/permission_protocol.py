@@ -47,11 +47,15 @@ def authorize_request(store: Any, manifest: Mapping[str, Any], user_id: str,
         return denied
     if (resource, operation) not in _BINDINGS.get(permission, set()):
         return {"allowed": False, "reason": "permission_operation_mismatch"}
-    decision = store.check(manifest, permission, user_id)
-    allowed = bool(decision.get("allowed", False))
-    reason = str(decision.get("reason", "policy_denied"))
-    if not store.record_protocol_request(request_id, user_id, app_id, permission,
-                                         allowed, reason):
+    try:
+        decision = store.check(manifest, permission, user_id)
+        allowed = bool(decision.get("allowed", False))
+        reason = str(decision.get("reason", "policy_denied"))
+        recorded = store.record_protocol_request(request_id, user_id, app_id,
+                                                 permission, allowed, reason)
+    except Exception:
+        return {"allowed": False, "reason": "policy_service_unavailable"}
+    if not recorded:
         return {"allowed": False, "reason": "replay_detected"}
     return {"allowed": allowed, "reason": reason, "request_id": request_id,
             "app_id": app_id, "permission": permission}
