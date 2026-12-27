@@ -42,5 +42,6 @@ See [AOSP host tools](../../scripts/aosp/README.md) and [host requirements](../B
 - [ADR-0004: AOSP as the SUPY OS product foundation](../DECISIONS/ADR-0004-aosp-as-the-product-base.md)
 - [AOSP build foundation](../BUILD/README.md)
 - [System UI requirements](../UI/README.md)
+- [SUPY SystemUI + Launcher3 platform integration contract](./SUPY_SYSTEMUI_LAUNCHER3_PLATFORM_INTEGRATION_V1.md)
 - [Hardware qualification](../HARDWARE/README.md)
 - [Current status](../STATUS.md)
