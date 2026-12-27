@@ -64,3 +64,12 @@ passed validation. It does not mean the app is installed or launchable.
 - Installed packages remain hidden unless the caller explicitly attests that the platform bridge authenticated the snapshot; this module does not implement that authentication.
 - Invalid authenticated snapshots fail closed. The service never invokes system commands or performs install, launch, remove, update, or permission-grant actions.
 - Run its contract tests with `python -m unittest discover -s tests -p 'test_supy_app_manager_service.py' -v`.
+
+
+## Source and installed inventory reconciliation
+
+- `reconciliation.py` compares validated source manifests with an installed inventory only when a trusted bridge snapshot is available.
+- It reports matching versions, version differences, source-only apps, installed-only apps, and blocked source entries as separate states.
+- When no authenticated installed inventory exists, reconciliation is `null`: the system does not incorrectly label source apps as uninstalled.
+- Reconciliation is informational only; it cannot install, update, launch, remove, or repair applications.
+- Tests: `python -m unittest discover -s tests -p 'test_supy_app_reconciliation.py' -v`.
