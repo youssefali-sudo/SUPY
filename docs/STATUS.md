@@ -50,9 +50,10 @@
 - Documented the property fragment's integration gate; it is not yet included by an AOSP product makefile.
 
 - Added SUPY SystemUI + Launcher3 native platform integration contract covering component ownership, app-icon fidelity, RRO constraints, phone/tablet behavior, security invariants, implementation gates, and regression matrix; this is a specification only and does not claim AOSP source integration.
+- Added the SUPY Launcher3 v1 experience specification for phone/tablet workspace behavior, app identity, widgets, shortcuts, folders, search, visual system, accessibility, performance, and implementation acceptance evidence.
 - Added a machine-readable Launcher3 platform integration contract covering platform-owned app discovery/launch, adaptive app identity, folders, widgets, shortcuts, phone/tablet workspace behavior, RTL/LTR, accessibility, performance, and managed-profile isolation. Added a Python validator and eight policy tests; wired them into the free platform-config workflow for both push and pull-request path filters. This remains an engineering contract, not a Launcher3 source patch.
 - Latest platform-config run before the Launcher3 contract wiring passed: https://github.com/youssefali-sudo/SUPY/actions/runs/52168255894. Latest security static-check run before the Launcher3 contract wiring passed: https://github.com/youssefali-sudo/SUPY/actions/runs/52168255952.
-- Launcher3 contract CI after commit 2ca6bdaa6709380d35de0c1eb4b59cf62eb17fbd is queued; its result has not yet been verified.
+- Launcher3 contract CI after commit 2ca6bdaa6709380d35de0c1eb4b59cf62eb17fbd completed successfully: https://github.com/youssefali-sudo/SUPY/actions/runs/52168604080. The run passed the Launcher3 validator and all eight Launcher3 policy tests; it does not prove AOSP integration or device boot.
 - Redesigned the root README with explicit OS-vs-APK clarification, project status badges, workflow badges, approved brand artwork, and a conceptual platform architecture diagram. Added media asset documentation; no running-system screenshots exist yet.
 - Accepted ADR-0005 to use the official `android-latest-release` manifest as the initial AOSP baseline candidate; as of 2026-12-27 it resolves to the Android 17 QPR2 release branch. The exact resolved manifest revision still must be captured at sync time.
 - Updated the generic Cuttlefish baseline candidate to `aosp_cf_x86_64_only_phone-userdebug` based on current AOSP Cuttlefish documentation, and aligned the guarded build script and reproducible build plan. This remains unbuilt.
@@ -64,7 +65,7 @@
 - OEM schema unit tests: passed.
 - Run record: https://github.com/youssefali-sudo/SUPY/actions/runs/52158898823
 - The general UI design-token JSON has not yet been wired into an Android platform build. Brand identity tokens are now checked against the Android color/string source resources in CI.
-- SUPY platform-property, Settings catalog, Android brand-resource, source-sync-script, SystemUI contract, and Launcher3 contract checks are configured in the free platform CI job. Earlier run #52168255894 passed; the newer Launcher3-wired run is queued and must be checked separately.
+- SUPY platform-property, Settings catalog, Android brand-resource, source-sync-script, SystemUI contract, and Launcher3 contract checks are configured in the free platform CI job. Runs #52168255894 and #52168604080 passed; the latter includes the Launcher3 contract validator and eight policy tests.
 - The launcher workflow run failed during Android SDK setup because the action attempted to install the obsolete SDK package named `tools`. The Gradle assemble step was skipped; no launcher APK was produced by that run.
 - Launcher workflow run: https://github.com/youssefali-sudo/SUPY/actions/runs/52160319948
 
