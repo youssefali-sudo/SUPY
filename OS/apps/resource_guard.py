@@ -11,6 +11,33 @@ from typing import Any, Callable
 
 from OS.apps.permission_protocol import authorize_request
 
+_TICKET_ISSUER = object()
+
+
+class AuthorizationTicket:
+    """In-process capability issued only after a successful resource guard check.
+
+    This object is not a cross-process credential and must never be serialized.
+    Its constructor is intentionally gated by a module-private issuer token.
+    """
+    __slots__ = ("resource", "operation", "app_id", "user_id", "request_id",
+                 "peer_uid", "_issuer")
+
+    def __init__(self, issuer: object, *, resource: str, operation: str,
+                 app_id: str, user_id: str, request_id: str, peer_uid: int):
+        if issuer is not _TICKET_ISSUER:
+            raise PermissionError("authorization tickets are guard-issued only")
+        self.resource = resource
+        self.operation = operation
+        self.app_id = app_id
+        self.user_id = user_id
+        self.request_id = request_id
+        self.peer_uid = peer_uid
+        self._issuer = issuer
+
+    def is_guard_issued(self) -> bool:
+        return self._issuer is _TICKET_ISSUER
+
 
 def authorize_resource_access(
     store: Any,
@@ -58,3 +85,32 @@ def authorize_resource_access(
         store, manifest, user_id, request, trust_registry, signature_verifier
     )
     return {**decision, "peer_uid": uid, "identity_source": "system_dbus_credentials"}
+
+
+def authorize_resource_ticket(
+    store: Any,
+    manifest: Mapping[str, Any],
+    peer_identity: Mapping[str, Any],
+    request: Mapping[str, Any],
+    identity_resolver: Callable[[str, int], Mapping[str, Any]] | None,
+    trust_registry: Mapping[str, Any] | None = None,
+    signature_verifier: Callable[[str, str, bytes, str], bool] | None = None,
+) -> tuple[dict[str, Any], AuthorizationTicket | None]:
+    """Return a non-serializable in-process ticket only for an allowed request."""
+    decision = authorize_resource_access(
+        store, manifest, peer_identity, request, identity_resolver,
+        trust_registry, signature_verifier,
+    )
+    if decision.get("allowed") is not True:
+        return decision, None
+    resolved = identity_resolver(peer_identity["sender_unique_name"], peer_identity["unix_uid"])
+    ticket = AuthorizationTicket(
+        _TICKET_ISSUER,
+        resource=request["resource"],
+        operation=request["operation"],
+        app_id=resolved["app_id"],
+        user_id=resolved["user_id"],
+        request_id=decision["request_id"],
+        peer_uid=peer_identity["unix_uid"],
+    )
+    return decision, ticket
