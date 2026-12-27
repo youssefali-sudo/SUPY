@@ -35,6 +35,7 @@
 - Added the initial SUPY brand asset package: vector symbol/wordmark, monochrome mark, app-icon and boot-logo artwork, brand guide, and versioned identity tokens.
 - Prepared Android adaptive-icon XML, vector foreground, color/string resources, and a platform branding integration contract. These are source resources only; they are not yet compiled or integrated into an AOSP product.
 - Added a security program index, proposed platform security baseline, initial threat model, release security gates, and incident-response procedure.
+- Added a least-privilege GitHub Actions security workflow for repository secret scanning (Gitleaks) and Python development-dependency auditing (pip-audit). The workflow has been committed but its first run and findings have not yet been verified.
 
 ## Verified automation
 - GitHub Actions workflow: SUPY OEM configuration validation.
