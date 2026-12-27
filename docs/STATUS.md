@@ -250,3 +250,14 @@ Do not mark a capability as implemented, compatible, secure, certified, or produ
 - Product CI run [52178753435](https://github.com/youssefali-sudo/SUPY/actions/runs/52178753435) completed successfully, including compilation, the five App Manager inventory tests, the read-only CLI inventory, and the existing product-component suites.
 
 - [SUPY App Manager and Lomiri shell integration plan](UBUNTU_TOUCH/SUPY_APP_MANAGER_AND_SHELL_INTEGRATION_V1.md) defines the next platform adapter and trusted shell boundaries; it is a plan, not a runtime integration.
+
+
+## Click package adapter — metadata validation milestone (2026-12-28)
+
+- Added `OS/apps/click_adapter.py` to validate staged Ubuntu Touch Click package metadata against an explicitly supplied target profile.
+- Validates reverse-domain package identity, numeric version, exact target framework, declared hooks, AppArmor policy version and policy-group allowlist, desktop entry, approved QML runtime, QML entrypoint and icon resource.
+- Rejects path traversal, symlink traversal, unsupported AppArmor groups, invalid launcher metadata and shell control characters.
+- Added fixture-based tests for valid metadata, framework mismatch, unknown AppArmor groups, shell command rejection, path escape, missing icon, symlinked launcher target and missing QML entrypoint.
+- Added product CI coverage for the Click adapter tests on push and pull requests.
+- The adapter is metadata validation only: it does not build a .click archive, install, launch, create AppArmor profiles, or enforce device policy. Framework and AppArmor compatibility remain dependent on a pinned, qualified Ubuntu Touch target profile.
+- Upstream Click package structure and confinement requirements are documented by UBports: https://docs.ubports.com/en/latest/appdev/platform/click.html
