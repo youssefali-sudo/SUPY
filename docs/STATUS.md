@@ -32,6 +32,8 @@
 - Accepted ADR-0004 to make AOSP the actual SUPY OS product foundation.
 - Added the AOSP platform engineering index and staged platform integration plan.
 - Added a read-only AOSP host preflight script; it checks host prerequisites without installing software, downloading source, or provisioning resources.
+- Added the initial SUPY brand asset package: vector symbol/wordmark, monochrome mark, app-icon and boot-logo artwork, brand guide, and versioned identity tokens.
+- Prepared Android adaptive-icon XML, vector foreground, color/string resources, and a platform branding integration contract. These are source resources only; they are not yet compiled or integrated into an AOSP product.
 
 ## Verified automation
 - GitHub Actions workflow: SUPY OEM configuration validation.
