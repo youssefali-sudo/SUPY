@@ -125,7 +125,7 @@ product areas:
   transport is implemented yet.
 - [SUPY SECURITY audit chain](SECURITY/audit/hash_chain.py): SHA-256-linked
   local audit records with tamper detection; not a digital signature.
-- [SUPY capability service](core/README.md): read-only Qt/D-Bus service source.
+- [SUPY capability service](core/README.md): read-only Qt/D-Bus service source.\n- [SUPY App Manager foundation](OS/apps/README.md): read-only manifest inventory, duplicate-ID blocking and permission-policy metadata.
 
 [SUPY product component CI](https://github.com/youssefali-sudo/SUPY/actions/workflows/supy-product-components.yml)
 
