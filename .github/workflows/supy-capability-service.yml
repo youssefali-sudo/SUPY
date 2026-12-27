@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - "core/**"
-      - "tests/platform/capability_registry_test.cpp"
+      - "tests/platform/capability_registry_test.cpp"\n      - "tests/platform/telephony_probe_test.cpp"
       - "packaging/**"
       - ".github/workflows/supy-capability-service.yml"
   pull_request:
