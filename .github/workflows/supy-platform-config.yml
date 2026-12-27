@@ -24,6 +24,8 @@ on:
   pull_request:
     paths:
       - "device/supy/**"
+      - "scripts/aosp/sync-source.sh"
+      - "docs/BUILD/AOSP_SOURCE_SYNC_RUNBOOK.md"
       - "scripts/aosp/validate_supy_properties.py"
       - "scripts/aosp/validate_supy_product_fragment.py"
       - "scripts/aosp/validate_brand_resources.py"
@@ -49,6 +51,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate AOSP source sync script safely
+        run: |
+          bash -n scripts/aosp/sync-source.sh
+          bash scripts/aosp/sync-source.sh --jobs 4
+          if bash scripts/aosp/sync-source.sh --jobs 0; then
+            echo "Expected invalid job count to fail." >&2
+            exit 1
+          fi
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
