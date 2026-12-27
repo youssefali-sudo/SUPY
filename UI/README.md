@@ -23,3 +23,8 @@ and tested before device controls are enabled.
 - Deep navy surfaces with calm blue accents.
 - High-contrast Arabic typography and touch-friendly rows.
 - Shared SUPY branding assets live in `assets/branding/`.
+
+
+## App Manager
+
+`apps/AppManagerPage.qml` provides an Arabic RTL, searchable, touch-friendly read-only application inventory screen. Source manifests and installed-package snapshots are shown in separate views. Installed applications remain explicitly unavailable until a trusted platform bridge is connected; empty data is not replaced with mock applications. Declared permissions are labeled as declarations, never as active grants. The UI has no install, launch, uninstall, update, or permission-grant actions.
