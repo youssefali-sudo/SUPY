@@ -11,19 +11,23 @@ struct TelephonyModemSnapshot {
     QString objectPath;
     QString manufacturer;
     QString model;
+    QString operatorName;
     bool powered = false;
     bool online = false;
     bool voiceCalls = false;
     bool sms = false;
     bool simManager = false;
+    bool simPresent = false;
     bool networkRegistration = false;
+    bool roaming = false;
     QString registrationStatus = QStringLiteral("unknown");
     int signalStrength = -1;
 
     static TelephonyModemSnapshot fromProperties(
         const QString& objectPath,
         const QVariantMap& properties,
-        const QVariantMap& registrationProperties = {});
+        const QVariantMap& registrationProperties = {},
+        const QVariantMap& simProperties = {});
     QJsonObject toJson() const;
 };
 
