@@ -1,25 +1,29 @@
 # SUPY OS application catalog
 
-This package is the first executable metadata layer for system applications.
-It validates app identity, localized names, version, entrypoint containment,
-and a small allowlist of declared permission names.
+This package provides strict manifest validation and a fail-closed permission
+decision primitive.
 
 ## Current behavior
 
-- `validate_manifest()` checks the manifest structure and permission allowlist.
-- `load_manifest()` reads UTF-8 JSON, rejects a manifest outside its app root,
-  rejects path traversal (including resolved symlink escapes), and requires the
-  declared entrypoint to exist as a file.
-- `APPS/supy-notes/manifest.json` is the first catalog entry.
+- `validate_manifest()` checks app identity, localized names, version,
+  description, entrypoint metadata, and the permission allowlist.
+- `load_manifest()` rejects manifests and resolved entrypoints outside the
+  application root, including path traversal and symlink escapes.
+- `evaluate_permission()` allows a permission only when it is known, declared
+  by the app, and explicitly present in the caller-supplied grant set.
+- Unknown, undeclared, malformed, or ungranted permissions are denied.
 
 ## Security boundary
 
-This is metadata validation only. It does **not** install or launch applications,
-create OS sandbox profiles, enforce permissions at runtime, verify signatures,
-or make untrusted apps safe. Runtime enforcement and package signing must be
-implemented before third-party app installation is enabled. The registry never
-executes an entrypoint or imports application code.
+The permission policy is an authorization primitive, **not OS enforcement**.
+It does not persist grants, display a consent prompt, install or launch apps,
+create AppArmor profiles, restrict syscalls, or intercept resource access.
+The platform integration must provide a trusted grant store and enforce every
+decision at the relevant OS service boundary before third-party apps can be
+considered sandboxed. The registry never executes app code.
 
-## Test
+## Tests
 
-`python -m unittest tests.test_supy_app_registry -v`
+`python -m unittest discover -s tests -p 'test_supy_app_registry.py' -v`
+
+`python -m unittest discover -s tests -p 'test_supy_permission_policy.py' -v`
