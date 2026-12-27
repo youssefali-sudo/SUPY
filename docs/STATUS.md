@@ -159,3 +159,12 @@ Do not mark a capability as implemented, compatible, secure, certified, or produ
 - Added `docs/AR/ROADMAP.md`, an Arabic phase-by-phase roadmap with explicit exit criteria and current evidence-based status.
 - Linked both guides from the root README.
 - These changes are documentation only; no source build, image, boot test or device qualification was performed.
+
+
+## Device qualification framework — 2026-12-27
+
+- Added `docs/AR/DEVICE_QUALIFICATION.md` with a documented, evidence-based process for selecting a phone/tablet reference target.
+- The framework separates exact model identity, official UBports support, hardware path (Halium or mainline), build/maintenance feasibility, recovery planning, and scored review.
+- Added rejection gates for unknown device identity, untrusted hardware sources, missing recovery plans, and unrealistic build/maintenance paths.
+- No device has been selected or qualified; no Ubuntu Touch source sync, SUPY build, boot test, purchase, flashing, or device modification has occurred.
+- Existing AOSP work and all prior documentation remain preserved. This change adds documentation only.
