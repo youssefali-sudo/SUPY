@@ -247,4 +247,6 @@ Do not mark a capability as implemented, compatible, secure, certified, or produ
 - Added `supyctl app-manager` for a local read-only inventory, including declared permissions and explicit capability boundaries.
 - Added tests for valid inventory, invalid manifests, duplicate IDs, deterministic ordering, empty directories, and symlink rejection.
 - The inventory does not install, launch, update, uninstall, persist permission grants, or enforce runtime permissions. `source_available` is not the same as installed or launchable.
-- Product CI for this increment is running; its result must be checked before treating the new tests as passing.
+- Product CI run [52178753435](https://github.com/youssefali-sudo/SUPY/actions/runs/52178753435) completed successfully, including compilation, the five App Manager inventory tests, the read-only CLI inventory, and the existing product-component suites.
+
+- [SUPY App Manager and Lomiri shell integration plan](UBUNTU_TOUCH/SUPY_APP_MANAGER_AND_SHELL_INTEGRATION_V1.md) defines the next platform adapter and trusted shell boundaries; it is a plan, not a runtime integration.
