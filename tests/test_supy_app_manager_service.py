@@ -62,7 +62,8 @@ class AppManagerServiceTests(unittest.TestCase):
                 bridge_authenticated=True,
             )
         self.assertTrue(result["inventory_bridge_available"])
-        self.assertEqual(result["installed_apps"][0]["name"], "org.supy.notes")
+        self.assertEqual(result["installed_apps"][0]["app_id"], "org.supy.notes")
+        self.assertEqual(result["installed_apps"][0]["display_name"], "SUPY Notes")
         self.assertFalse(result["capabilities"]["launch"])
         self.assertEqual(result["reconciliation"]["summary"]["source_and_installed_match"], 1)
 
