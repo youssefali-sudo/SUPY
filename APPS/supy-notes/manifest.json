@@ -1,0 +1,14 @@
+{
+  "manifest_version": 1,
+  "id": "org.supy.notes",
+  "name": {
+    "en": "SUPY Notes",
+    "ar": "ملاحظات SUPY"
+  },
+  "version": "0.1.0",
+  "description": "Local-first notes application for SUPY OS.",
+  "entrypoint": "Main.qml",
+  "permissions": [
+    "storage.local"
+  ]
+}
