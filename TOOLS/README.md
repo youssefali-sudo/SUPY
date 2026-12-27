@@ -1,5 +1,12 @@
-# SUPY Tools
+# SUPY developer tools
 
-This directory is reserved for reproducible build, validation, release, and developer tooling.
+`supyctl.py` is a repository-local, read-only inspection utility.
 
-Tools must be documented, versioned, and reviewed for supply-chain risk. Build scripts must not print secrets, download unpinned dependencies, or silently weaken security settings.
+```bash
+python TOOLS/supyctl.py apps
+python TOOLS/supyctl.py validate-apps
+```
+
+It discovers `APPS/*/manifest.json` and validates each manifest with the shared
+`OS.apps.registry` rules. It never installs, launches, removes, updates, or grants
+permissions to applications. It is a developer utility, not a privileged shell.
