@@ -48,3 +48,11 @@ passed validation. It does not mean the app is installed or launchable.
   AppArmor profiles, or change device policy. All three capability flags
   (build/install/launch) remain false.
 - See [CLICK_ADAPTER.md](CLICK_ADAPTER.md) for the detailed contract.
+
+
+## Installed application inventory contract
+
+- `installed_inventory.py` validates a structured snapshot supplied by a future trusted platform bridge; it never executes `click`, `pkcon`, D-Bus, or shell commands.
+- It validates the snapshot schema, source and user scope, reverse-domain package IDs, versions, display titles, and duplicate IDs, then returns a deterministic list.
+- The result explicitly marks the snapshot as untrusted until a platform bridge authenticates its origin. Install, launch, uninstall, update, and runtime permission enforcement remain unavailable.
+- This is a data-contract layer only; it does not discover installed apps on a real device.
