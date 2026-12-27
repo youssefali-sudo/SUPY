@@ -4,7 +4,7 @@
 - Product direction: SUPY OS is a SUPY-branded Ubuntu Touch + Lomiri-based mobile operating system for phones and tablets.
 - Current phase: Phase 0 — Ubuntu Touch platform transition and device feasibility
 - Active engineering workstream: Ubuntu Touch + Lomiri architecture, exact-device feasibility, and upstream baseline planning
-- Repository visibility: Private
+- Repository visibility: Private (license files added; public release still requires an owner-controlled visibility change)
 - Primary branch: main
 - Integration branch: develop
 
