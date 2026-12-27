@@ -1,6 +1,7 @@
 #pragma once
 
-#include "capability_registry.h"\n#include "telephony_probe.h"
+#include "capability_registry.h"
+#include "telephony_probe.h"
 
 #include <QCoreApplication>
 #include <QDBusAbstractAdaptor>
@@ -20,10 +21,12 @@ public:
 public slots:
     QString GetVersion() const;
     QString GetSnapshotJson() const;
-    QString GetCapabilityState(uint capabilityId) const;\n    QString GetTelephonySnapshotJson() const;
+    QString GetCapabilityState(uint capabilityId) const;
+    QString GetTelephonySnapshotJson() const;
 
 private:
-    CapabilityRegistry* registry_;\n    TelephonyProbe telephonyProbe_;
+    CapabilityRegistry* registry_;
+    TelephonyProbe telephonyProbe_;
 };
 
 bool registerCapabilityService(QCoreApplication& app,
