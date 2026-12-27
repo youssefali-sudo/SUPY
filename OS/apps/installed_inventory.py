@@ -74,3 +74,34 @@ def validate_installed_snapshot(snapshot: Any) -> dict[str, Any]:
             "runtime_permission_enforcement": False,
         },
     }
+
+
+_AUTHENTICATED_SNAPSHOT_ISSUER = object()
+
+
+class AuthenticatedInstalledSnapshot:
+    """In-process wrapper created only after a trusted verifier approves."""
+    __slots__ = ("inventory", "_issuer")
+
+    def __init__(self, issuer: object, inventory: dict[str, Any]):
+        if issuer is not _AUTHENTICATED_SNAPSHOT_ISSUER:
+            raise PermissionError("authenticated snapshots are bridge-issued only")
+        self.inventory = inventory
+        self._issuer = issuer
+
+    def is_bridge_issued(self) -> bool:
+        return self._issuer is _AUTHENTICATED_SNAPSHOT_ISSUER
+
+
+def authenticate_installed_snapshot(snapshot: Any, *, verifier: Any) -> AuthenticatedInstalledSnapshot:
+    """Validate snapshot data and require a platform-owned origin verifier."""
+    if not callable(verifier):
+        raise InstalledInventoryError("snapshot_verifier_unavailable")
+    inventory = validate_installed_snapshot(snapshot)
+    try:
+        approved = verifier(snapshot)
+    except Exception as exc:
+        raise InstalledInventoryError("snapshot_verification_failed") from exc
+    if approved is not True:
+        raise InstalledInventoryError("snapshot_origin_untrusted")
+    return AuthenticatedInstalledSnapshot(_AUTHENTICATED_SNAPSHOT_ISSUER, inventory)
