@@ -1,0 +1,40 @@
+name: SUPY platform configuration
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "device/supy/**"
+      - "scripts/aosp/validate_supy_properties.py"
+      - "tests/test_supy_system_properties.py"
+      - ".github/workflows/supy-platform-config.yml"
+  pull_request:
+    paths:
+      - "device/supy/**"
+      - "scripts/aosp/validate_supy_properties.py"
+      - "tests/test_supy_system_properties.py"
+      - ".github/workflows/supy-platform-config.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supy-platform-config-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate SUPY AOSP product metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate product property fragment
+        run: python scripts/aosp/validate_supy_properties.py
+      - name: Run property validator tests
+        run: python -m unittest tests.test_supy_system_properties -v
