@@ -57,6 +57,18 @@ if(BUILD_TESTING)
     )
     add_test(NAME capability-registry-contract
              COMMAND supy-capability-registry-test)
+
+    add_executable(supy-telephony-probe-test
+        ../tests/platform/telephony_probe_test.cpp
+    )
+    target_link_libraries(supy-telephony-probe-test PRIVATE
+        supy-telephony-probe Qt5::Core Qt5::DBus
+    )
+    target_compile_options(supy-telephony-probe-test PRIVATE
+        -Wall -Wextra -Wpedantic -Werror
+    )
+    add_test(NAME telephony-probe-contract
+             COMMAND supy-telephony-probe-test)
 endif()
 
 install(TARGETS supy-capability-service
